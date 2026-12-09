@@ -48,18 +48,18 @@ spec:
   mode: Blocking
 """,
     "RuleSet": """\
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: RuleSet
 metadata:
   name: baseline
 spec:
   ruleRefs:
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: CRS
       name: baseline-crs
 """,
     "CRS": """\
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: CRS
 metadata:
   name: baseline-crs
@@ -67,7 +67,7 @@ spec:
   paranoia: 2
 """,
     "Exclusion": """\
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: session-a
@@ -113,7 +113,7 @@ spec:
         value: tx.note=1
 """,
     "Include": """\
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Include
 metadata:
   name: crs-setup

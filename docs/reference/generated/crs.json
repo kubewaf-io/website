@@ -1,6 +1,6 @@
 {
   "kind": "CRS",
-  "group": "seclang.kubewaf.io",
+  "group": "waf.kubewaf.io",
   "version": "v1alpha1",
   "plural": "crs",
   "scope": "Namespaced",
@@ -11,8 +11,8 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "08c74e976cbb",
-  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: CRS\nmetadata:\n  name: baseline-crs\nspec:\n  paranoia: 2\n",
+  "sourceCommit": "4f396258eaf3",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: CRS\nmetadata:\n  name: baseline-crs\nspec:\n  paranoia: 2\n",
   "validations": [
     "detectionParanoia must be greater than or equal to paranoia"
   ],

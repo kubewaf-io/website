@@ -26,11 +26,11 @@ Cilium and Istio are not a data plane here. The WAFPolicy stays `EngineReady=Fal
 | Kind | Group | Use it to |
 | --- | --- | --- |
 | [WAFPolicy](/docs/configure/wafpolicy) | `waf.kubewaf.io` | Attach CRS to a Gateway or HTTPRoute |
-| [RuleSet](/docs/configure/rulesets) | `seclang.kubewaf.io` | Group CRS setup, exclusions, and custom rules |
-| [CRS](/docs/configure/crs) | `seclang.kubewaf.io` | Set paranoia and CRS thresholds |
-| [Exclusion](/docs/configure/exclusions) | `seclang.kubewaf.io` | Remove or retarget a CRS rule |
+| [RuleSet](/docs/configure/rulesets) | `waf.kubewaf.io` | Group CRS setup, exclusions, and custom rules |
+| [CRS](/docs/configure/crs) | `waf.kubewaf.io` | Set paranoia and CRS thresholds |
+| [Exclusion](/docs/configure/exclusions) | `waf.kubewaf.io` | Remove or retarget a CRS rule |
 | [SecRule](/docs/reference/generated/secrule) | `seclang.kubewaf.io` | Add one rule or a chain |
 | [SecAction](/docs/reference/generated/secaction) | `seclang.kubewaf.io` | Add one unconditional action |
-| [Include](/docs/reference/generated/include) | `seclang.kubewaf.io` | Include a file or a ConfigMap |
+| [Include](/docs/reference/generated/include) | `waf.kubewaf.io` | Include a file or a ConfigMap |
 
 Start with [Getting started](/docs/overview/getting-started) for a blocked request on kind. [Envoy Gateway](/docs/install/envoy-gateway) is the operator on a cluster you already have. The smallest attachment is a [WAFPolicy](/docs/configure/wafpolicy). Field lists are in the [CRDs](/docs/reference/).

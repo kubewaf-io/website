@@ -1,6 +1,6 @@
 {
   "kind": "Exclusion",
-  "group": "seclang.kubewaf.io",
+  "group": "waf.kubewaf.io",
   "version": "v1alpha1",
   "plural": "exclusions",
   "scope": "Namespaced",
@@ -11,8 +11,8 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "08c74e976cbb",
-  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: Exclusion\nmetadata:\n  name: session-a\nspec:\n  reason: Session-A is the gateway cookie, not an attack\n  rules:\n    ids: [942340]\n  targets:\n    - REQUEST_COOKIES:Session-A\n",
+  "sourceCommit": "4f396258eaf3",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: Exclusion\nmetadata:\n  name: session-a\nspec:\n  reason: Session-A is the gateway cookie, not an attack\n  rules:\n    ids: [942340]\n  targets:\n    - REQUEST_COOKIES:Session-A\n",
   "validations": [
     "rules sets ids or tags, not both",
     "each path sets exactly one of exact, prefix, or regex"

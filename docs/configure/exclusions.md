@@ -8,7 +8,7 @@ description: Remove or retarget a CRS rule without turning the WAF off.
 An Exclusion removes CRS rules, or limits them to part of the request. A RuleSet or `WAFPolicy.spec.customRules` selects it. The operator rejects an Exclusion of `949110`, `959100`, `980000-980999`, or `901000-901999`. Those ranges are `exclusion.protectedRules`.
 
 ```yaml
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: drop-xss-941110

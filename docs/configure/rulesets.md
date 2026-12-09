@@ -8,7 +8,7 @@ description: Order CRS, exclusions, and custom rules, and share them with Refere
 A RuleSet is an ordered list of references. The operator expands it after the built-in CRS include. Selector matches are ordered by name.
 
 ```yaml
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: RuleSet
 metadata:
   name: baseline
@@ -17,13 +17,15 @@ metadata:
     kubewaf.io/tier: baseline
 spec:
   ruleRefs:
-    - kind: CRS
+    - group: waf.kubewaf.io
+      kind: CRS
       name: baseline-crs
-    - kind: Exclusion
+    - group: waf.kubewaf.io
+      kind: Exclusion
       name: scanner-ua
 ```
 
-`kind` is `CRS`, `Exclusion`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name may point at another namespace when a ReferenceGrant allows the WAFPolicy that uses the RuleSet.
+`kind` is `CRS`, `Exclusion`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. `SecRule` and `SecAction` use group `seclang.kubewaf.io`. The others use `waf.kubewaf.io`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name may point at another namespace when a ReferenceGrant allows the WAFPolicy that uses the RuleSet.
 
 A RuleSet named `baseline`, or labeled `kubewaf.io/tier=baseline`, adds 15 to the WAFPolicy score once.
 
@@ -47,7 +49,7 @@ spec:
       kind: WAFPolicy
       namespace: default
   to:
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: RuleSet
       name: baseline
 ```
@@ -64,7 +66,9 @@ spec:
       kind: HTTPRoute
       name: backend
   ruleSetRefs:
-    - name: baseline
+    - group: waf.kubewaf.io
+      kind: RuleSet
+      name: baseline
       namespace: waf-system
 ```
 

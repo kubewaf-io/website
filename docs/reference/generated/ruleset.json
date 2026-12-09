@@ -1,6 +1,6 @@
 {
   "kind": "RuleSet",
-  "group": "seclang.kubewaf.io",
+  "group": "waf.kubewaf.io",
   "version": "v1alpha1",
   "plural": "rulesets",
   "scope": "Namespaced",
@@ -11,11 +11,12 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "08c74e976cbb",
-  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: RuleSet\nmetadata:\n  name: baseline\nspec:\n  ruleRefs:\n    - group: seclang.kubewaf.io\n      kind: CRS\n      name: baseline-crs\n",
+  "sourceCommit": "4f396258eaf3",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: RuleSet\nmetadata:\n  name: baseline\nspec:\n  ruleRefs:\n    - group: waf.kubewaf.io\n      kind: CRS\n      name: baseline-crs\n",
   "validations": [
     "each ruleRef sets name or selector, not both",
-    "a selector stays in this namespace"
+    "a selector stays in this namespace",
+    "group must match the kind"
   ],
   "printerColumns": [
     {
@@ -52,7 +53,8 @@
           "description": "",
           "default": null,
           "enum": [
-            "seclang.kubewaf.io"
+            "seclang.kubewaf.io",
+            "waf.kubewaf.io"
           ],
           "constraints": [],
           "children": []

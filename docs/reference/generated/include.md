@@ -1,6 +1,6 @@
 ---
 title: Include
-description: Field reference for seclang.kubewaf.io/v1alpha1 Include.
+description: Field reference for waf.kubewaf.io/v1alpha1 Include.
 outline: false
 ---
 

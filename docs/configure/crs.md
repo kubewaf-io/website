@@ -8,7 +8,7 @@ description: Paranoia, thresholds, and the CRS setup object.
 A `CRS` object is the OWASP CRS 4.25 setup. A RuleSet selects it. A WAFPolicy selects that RuleSet through `ruleSetRefs`.
 
 ```yaml
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: CRS
 metadata:
   name: baseline-crs

@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "08c74e976cbb",
+  "sourceCommit": "4f396258eaf3",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecAction\nmetadata:\n  name: note\nspec:\n  metadata:\n    id: 100010\n    phase: 1\n  actions:\n    nonDisruptive:\n      - type: setvar\n        value: tx.note=1\n",
   "validations": [
     "chain is not valid on SecAction"
@@ -459,7 +459,7 @@
       "path": "spec.placement",
       "type": "string",
       "required": false,
-      "description": "Placement selects which file a SecLangPolicy writes the object into. BeforeCRS is included first. AfterCRS is included second. CRS itself is an Include object, not a boolean on the policy.",
+      "description": "Placement selects which file a WAFPolicy writes the object into. BeforeCRS is included first. AfterCRS is included second. CRS itself is an Include object, not a boolean on the policy.",
       "default": "AfterCRS",
       "enum": [
         "BeforeCRS",

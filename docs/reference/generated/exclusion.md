@@ -1,6 +1,6 @@
 ---
 title: Exclusion
-description: Field reference for seclang.kubewaf.io/v1alpha1 Exclusion.
+description: Field reference for waf.kubewaf.io/v1alpha1 Exclusion.
 outline: false
 ---
 

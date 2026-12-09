@@ -1,6 +1,6 @@
 ---
 title: RuleSet
-description: Field reference for seclang.kubewaf.io/v1alpha1 RuleSet.
+description: Field reference for waf.kubewaf.io/v1alpha1 RuleSet.
 outline: false
 ---
 

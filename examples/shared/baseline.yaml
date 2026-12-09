@@ -30,7 +30,7 @@ spec:
           - type: status
             value: "403"
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: CRS
 metadata:
   name: baseline-crs
@@ -38,7 +38,7 @@ metadata:
 spec:
   paranoia: 2
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: RuleSet
 metadata:
   name: baseline
@@ -52,7 +52,7 @@ spec:
       selector:
         matchLabels:
           kubewaf.io/tier: baseline
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: CRS
       name: baseline-crs
 ---
@@ -67,7 +67,7 @@ spec:
       kind: WAFPolicy
       namespace: default
   to:
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: RuleSet
       name: baseline
 ---
@@ -85,7 +85,7 @@ spec:
   inspection: RequestOnly
   requestBodyAccess: true
   ruleSetRefs:
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: RuleSet
       name: baseline
       namespace: waf-system

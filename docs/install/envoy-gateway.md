@@ -14,7 +14,7 @@ helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm \
   --wait --timeout 10m
 ```
 
-Each Gateway must reference an EnvoyProxy that loads Composer. The manifest is in [Getting started](/docs/overview/getting-started#composer-on-the-proxy). `moduleName` on a WAFPolicy must match `dynamicModules[].name` (the sample uses `composer`). `GODEBUG=cgocheck=0` and `doNotClose: true` are required.
+Each Gateway must reference an EnvoyProxy that loads Composer. The manifest is in [Getting started](/docs/overview/getting-started#composer-on-the-proxy). `moduleName` on a WAFPolicy must match `dynamicModules[].name` (the sample uses `composer`). `GODEBUG=cgocheck=0` and `doNotClose: true` are required. A custom Composer image must be built with Coraza's `coraza.disabled_operators.inspectFile` tag.
 
 ```bash
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
@@ -23,7 +23,7 @@ helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
   --wait --timeout 5m
 ```
 
-The current chart is `0.0.0-08c74e976cbb`. Its image is `ghcr.io/kubewaf-io/kubewaf:sha-08c74e976cbb`. Set `VERSION` to that chart version. The chart installs the CRDs, one replica, the webhook (`failurePolicy: Fail`), and a metrics Service on port 8080. `POST /v1/score` stays off until you set `score.enabled=true`. Leader election is on. Raise `replicaCount` when you want another pod. Every value is in [Helm values](/docs/install/helm). Helm does not upgrade CRDs on a later release. See [Upgrades](/docs/install/upgrades).
+The current chart is `0.0.0-4f396258eaf3`. Its image is `ghcr.io/kubewaf-io/kubewaf:sha-4f396258eaf3`. Set `VERSION` to that chart version. The chart installs the CRDs, one replica, the webhook (`failurePolicy: Fail`), and a metrics Service on port 8080. `POST /v1/score` stays off until you set `score.enabled=true`. Leader election is on. Raise `replicaCount` when you want another pod. Every value is in [Helm values](/docs/install/helm). Helm does not upgrade CRDs on a later release. See [Upgrades](/docs/install/upgrades).
 
 `proxyRBAC.enabled` is false. Turn it on only after `envoy-gateway-system` exists and a policy uses `@pmFromFile` or `@ipMatchFromFile`.
 

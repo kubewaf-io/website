@@ -65,7 +65,7 @@ spec:
           - type: status
             value: "404"
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: session-a-cookie
@@ -78,7 +78,7 @@ spec:
     tags: [attack-sqli]
   targets: ["REQUEST_COOKIES:Session-A"]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: CRS
 metadata:
   name: baseline-crs
@@ -86,7 +86,7 @@ metadata:
 spec:
   paranoia: 2
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: RuleSet
 metadata:
   name: baseline
@@ -100,12 +100,12 @@ spec:
       selector:
         matchLabels:
           kubewaf.io/tier: baseline
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: Exclusion
       selector:
         matchLabels:
           kubewaf.io/tier: baseline
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: CRS
       name: baseline-crs
 ---
@@ -120,11 +120,11 @@ spec:
       kind: WAFPolicy
       namespace: immich
   to:
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: RuleSet
       name: baseline
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: CRS
 metadata:
   name: immich-crs
@@ -132,7 +132,7 @@ metadata:
 spec:
   paranoia: 4
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: args-c
@@ -145,7 +145,7 @@ spec:
     tags: [OWASP_CRS]
   targets: ["ARGS:c"]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: range-921230
@@ -157,7 +157,7 @@ spec:
   rules:
     ids: [921230]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: sqli-chars-942432
@@ -169,7 +169,7 @@ spec:
   rules:
     ids: [942432]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: strict-chars-920273
@@ -181,7 +181,7 @@ spec:
   rules:
     ids: [920273]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: oidc-callback-url
@@ -197,7 +197,7 @@ spec:
       - exact: /api/oauth/callback
   targets: ["ARGS:json.url"]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: oidc-iss
@@ -213,7 +213,7 @@ spec:
       - exact: /api/oauth/callback
   targets: ["ARGS:iss"]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: oidc-code
@@ -229,17 +229,17 @@ spec:
       - exact: /api/oauth/callback
   targets: ["ARGS:code"]
 ---
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: RuleSet
 metadata:
   name: immich
   namespace: immich
 spec:
   ruleRefs:
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: CRS
       name: immich-crs
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: Exclusion
       selector:
         matchLabels:
@@ -261,10 +261,10 @@ spec:
   responseBodyAccess: true
   moduleName: composer
   ruleSetRefs:
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: RuleSet
       name: baseline
       namespace: waf-system
-    - group: seclang.kubewaf.io
+    - group: waf.kubewaf.io
       kind: RuleSet
       name: immich

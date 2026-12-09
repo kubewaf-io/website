@@ -111,7 +111,7 @@ kubectl -n envoy-gateway-system port-forward "svc/${SVC}" 8888:80
 
 ## Operator
 
-Install Envoy Gateway before this. The current chart is `0.0.0-08c74e976cbb`. Set `VERSION` to that. CRD upgrades are on [Upgrades](/docs/install/upgrades).
+Install Envoy Gateway before this. The current chart is `0.0.0-4f396258eaf3`. Set `VERSION` to that. CRD upgrades are on [Upgrades](/docs/install/upgrades).
 
 ```bash
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \

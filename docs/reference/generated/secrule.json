@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "08c74e976cbb",
+  "sourceCommit": "4f396258eaf3",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecRule\nmetadata:\n  name: block-sqlmap\nspec:\n  metadata:\n    id: 100001\n    phase: 1\n  chain:\n    - targets:\n        - name: REQUEST_HEADERS\n          selector: User-Agent\n      operator:\n        name: rx\n        value: (?i)sqlmap\n      actions:\n        disruptive:\n          type: deny\n",
   "validations": [],
   "printerColumns": [
@@ -780,7 +780,7 @@
       "path": "spec.order",
       "type": "integer",
       "required": false,
-      "description": "Order is the sort key inside a SecLangPolicy. Lower runs first. Ties break by object name. Zero is a real value.",
+      "description": "Order is the sort key inside a WAFPolicy. Lower runs first. Ties break by object name. Zero is a real value.",
       "default": 1000,
       "enum": [],
       "constraints": [

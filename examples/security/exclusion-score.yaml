@@ -1,6 +1,6 @@
 # Removes one paranoia-level 1 rule for every request.
 # The score charges the full base for that rule. See status.findings.
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
   name: drop-xss-941110

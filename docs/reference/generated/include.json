@@ -1,6 +1,6 @@
 {
   "kind": "Include",
-  "group": "seclang.kubewaf.io",
+  "group": "waf.kubewaf.io",
   "version": "v1alpha1",
   "plural": "includes",
   "scope": "Namespaced",
@@ -11,8 +11,8 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "08c74e976cbb",
-  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: Include\nmetadata:\n  name: crs-setup\nspec:\n  placement: BeforeCRS\n  virtualPath: \"@crs-setup.conf\"\n",
+  "sourceCommit": "4f396258eaf3",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: Include\nmetadata:\n  name: crs-setup\nspec:\n  placement: BeforeCRS\n  virtualPath: \"@crs-setup.conf\"\n",
   "validations": [
     "set exactly one of virtualPath or configMapRef"
   ],
@@ -131,7 +131,7 @@
       "path": "spec.placement",
       "type": "string",
       "required": false,
-      "description": "Placement selects which file a SecLangPolicy writes the object into. BeforeCRS is included first. AfterCRS is included second. CRS itself is an Include object, not a boolean on the policy.",
+      "description": "Placement selects which file a WAFPolicy writes the object into. BeforeCRS is included first. AfterCRS is included second. CRS itself is an Include object, not a boolean on the policy.",
       "default": "AfterCRS",
       "enum": [
         "BeforeCRS",

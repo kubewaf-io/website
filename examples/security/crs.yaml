@@ -1,4 +1,4 @@
-apiVersion: seclang.kubewaf.io/v1alpha1
+apiVersion: waf.kubewaf.io/v1alpha1
 kind: CRS
 metadata:
   name: baseline-crs

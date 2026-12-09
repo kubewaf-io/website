@@ -22,7 +22,9 @@ spec:
       name: checkout
   mode: Blocking
   ruleSetRefs:
-    - name: baseline
+    - group: waf.kubewaf.io
+      kind: RuleSet
+      name: baseline
 ```
 
 ```bash
