@@ -20,6 +20,6 @@ spec:
 
 With no CRS object, paranoia is 1 and the inbound threshold stays 5. Blocking denies when the inbound anomaly score reaches that threshold (rule `949110`).
 
-Raise paranoia when you want more rules. Raise the threshold when a low paranoia level still blocks traffic you want. Stricter setup does not lower the posture score. A higher threshold, extra allowed methods, or a lower paranoia than the CRS you overrode does. The points are on [Score](/docs/concepts/score).
+Raise paranoia when you want more rules. Raise the threshold when a low paranoia level still blocks traffic you want. Stricter setup does not lower the posture score. A higher threshold, extra allowed methods, or a lower paranoia than the CRS you overrode does. The points are on [Score](/docs/operate/score).
 
 Every field is in the [CRS reference](/docs/reference/generated/crs).

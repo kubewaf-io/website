@@ -1,6 +1,6 @@
 ---
 title: Score
-description: The 0 to 100 posture score and the grades.
+description: The 0 to 100 posture score, and how to read a false positive.
 ---
 
 # Score
@@ -26,3 +26,17 @@ description: The 0 to 100 posture score and the grades.
 An empty WAFPolicy is paranoia 1, Blocking, RequestOnly, and request body access: 47, grade D.
 
 Findings subtract points for weakenings: a removed rule, a looser threshold, a paranoia drop against the CRS you overrode. The same rule id counts once. A critical rule at paranoia 1 costs 8 before scope. Targets, a path, or a method list reduce that. The gauge `kubewaf_wafpolicy_score` follows `status.score`. [POST /v1/score](/docs/reference/score-api) returns the same number and does not write status.
+
+## Status
+
+```bash
+kubectl describe wafp checkout -n shop
+```
+
+`Ready` is False until `RulesResolved`, `Accepted`, `EngineReady`, and `Programmed` are True. The reason on the False condition is the thing to fix. The list is in [Conditions](/docs/reference/conditions).
+
+`status.findings` lists what lowered the score. An exclusion finding names the rule id and the points. Narrow the exclusion if the cost is the whole tag. See [Exclusions](/docs/configure/exclusions).
+
+A blocked request is in the Envoy log, not on the WAFPolicy. Rule `942100` is a SQL injection match. Rule `949110` is the anomaly score reaching the threshold. How to read that line is in [Observability](/docs/operate/observability).
+
+Switch to `DetectionOnly` while you confirm the match, then return to `Blocking`. See [Rollout](/docs/operate/rollout).

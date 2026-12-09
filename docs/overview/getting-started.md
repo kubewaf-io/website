@@ -111,7 +111,7 @@ kubectl -n envoy-gateway-system port-forward "svc/${SVC}" 8888:80
 
 ## Operator
 
-Install Envoy Gateway before this. `$VERSION` is the chart version from [Versions](/docs/versions).
+Install Envoy Gateway before this. The current chart is `0.0.0-08c74e976cbb`. Set `VERSION` to that. CRD upgrades are on [Upgrades](/docs/install/upgrades).
 
 ```bash
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
@@ -139,7 +139,7 @@ spec:
 ```
 
 ```bash
-kubectl apply -f protection.yaml
+kubectl apply -f wafpolicy.yaml
 kubectl wait --for=condition=Ready wafp/crs -n default --timeout 180s
 ```
 
@@ -151,6 +151,6 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: www.example.com' \
   "http://127.0.0.1:8888/?id=1%27%20OR%20%271%27%3D%271"
 ```
 
-The first command is 200. The SQL injection is 403. This object scores 47, grade D. See [Score](/docs/concepts/score).
+The first command is 200. The SQL injection is 403. This object scores 47, grade D. See [Score](/docs/operate/score).
 
-Next: [roll out blocking](/docs/security/rollout), a [shared baseline](/docs/security/baselines), or the [WAFPolicy reference](/docs/reference/generated/wafpolicy).
+Next: [Rollout](/docs/operate/rollout), a shared [RuleSet](/docs/configure/rulesets), or the [WAFPolicy reference](/docs/reference/generated/wafpolicy).

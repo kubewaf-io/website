@@ -25,4 +25,4 @@ spec:
 
 `match.variables` keeps the rule but not for those targets. `match.paths` and `match.methods` narrow it further. An exact path costs less than a regex. No match at all is the full removal.
 
-An unscoped exclusion of `941110` on the default WAFPolicy moves the score from 47 to 39. Read the finding on `status.findings` before you widen the match. See [Score](/docs/concepts/score) and the [Exclusion reference](/docs/reference/generated/exclusion).
+An unscoped exclusion of `941110` on the default WAFPolicy moves the score from 47 to 39. Read the finding on `status.findings` before you widen the match. See [Score](/docs/operate/score) and the [Exclusion reference](/docs/reference/generated/exclusion).

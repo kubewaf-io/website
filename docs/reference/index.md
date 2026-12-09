@@ -1,11 +1,11 @@
 ---
-title: Reference
-description: CRD fields, Helm values, and the score API.
+title: CRDs
+description: Field trees for the kubeWAF APIs.
 ---
 
-# Reference
+# CRDs
 
-Field pages are generated from the CRD schemas. Regenerate them with `make reference` after you replace `schema/crds/`. Do not edit `docs/reference/generated/` by hand.
+Each page is the field tree for one kind. A field path is an anchor, for example [`#spec.ruleSetRefs`](/docs/reference/generated/wafpolicy#spec.ruleSetRefs).
 
 | Page | What it covers |
 | --- | --- |
@@ -17,10 +17,5 @@ Field pages are generated from the CRD schemas. Regenerate them with `make refer
 | [SecAction](/docs/reference/generated/secaction) | Unconditional action |
 | [Include](/docs/reference/generated/include) | Virtual path or ConfigMap |
 | [SecLangPolicy](/docs/reference/generated/seclangpolicy) | Raw SecLang attachment |
-| [Score API](/docs/reference/score-api) | `POST /v1/score` |
-| [Helm values](/docs/reference/helm) | Chart values |
-| [Labels](/docs/reference/labels) | Labels the operator reads or writes |
-| [Metrics](/docs/reference/metrics) | Port 8080 |
-| [Conditions](/docs/reference/conditions) | Status conditions |
 
-A field path is an anchor, for example [`#spec.ruleSetRefs`](/docs/reference/generated/wafpolicy#spec.ruleSetRefs). How to use the objects is under [Concepts](/docs/concepts/wafpolicy).
+How to attach a WAFPolicy is on [WAFPolicy](/docs/configure/wafpolicy). Conditions, labels, metrics, and the score API are the other reference pages.

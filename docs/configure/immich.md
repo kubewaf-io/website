@@ -1,11 +1,11 @@
 ---
 title: "Example: Immich"
-description: A platform baseline and Immich exclusions in the app namespace.
+description: A shared baseline and Immich exclusions in the app namespace.
 ---
 
 # Example: Immich
 
-Immich clients send thumbnail cache keys, Range headers, and an OAuth callback. The platform baseline stays strict. The app namespace adds only the exclusions for those requests.
+Immich clients send thumbnail cache keys, Range headers, and an OAuth callback. The shared baseline stays strict. The app namespace adds only the exclusions for those requests.
 
 | Namespace | Objects |
 | --- | --- |

@@ -37,4 +37,4 @@ description: Chart values and their defaults.
 | `podSecurityContext` | restricted | uid/gid/fsGroup 65532, `seccompProfile: RuntimeDefault`. |
 | `securityContext` | restricted | `readOnlyRootFilesystem: true`, drop all capabilities. |
 
-Install and upgrade use `$VERSION`. See [Versions](/docs/versions).
+Install and upgrade use `$VERSION`. See [Upgrades](/docs/install/upgrades).

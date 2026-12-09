@@ -44,4 +44,4 @@ Operator pods and Services use the standard Helm labels:
 
 The pod's `managed-by` value is `Helm`. The extension policy's is `kubewaf`. Do not mix the selectors.
 
-Finalizers, not labels: `waf.kubewaf.io/wafpolicy` on WAFPolicy, `seclang.kubewaf.io/policy` on SecLangPolicy. Delete the objects before you delete the CRDs. See [Versions](/docs/versions).
+Finalizers, not labels: `waf.kubewaf.io/wafpolicy` on WAFPolicy, `seclang.kubewaf.io/policy` on SecLangPolicy. Delete the objects before you delete the CRDs. See [Upgrades](/docs/install/upgrades).

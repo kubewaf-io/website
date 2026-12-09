@@ -1,7 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const reference = [
-  { text: 'Overview', link: '/docs/reference/' },
+const crds = [
   { text: 'WAFPolicy', link: '/docs/reference/generated/wafpolicy' },
   { text: 'RuleSet', link: '/docs/reference/generated/ruleset' },
   { text: 'CRS', link: '/docs/reference/generated/crs' },
@@ -10,11 +9,6 @@ const reference = [
   { text: 'SecAction', link: '/docs/reference/generated/secaction' },
   { text: 'Include', link: '/docs/reference/generated/include' },
   { text: 'SecLangPolicy', link: '/docs/reference/generated/seclangpolicy' },
-  { text: 'Score API', link: '/docs/reference/score-api' },
-  { text: 'Helm values', link: '/docs/reference/helm' },
-  { text: 'Labels', link: '/docs/reference/labels' },
-  { text: 'Metrics', link: '/docs/reference/metrics' },
-  { text: 'Conditions', link: '/docs/reference/conditions' },
 ]
 
 export default defineConfig({
@@ -46,57 +40,66 @@ export default defineConfig({
     outline: { level: [2, 3] },
     search: { provider: 'local' },
     nav: [
-      { text: 'Docs', link: '/docs/' },
-      { text: 'Reference', link: '/docs/reference/' },
+      { text: 'Overview', link: '/docs/overview/', activeMatch: '/docs/overview/' },
+      { text: 'Install', link: '/docs/install/envoy-gateway', activeMatch: '/docs/install/' },
+      { text: 'Configure', link: '/docs/configure/wafpolicy', activeMatch: '/docs/configure/' },
+      { text: 'Operate', link: '/docs/operate/score', activeMatch: '/docs/operate/' },
+      { text: 'Reference', link: '/docs/reference/', activeMatch: '/docs/reference/' },
       { text: 'GitHub', link: 'https://github.com/kubewaf-io/kubewaf' },
     ],
     sidebar: {
       '/docs/': [
         {
-          text: 'Start',
+          text: 'Overview',
+          collapsed: false,
           items: [
-            { text: 'Overview', link: '/docs/' },
-            { text: 'Getting started', link: '/docs/getting-started' },
-            { text: 'Architecture', link: '/docs/architecture' },
-            { text: 'Versions', link: '/docs/versions' },
+            { text: 'What is kubeWAF', link: '/docs/overview/' },
+            { text: 'Getting started', link: '/docs/overview/getting-started' },
           ],
         },
         {
-          text: 'Concepts',
+          text: 'Install',
+          collapsed: false,
           items: [
-            { text: 'WAFPolicy', link: '/docs/concepts/wafpolicy' },
-            { text: 'Rules and RuleSets', link: '/docs/concepts/rulesets' },
-            { text: 'CRS', link: '/docs/concepts/crs' },
-            { text: 'Score', link: '/docs/concepts/score' },
+            { text: 'Envoy Gateway', link: '/docs/install/envoy-gateway' },
+            { text: 'Helm values', link: '/docs/install/helm' },
+            { text: 'Upgrades', link: '/docs/install/upgrades' },
           ],
         },
         {
-          text: 'Platform',
+          text: 'Configure',
+          collapsed: false,
           items: [
-            { text: 'Install', link: '/docs/platform/install' },
-            { text: 'Observability', link: '/docs/platform/observability' },
-            { text: 'Troubleshooting', link: '/docs/platform/troubleshooting' },
+            { text: 'WAFPolicy', link: '/docs/configure/wafpolicy' },
+            { text: 'RuleSets', link: '/docs/configure/rulesets' },
+            { text: 'CRS', link: '/docs/configure/crs' },
+            { text: 'Exclusions', link: '/docs/configure/exclusions' },
+            { text: 'Custom rules', link: '/docs/configure/custom-rules' },
+            { text: 'Example: Immich', link: '/docs/configure/immich' },
           ],
         },
         {
-          text: 'Security',
+          text: 'Operate',
+          collapsed: false,
           items: [
-            { text: 'Shared baselines', link: '/docs/security/baselines' },
-            { text: 'Exclusions', link: '/docs/security/exclusions' },
-            { text: 'Minimum score', link: '/docs/security/minimum-score' },
-            { text: 'Roll out blocking', link: '/docs/security/rollout' },
+            { text: 'Score', link: '/docs/operate/score' },
+            { text: 'Minimum score', link: '/docs/operate/minimum-score' },
+            { text: 'Rollout', link: '/docs/operate/rollout' },
+            { text: 'Observability', link: '/docs/operate/observability' },
+            { text: 'Troubleshooting', link: '/docs/operate/troubleshooting' },
           ],
         },
         {
-          text: 'Applications',
+          text: 'Reference',
+          collapsed: false,
           items: [
-            { text: 'Protect a route', link: '/docs/apps/protect' },
-            { text: 'Custom rules', link: '/docs/apps/custom-rules' },
-            { text: 'Status and false positives', link: '/docs/apps/status' },
-            { text: 'Example: Immich', link: '/docs/apps/immich' },
+            { text: 'CRDs', link: '/docs/reference/', collapsed: false, items: crds },
+            { text: 'Conditions', link: '/docs/reference/conditions' },
+            { text: 'Labels', link: '/docs/reference/labels' },
+            { text: 'Metrics', link: '/docs/reference/metrics' },
+            { text: 'Score API', link: '/docs/reference/score-api' },
           ],
         },
-        { text: 'Reference', items: reference },
       ],
     },
     footer: {

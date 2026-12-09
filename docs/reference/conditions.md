@@ -38,4 +38,4 @@ SecRule, SecAction, and Include use a single condition:
 
 ## Findings
 
-Findings are not conditions. They hang off `status.findings` on WAFPolicy. The reason strings are documented in [Score](/docs/concepts/score). `CRSOverridden` is a finding prefix, not a condition type.
+Findings are not conditions. They hang off `status.findings` on WAFPolicy. The reason strings are documented in [Score](/docs/operate/score). `CRSOverridden` is a finding prefix, not a condition type.

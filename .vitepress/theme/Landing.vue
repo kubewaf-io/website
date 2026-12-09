@@ -10,8 +10,10 @@ import HowItWorks from './HowItWorks.vue'
         kubeWAF
       </a>
       <nav class="kw-nav" aria-label="Primary">
-        <a href="/docs/">Documentation</a>
-        <a href="/docs/getting-started">Get started</a>
+        <a href="/docs/overview/">Overview</a>
+        <a href="/docs/install/envoy-gateway">Install</a>
+        <a href="/docs/configure/wafpolicy">Configure</a>
+        <a href="/docs/operate/score">Operate</a>
         <a href="/docs/reference/">Reference</a>
         <a href="https://github.com/kubewaf-io/kubewaf">GitHub</a>
       </nav>
@@ -27,8 +29,8 @@ import HowItWorks from './HowItWorks.vue'
             Policies, shared baselines, and exclusions are Kubernetes objects.
           </p>
           <div class="kw-actions">
-            <a class="kw-btn kw-btn-primary" href="/docs/getting-started">Get started</a>
-            <a class="kw-btn kw-btn-secondary" href="/docs/">Read the docs</a>
+            <a class="kw-btn kw-btn-primary" href="/docs/overview/getting-started">Get started</a>
+            <a class="kw-btn kw-btn-secondary" href="/docs/overview/">Read the docs</a>
           </div>
         </div>
         <pre class="kw-code"><span class="kw-code-label">A route WAFPolicy</span>
@@ -68,19 +70,19 @@ spec:
         <h2>Where to start</h2>
         <div class="kw-roles">
           <div>
-            <h3>Platform</h3>
-            <p>Install the operator next to Envoy Gateway, upgrade CRDs, and read logs and metrics.</p>
-            <a href="/docs/platform/install">Install on Envoy Gateway</a>
+            <h3>Install</h3>
+            <p>Envoy Gateway, the operator chart, and CRD upgrades.</p>
+            <a href="/docs/install/envoy-gateway">Envoy Gateway</a>
           </div>
           <div>
-            <h3>Security</h3>
-            <p>Set a CRS baseline, share it with ReferenceGrant, and reject weak WAFPolicies with Kyverno.</p>
-            <a href="/docs/security/baselines">Shared baselines</a>
+            <h3>Configure</h3>
+            <p>Attach a WAFPolicy, share a RuleSet, and add exclusions.</p>
+            <a href="/docs/configure/wafpolicy">WAFPolicy</a>
           </div>
           <div>
-            <h3>Applications</h3>
-            <p>Protect one route, add an exclusion when a rule misfires, and read the score on the object.</p>
-            <a href="/docs/apps/protect">Protect a route</a>
+            <h3>Operate</h3>
+            <p>Read the score, roll out blocking, and check the proxy log.</p>
+            <a href="/docs/operate/score">Score</a>
           </div>
         </div>
       </section>

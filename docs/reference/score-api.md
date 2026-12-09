@@ -26,8 +26,8 @@ A WAFPolicy with only the defaults is HTTP 200:
 {"value":47,"grade":"D","findings":[{"points":20,"reason":"paranoia 1"},{"points":15,"reason":"Blocking"},{"points":4,"reason":"RequestOnly inspection"},{"points":8,"reason":"request body access"}]}
 ```
 
-`value` is 0–100. Grades are in [Score](/docs/concepts/score). `findings` is always an array.
+`value` is 0–100. Grades are in [Score](/docs/operate/score). `findings` is always an array.
 
 A reference that cannot be resolved is also HTTP 200. `value` and `grade` are omitted and `error` is set. A body that is not JSON is HTTP 400. Any method other than POST is 405.
 
-Kyverno Enforce has to call this endpoint. A policy that only reads `status.score` does not see the object being submitted. The sample is on [Minimum score](/docs/security/minimum-score).
+Kyverno Enforce has to call this endpoint. A policy that only reads `status.score` does not see the object being submitted. The sample is on [Minimum score](/docs/operate/minimum-score).
