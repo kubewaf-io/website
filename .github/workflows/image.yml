@@ -65,6 +65,29 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.SITE_DIR }}/package-lock.json
+
+      - name: Browser check against the image
+        working-directory: ${{ env.SITE_DIR }}
+        run: |
+          set -euo pipefail
+          npm ci
+          npx playwright install --with-deps chromium
+          docker build -t kubewaf-website:ci .
+          docker rm -f kubewaf-website >/dev/null 2>&1 || true
+          docker run -d --name kubewaf-website -p 8080:8080 kubewaf-website:ci
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8080/; then
+              break
+            fi
+            sleep 1
+          done
+          node scripts/browser-check.mjs
+
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 

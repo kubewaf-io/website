@@ -24,6 +24,9 @@ export default defineConfig({
   description: 'Kubernetes operator that attaches OWASP CRS, through Coraza, to Envoy Gateway.',
   lang: 'en-US',
   cleanUrls: true,
+  // Keep site data and the page hash map in an external file. An inline
+  // script is blocked by the image's script-src 'self' policy.
+  metaChunk: true,
   lastUpdated: false,
   ignoreDeadLinks: false,
   srcExclude: ['README.md', 'schema/**', 'examples/**', 'scripts/**', 'snippets/**'],
