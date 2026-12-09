@@ -1,0 +1,10 @@
+# kube-proxy in iptables mode needs the xt_statistic module. Hosts without it
+# never program ClusterIP, and the admission webhook then times out.
+# This is the configuration the operator end-to-end test uses.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  kubeProxyMode: nftables
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0

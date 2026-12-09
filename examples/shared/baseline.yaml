@@ -1,0 +1,91 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: waf-system
+---
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: SecRule
+metadata:
+  name: block-scanners
+  namespace: waf-system
+  labels:
+    kubewaf.io/tier: baseline
+spec:
+  order: 10
+  metadata:
+    id: 910001
+    phase: 1
+    message: scanner user-agent
+  chain:
+    - targets:
+        - name: REQUEST_HEADERS
+          selector: User-Agent
+      operator:
+        name: rx
+        value: (?i)(sqlmap|nikto|nessus|masscan|zgrab)
+      actions:
+        disruptive:
+          type: deny
+        data:
+          - type: status
+            value: "403"
+---
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: CRS
+metadata:
+  name: baseline-crs
+  namespace: waf-system
+spec:
+  paranoia: 2
+---
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: RuleSet
+metadata:
+  name: baseline
+  namespace: waf-system
+  labels:
+    kubewaf.io/tier: baseline
+spec:
+  ruleRefs:
+    - group: seclang.kubewaf.io
+      kind: SecRule
+      selector:
+        matchLabels:
+          kubewaf.io/tier: baseline
+    - group: seclang.kubewaf.io
+      kind: CRS
+      name: baseline-crs
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: default-baseline
+  namespace: waf-system
+spec:
+  from:
+    - group: waf.kubewaf.io
+      kind: Protection
+      namespace: default
+  to:
+    - group: seclang.kubewaf.io
+      kind: RuleSet
+      name: baseline
+---
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: Protection
+metadata:
+  name: edge
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: backend
+  mode: Blocking
+  inspection: RequestOnly
+  requestBodyAccess: true
+  ruleSetRefs:
+    - group: seclang.kubewaf.io
+      kind: RuleSet
+      name: baseline
+      namespace: waf-system

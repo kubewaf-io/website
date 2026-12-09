@@ -1,0 +1,18 @@
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: CRS
+metadata:
+  name: baseline-crs
+  namespace: waf-system
+spec:
+  paranoia: 2
+  detectionParanoia: 2
+  inboundAnomalyThreshold: 5
+  outboundAnomalyThreshold: 4
+  earlyBlocking: false
+  samplingPercentage: 100
+  allowedMethods:
+    - GET
+    - HEAD
+    - POST
+    - OPTIONS
+  validateUTF8Encoding: true

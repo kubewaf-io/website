@@ -1,0 +1,86 @@
+<template>
+  <div class="kw-page">
+    <header class="kw-wrap kw-top">
+      <a class="kw-brand" href="/">
+        <img src="/assets/logo-icon.svg" alt="" width="28" height="28" />
+        kubeWAF
+      </a>
+      <nav class="kw-nav" aria-label="Primary">
+        <a href="/docs/">Documentation</a>
+        <a href="/docs/getting-started">Get started</a>
+        <a href="/docs/reference/">Reference</a>
+        <a href="https://github.com/kubewaf-io/kubewaf">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="kw-wrap kw-hero">
+        <div>
+          <p class="kw-kicker">Kubernetes WAF operator</p>
+          <h1>OWASP CRS on the gateway you already run</h1>
+          <p class="kw-lead">
+            kubeWAF compiles ModSecurity rules and the OWASP Core Rule Set into SecLang and attaches them to Envoy Gateway.
+            Policies, shared baselines, and exclusions are Kubernetes objects. Buzz-IT GmbH maintains the operator.
+          </p>
+          <div class="kw-actions">
+            <a class="kw-btn kw-btn-primary" href="/docs/getting-started">Get started</a>
+            <a class="kw-btn kw-btn-secondary" href="/docs/">Read the docs</a>
+          </div>
+          <p class="kw-note">API <code>v1alpha1</code>. The pages match operator commit <code>131bdff44593</code>.</p>
+        </div>
+        <pre class="kw-code"><span class="kw-code-label">A route protection</span>
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: Protection
+metadata:
+  name: crs
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: backend
+  mode: Blocking
+  inspection: RequestOnly</pre>
+      </section>
+
+      <section class="kw-wrap kw-section">
+        <h2>What the operator does</h2>
+        <p class="kw-prose">
+          A Protection names a Gateway or an HTTPRoute. The operator resolves any RuleSets you attach, chooses one CRS setup, and writes the SecLang into an EnvoyExtensionPolicy.
+          Envoy Gateway delivers that policy to Envoy. Coraza, loaded as a dynamic module the platform installed, evaluates the request.
+        </p>
+        <ol class="kw-steps">
+          <li><strong>1. Attach</strong><span>Point a Protection at a Gateway or one HTTPRoute. A route policy replaces the gateway policy for that route.</span></li>
+          <li><strong>2. Compile</strong><span>CRS comes with the operator. Your RuleSets add setup, exclusions, and custom rules. One CRS object wins.</span></li>
+          <li><strong>3. Enforce</strong><span>Blocking denies at the gateway. DetectionOnly logs the same rules and lets the request through.</span></li>
+        </ol>
+      </section>
+
+      <section class="kw-wrap kw-section">
+        <h2>Where to start</h2>
+        <div class="kw-roles">
+          <div>
+            <h3>Platform</h3>
+            <p>Install the operator next to Envoy Gateway, upgrade CRDs, and read logs and metrics.</p>
+            <a href="/docs/platform/install">Install on Envoy Gateway</a>
+          </div>
+          <div>
+            <h3>Security</h3>
+            <p>Set a CRS baseline, share it with ReferenceGrant, and reject weak Protections with Kyverno.</p>
+            <a href="/docs/security/baselines">Shared baselines</a>
+          </div>
+          <div>
+            <h3>Applications</h3>
+            <p>Protect one route, add an exclusion when a rule misfires, and read the score on the object.</p>
+            <a href="/docs/apps/protect">Protect a route</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="kw-wrap kw-foot">
+      <span>Buzz-IT GmbH, Bern. Apache License 2.0.</span>
+      <span><a href="https://github.com/kubewaf-io/kubewaf">github.com/kubewaf-io/kubewaf</a></span>
+    </footer>
+  </div>
+</template>

@@ -1,0 +1,19 @@
+{
+  "name": "kubewaf-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build && node scripts/sitemap.mjs",
+    "preview": "vitepress preview --host 127.0.0.1 --port 4173",
+    "reference": "python3 scripts/generate-reference.py",
+    "reference:check": "python3 scripts/generate-reference.py --check",
+    "links": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/public-sans": "^5.2.5",
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  }
+}
