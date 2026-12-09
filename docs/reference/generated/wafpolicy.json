@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "505bb38e9b31",
+  "sourceCommit": "08c74e976cbb",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
   "validations": [
     "at most 16 ruleSetRefs",

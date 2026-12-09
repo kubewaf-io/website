@@ -24,10 +24,11 @@ description: Chart values and their defaults.
 | `exclusion.protectedRules` | `949110`, `959100`, `980000-980999`, `901000-901999` | Ids an Exclusion cannot remove. |
 | `metrics.enabled` | `true` | Service `<fullname>-metrics` on port 8080. |
 | `metrics.clientNamespace` | `""` | Namespace allowed to scrape 8080. Empty leaves the port closed. |
-| `score.enabled` | `false` | `POST /v1/score`. |
+| `score.enabled` | `false` | `POST /v1/score` over HTTPS. |
 | `score.port` | `8090` | |
 | `score.clientNamespace` | `kyverno` | Namespace allowed to call the score port. |
-| `resources` | `{}` | |
+| `resources.requests` | cpu `100m`, memory `128Mi` | |
+| `resources.limits` | cpu `1`, memory `512Mi` | |
 | `nodeSelector` | `{}` | |
 | `tolerations` | `[]` | |
 | `affinity` | `{}` | |

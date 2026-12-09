@@ -7,7 +7,7 @@ description: Reject a weak WAFPolicy at admission.
 
 `status.score` is written after admission. To reject a weak object as it is created, call [POST /v1/score](/docs/reference/score-api).
 
-The listener is off until you set `score.enabled=true`. It is plain HTTP on port 8090. For a release named `kubewaf` in `kubewaf-system` the URL is `http://kubewaf-score.kubewaf-system.svc:8090/v1/score`. The caller sends `Authorization: Bearer` for a subject that can `get` `wafpolicies.waf.kubewaf.io` in the object's namespace. The NetworkPolicy allows that port from `score.clientNamespace` (default `kyverno`).
+The listener is off until you set `score.enabled=true`. It is HTTPS on port 8090. For a release named `kubewaf` in `kubewaf-system` the URL is `https://kubewaf-score.kubewaf-system.svc:8090/v1/score`. Set `caBundle` to the CA in Secret `kubewaf-score-certs`. The caller sends `Authorization: Bearer` for a subject that can `get` `wafpolicies.waf.kubewaf.io` in the object's namespace. The NetworkPolicy allows that port from `score.clientNamespace` (default `kyverno`).
 
 <<< @/examples/security/kyverno-enforce.yaml
 

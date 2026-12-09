@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "505bb38e9b31",
+  "sourceCommit": "08c74e976cbb",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: Include\nmetadata:\n  name: crs-setup\nspec:\n  placement: BeforeCRS\n  virtualPath: \"@crs-setup.conf\"\n",
   "validations": [
     "set exactly one of virtualPath or configMapRef"

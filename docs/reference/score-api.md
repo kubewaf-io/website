@@ -7,14 +7,14 @@ description: POST /v1/score request and response.
 
 `POST /v1/score` scores a WAFPolicy without creating it. It does not write `status.score` and it does not update `kubewaf_wafpolicy_score`.
 
-The chart leaves it off. Set `score.enabled=true`. The Service is `<release>-score` on port 8090. The listener is plain HTTP.
+The chart leaves it off. Set `score.enabled=true`. The Service is `<release>-score` on port 8090, and it is HTTPS. The chart stores the CA in Secret `<release>-score-certs` (`ca.crt`).
 
 Send `Authorization: Bearer <token>`. The token's subject must be able to `get` `wafpolicies.waf.kubewaf.io` in the object's namespace. A missing token is HTTP 401. A token that is not allowed is HTTP 403. Both return `{"findings":[],"error":"denied"}` and no `value`.
 
 `Content-Type: application/json`. The body is a WAFPolicy, `{"object": <WAFPolicy>}`, `{"request.object": <WAFPolicy>}`, or an AdmissionReview whose `request.object` is a WAFPolicy. `metadata.namespace` is required. The WAFPolicy does not have to exist.
 
 ```bash
-curl -sS -X POST http://127.0.0.1:8090/v1/score \
+curl -sS --cacert ca.crt -X POST https://127.0.0.1:8090/v1/score \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"apiVersion":"waf.kubewaf.io/v1alpha1","kind":"WAFPolicy","metadata":{"name":"edge","namespace":"default"},"spec":{"targetRefs":[{"group":"gateway.networking.k8s.io","kind":"HTTPRoute","name":"backend"}]}}'

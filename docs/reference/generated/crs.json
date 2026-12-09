@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "505bb38e9b31",
+  "sourceCommit": "08c74e976cbb",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: CRS\nmetadata:\n  name: baseline-crs\nspec:\n  paranoia: 2\n",
   "validations": [
     "detectionParanoia must be greater than or equal to paranoia"

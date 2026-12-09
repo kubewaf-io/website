@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "505bb38e9b31",
+  "sourceCommit": "08c74e976cbb",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecLangPolicy\nmetadata:\n  name: edge\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: Gateway\n      name: eg\n  rules:\n    - kind: SecRule\n      name: block-sqlmap\n",
   "validations": [
     "targetRefs must be a Gateway or HTTPRoute in gateway.networking.k8s.io",
@@ -276,22 +276,6 @@
         {
           "label": "pattern",
           "value": "^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$"
-        }
-      ],
-      "children": []
-    },
-    {
-      "name": "postDirectives",
-      "path": "spec.postDirectives",
-      "type": "string[]",
-      "required": false,
-      "description": "PostDirectives are SecLang lines written at the end of the after file. Intended for SecRuleRemoveById, SecRuleRemoveByTag, SecRuleUpdateTargetById.",
-      "default": null,
-      "enum": [],
-      "constraints": [
-        {
-          "label": "max items",
-          "value": "64"
         }
       ],
       "children": []

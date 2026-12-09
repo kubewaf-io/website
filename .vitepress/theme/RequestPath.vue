@@ -108,9 +108,9 @@ const sheets = {
     yaml: "apiVersion: gateway.networking.k8s.io/v1\nkind: Gateway\nmetadata:\n  name: eg\nspec:\n  infrastructure:\n    parametersRef:\n      group: gateway.envoyproxy.io\n      kind: EnvoyProxy\n      name: platform",
   },
   waf: {
-    title: 'Coraza + CRS',
-    text: 'Coraza evaluates the request inside Envoy. CRS 4.25, paranoia 1, inbound threshold 5.',
-    yaml: "dynamicModules:\n  - name: composer\n    doNotClose: true",
+    title: 'WAFPolicy',
+    text: 'Attaches to a Gateway or HTTPRoute in the same namespace. mode is Blocking or DetectionOnly. inspection is Full or RequestOnly.',
+    yaml: "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: crs\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: backend\n  mode: Blocking\n  inspection: RequestOnly\n  ruleSetRefs:\n    - name: baseline\n  customRules:\n    - name: block-sqlmap\nstatus:\n  score:\n    value: 47\n    grade: D",
   },
   route: {
     title: 'HTTPRoute',
@@ -183,7 +183,7 @@ const nodes = computed(() => catalog.value.map((node, index) => {
       state,
       vertical: vertical.value,
       badge: blocked ? '403' : state === 'pass' && node.id === 'app' && view.value === 'request' && !scenario.value.stopAt ? '200' : '',
-      detail: blocked ? `${scenario.value.rule} · score ${scenario.value.score}` : node.id === 'waf' ? 'Coraza + CRS' : '',
+      detail: blocked ? `${scenario.value.rule} · score ${scenario.value.score}` : '',
       selected: selected.value === node.id,
     },
   }
