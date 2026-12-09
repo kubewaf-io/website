@@ -14,8 +14,8 @@ metadata:
   name: baseline-crs
   namespace: waf-system
 spec:
-  paranoiaLevel: 1
-  inboundAnomalyScoreThreshold: 5
+  paranoia: 1
+  inboundAnomalyThreshold: 5
 ```
 
 With no CRS object, paranoia is 1 and the inbound threshold stays 5. Blocking denies when the inbound anomaly score reaches that threshold (rule `949110`).

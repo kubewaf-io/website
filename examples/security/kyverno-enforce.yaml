@@ -43,9 +43,9 @@ spec:
             service:
               url: https://kubewaf-score.kubewaf-system.svc:8090/v1/score
               caBundle: "{{ scoreCA }}"
-            headers:
-              - key: Authorization
-                value: "Bearer {{ scoreToken }}"
+              headers:
+                - key: Authorization
+                  value: "Bearer {{ scoreToken }}"
             data:
               - key: object
                 value: "{{ request.object }}"

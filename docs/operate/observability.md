@@ -20,7 +20,7 @@ Phase-5 rule `980100` logs one JSON object, schema `v2`, when the inbound anomal
 | `schema` | `v2` |
 | `event` | `kubewaf.block` or `kubewaf.detect` |
 | `action` | `deny` or `detect` |
-| `policy` | `namespace/name` |
+| `policy` | `namespace/p-<name>`, for example `immich/p-immich` |
 | `policy_kind` | `WAFPolicy` |
 | `host`, `method`, `path` | URL-encoded client fields |
 | `score` | Blocking inbound anomaly score |
@@ -31,7 +31,7 @@ Phase-5 rule `980100` logs one JSON object, schema `v2`, when the inbound anomal
 | `matches_truncated` | `1` when the list was cut |
 
 ```json
-{"schema":"v2","event":"kubewaf.block","action":"deny","policy":"shop/checkout","policy_kind":"WAFPolicy","route":"shop/HTTPRoute/checkout","host":"www.example.com","method":"GET","path":"%2F","client_ip":"10.0.0.8","score":"5","threshold":"5","paranoia":"1","request_id":"8f2c","scores":{"pl1":"5","pl2":"0","pl3":"0","pl4":"0"},"families":{"sqli":"5","xss":"0","rfi":"0","lfi":"0","rce":"0","php":"0","protocol":"0","session":"0"},"matches":".942100%2F2%3AARGS%3Aid~","matches_truncated":"0"}
+{"schema":"v2","event":"kubewaf.block","action":"deny","policy":"shop/p-checkout","policy_kind":"WAFPolicy","route":"shop/HTTPRoute/checkout","host":"www.example.com","method":"GET","path":"%2F","client_ip":"10.0.0.8","score":"5","threshold":"5","paranoia":"1","request_id":"8f2c","scores":{"pl1":"5","pl2":"0","pl3":"0","pl4":"0"},"families":{"sqli":"5","xss":"0","rfi":"0","lfi":"0","rce":"0","php":"0","protocol":"0","session":"0"},"matches":".942100%2F2%3AARGS%3Aid~","matches_truncated":"0"}
 ```
 
 ```bash

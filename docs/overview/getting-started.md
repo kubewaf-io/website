@@ -94,6 +94,8 @@ spec:
       loadGlobally: false
 ```
 
+Save the manifest above as `envoyproxy.yaml`.
+
 ```bash
 kubectl apply -f envoyproxy.yaml
 kubectl patch gateway eg -n default --type merge -p \
@@ -111,11 +113,12 @@ kubectl -n envoy-gateway-system port-forward "svc/${SVC}" 8888:80
 
 ## Operator
 
-Install Envoy Gateway before this. The chart version is `0.2.0-beta.1`. CRD upgrades are on [Upgrades](/docs/install/upgrades).
+Install Envoy Gateway before this. CRD upgrades are on [Upgrades](/docs/install/upgrades).
 
 ```bash
+VERSION=0.2.0-beta.1
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
-  --version 0.2.0-beta.1 \
+  --version "$VERSION" \
   --namespace kubewaf-system --create-namespace \
   --wait --timeout 5m
 ```
@@ -137,6 +140,8 @@ spec:
       name: backend
   mode: Blocking
 ```
+
+Save the manifest above as `wafpolicy.yaml`.
 
 ```bash
 kubectl apply -f wafpolicy.yaml

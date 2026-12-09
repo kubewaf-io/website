@@ -9,7 +9,7 @@ Immich clients send thumbnail cache keys, Range headers, and an OAuth callback. 
 
 | Namespace | Objects |
 | --- | --- |
-| `waf-system` | Scanner rules, a Session-A exclusion, `baseline-crs` at paranoia 2, RuleSet `baseline`, a ReferenceGrant |
+| `waf-system` | Scanner rules, a Session-A exclusion, `immich-shared-crs` at paranoia 2, RuleSet `immich-shared`, a ReferenceGrant |
 | `immich` | `immich-crs` at paranoia 4, the app exclusions, RuleSet `immich`, WAFPolicy `immich` |
 
 The WAFPolicy selects both RuleSets. `immich-crs` wins because its RuleSet is in the WAFPolicy's namespace. The parent Gateway of HTTPRoute `immich` must be in the `immich` namespace too. This file does not create that route.

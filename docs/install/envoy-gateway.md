@@ -17,8 +17,9 @@ helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm \
 Each Gateway must reference an EnvoyProxy that loads Composer. The manifest is in [Getting started](/docs/overview/getting-started#composer-on-the-proxy). `moduleName` on a WAFPolicy must match `dynamicModules[].name` (the sample uses `composer`). `GODEBUG=cgocheck=0` and `doNotClose: true` are required. A custom Composer image must be built with Coraza's `coraza.disabled_operators.inspectFile` tag. Pin either a Tetrate image built with that tag, or a kubeWAF Composer image, on the EnvoyProxy.
 
 ```bash
+VERSION=0.2.0-beta.1
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
-  --version 0.2.0-beta.1 \
+  --version "$VERSION" \
   --namespace kubewaf-system --create-namespace \
   --wait --timeout 5m
 ```

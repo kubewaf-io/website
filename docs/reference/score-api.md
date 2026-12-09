@@ -13,8 +13,13 @@ Send `Authorization: Bearer <token>`. The token's subject must be able to `get` 
 
 `Content-Type: application/json`. The body is a WAFPolicy, `{"object": <WAFPolicy>}`, `{"request.object": <WAFPolicy>}`, or an AdmissionReview whose `request.object` is a WAFPolicy. `metadata.namespace` is required. The WAFPolicy does not have to exist.
 
+For a release named `kubewaf` in `kubewaf-system`, the chart stores the CA in Secret `kubewaf-score-certs`, key `ca.crt`. The certificate is for `kubewaf-score.kubewaf-system.svc`, `kubewaf-score.kubewaf-system.svc.cluster.local`, and `localhost`. The caller needs a Role that can `get` `wafpolicies` in the object's namespace.
+
 ```bash
-curl -sS --cacert ca.crt -X POST https://127.0.0.1:8090/v1/score \
+kubectl get secret kubewaf-score-certs -n kubewaf-system \
+  -o jsonpath='{.data.ca\.crt}' | base64 -d > ca.crt
+kubectl -n kubewaf-system port-forward svc/kubewaf-score 8090:8090
+curl -sS --cacert ca.crt -X POST https://localhost:8090/v1/score \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"apiVersion":"waf.kubewaf.io/v1alpha1","kind":"WAFPolicy","metadata":{"name":"edge","namespace":"default"},"spec":{"targetRefs":[{"group":"gateway.networking.k8s.io","kind":"HTTPRoute","name":"backend"}]}}'

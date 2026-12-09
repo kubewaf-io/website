@@ -17,12 +17,12 @@ spec:
   reason: checkout encodes this parameter
   rules:
     ids: [941110]
-  match:
-    variables: ["ARGS:q"]
+  targets:
+    - ARGS:q
 ```
 
 `rules.ids` removes those rule ids. `rules.tags` removes rules with those tags. `OWASP_CRS` and `paranoia-level/*` cost more on the score than `attack-*`. A tag with no target, path, or method removes the rules everywhere that RuleSet applies.
 
-`match.variables` keeps the rule but not for those targets. `match.paths` and `match.methods` narrow it further. An exact path costs less than a regex. No match at all is the full removal.
+`spec.targets` keeps the rule but not for those variables. `match.paths` and `match.methods` narrow it further. An exact path costs less than a regex. No match at all is the full removal.
 
 An unscoped exclusion of `941110` on the default WAFPolicy moves the score from 47 to 39. Read the finding on `status.findings` before you widen the match. See [Score](/docs/operate/score) and the [Exclusion reference](/docs/reference/generated/exclusion).
