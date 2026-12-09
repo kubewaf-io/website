@@ -48,7 +48,7 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ env.SITE_DIR }}/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: docker build -t kubewaf-website:ci .
       - run: docker run -d --name kubewaf-website -p 8080:8080 kubewaf-website:ci
       - run: |

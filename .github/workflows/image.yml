@@ -76,7 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
           docker build -t kubewaf-website:ci .
           docker rm -f kubewaf-website >/dev/null 2>&1 || true
           docker run -d --name kubewaf-website -p 8080:8080 kubewaf-website:ci
