@@ -1,13 +1,5 @@
 <script setup>
-import { defineAsyncComponent, onMounted, ref } from 'vue'
-import RequestPathFallback from './RequestPathFallback.vue'
-
-const ready = ref(false)
-const RequestPath = defineAsyncComponent(() => import('./RequestPath.vue'))
-
-onMounted(() => {
-  ready.value = true
-})
+import HowItWorks from './HowItWorks.vue'
 </script>
 
 <template>
@@ -39,7 +31,7 @@ onMounted(() => {
             <a class="kw-btn kw-btn-secondary" href="/docs/">Read the docs</a>
           </div>
         </div>
-        <pre class="kw-code"><span class="kw-code-label">A route protection</span>
+        <pre class="kw-code"><span class="kw-code-label">A route WAFPolicy</span>
 apiVersion: waf.kubewaf.io/v1alpha1
 kind: WAFPolicy
 metadata:
@@ -54,15 +46,10 @@ spec:
   inspection: RequestOnly</pre>
       </section>
 
-      <section class="kw-wrap kw-section" aria-labelledby="kw-path-title">
-        <h2 id="kw-path-title">Request path</h2>
-        <p class="kw-prose">
-          Envoy Gateway inspects the request with Coraza and the CRS. A match stops there. Anything else is forwarded to the route's Service.
-        </p>
-        <figure class="kw-path">
-          <RequestPath v-if="ready" />
-          <RequestPathFallback v-else />
-        </figure>
+      <section class="kw-wrap kw-section" aria-labelledby="kw-how-title">
+        <h2 id="kw-how-title">How it works</h2>
+        <p class="kw-prose">A WAFPolicy on the route inspects every request and reports a score.</p>
+        <HowItWorks />
       </section>
 
       <section class="kw-wrap kw-section">

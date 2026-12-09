@@ -245,8 +245,7 @@ body:has(.kw-page) .vp-doc {
   font-family: var(--vp-font-family-base);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .kw-section {
