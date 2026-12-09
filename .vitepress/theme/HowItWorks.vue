@@ -86,7 +86,7 @@
         <ul class="fields">
           <li><span>mode</span><span>Blocking | DetectionOnly</span></li>
           <li><span>inspection</span><span>Full | RequestOnly</span></li>
-          <li><span>ruleSetRefs</span><span>OWASP CRS, exclusions</span></li>
+          <li><span>ruleSetRefs</span><span>RuleSet, then CRS</span></li>
           <li><span>customRules</span><span>your own rules</span></li>
         </ul>
       </article>

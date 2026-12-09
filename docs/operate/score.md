@@ -35,7 +35,7 @@ kubectl describe wafp checkout -n shop
 
 `Ready` is False until `RulesResolved`, `Accepted`, `EngineReady`, and `Programmed` are True. The reason on the False condition is the thing to fix. The list is in [Conditions](/docs/reference/conditions).
 
-`status.findings` lists what lowered the score. An exclusion finding names the rule id and the points. Narrow the exclusion if the cost is the whole tag. See [Exclusions](/docs/configure/exclusions).
+`status.findings` sits beside `status.score`. It lists what lowered the score. An exclusion finding names the rule id and the points. Narrow the exclusion if the cost is the whole tag. See [Exclusions](/docs/configure/exclusions).
 
 A blocked request is in the Envoy log, not on the WAFPolicy. Rule `942100` is a SQL injection match. Rule `949110` is the anomaly score reaching the threshold. How to read that line is in [Observability](/docs/operate/observability).
 

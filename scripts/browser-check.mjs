@@ -8,6 +8,8 @@ import http from 'node:http'
 const base = process.env.SITE_URL || 'http://127.0.0.1:8080'
 const paths = [
   '/',
+  '/blog/',
+  '/blog/0.2.0-beta.1',
   '/docs/overview/',
   '/docs/overview/getting-started',
   '/docs/install/envoy-gateway',

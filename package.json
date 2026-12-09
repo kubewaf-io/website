@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",
-    "build": "vitepress build && node scripts/externalize-inline-scripts.mjs && node scripts/sitemap.mjs",
+    "build": "vitepress build && node scripts/externalize-inline-scripts.mjs && node scripts/feed.mjs && node scripts/sitemap.mjs",
     "preview": "vitepress preview --host 127.0.0.1 --port 4173",
     "reference": "python3 scripts/generate-reference.py",
     "reference:check": "python3 scripts/generate-reference.py --check",

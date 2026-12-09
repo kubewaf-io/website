@@ -17,7 +17,7 @@ A request hits Envoy, then Coraza, then the application. In `Blocking` mode a de
 
 `inspection: RequestOnly` is phases 1 and 2. `Full` also runs phases 3, 4, and 5. Response body rules also need `responseBodyAccess: true`.
 
-When a WAFPolicy changes, the operator compiles SecLang and writes one EnvoyExtensionPolicy (`kubewaf-p-<name>`). Envoy Gateway delivers that policy to Envoy. The bundle is CRS setup, `Include @owasp_crs/*.conf`, a built-in exclusion of the HTTP/2 pseudo-headers, then your RuleSets. A RuleSet in the WAFPolicy's namespace wins over one in another namespace. There is no inline CRS field on WAFPolicy.
+When a WAFPolicy changes, the operator compiles SecLang and writes one EnvoyExtensionPolicy (`kubewaf-p-<name>`). Envoy Gateway delivers that policy to Envoy. Every policy includes the embedded OWASP CRS. Paranoia and the other setup values come from a CRS object named by a RuleSet: `ruleSetRefs` selects the RuleSet, and the RuleSet names the CRS. A RuleSet in the WAFPolicy's namespace wins over one in another namespace. Two CRS objects at the same rank are a conflict.
 
 Cilium and Istio are not a data plane here. The WAFPolicy stays `EngineReady=False` / `ModuleMissing` until the Gateway's `parametersRef` points at an EnvoyProxy that loads Composer. See [Envoy Gateway](/docs/install/envoy-gateway).
 

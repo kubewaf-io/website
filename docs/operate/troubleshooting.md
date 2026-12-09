@@ -22,4 +22,4 @@ kubectl describe wafp crs -n default
 
 A blocked request is one JSON line, schema `v2`. `host`, `method`, and `path` are URL-encoded. The fields are on [Observability](/docs/operate/observability).
 
-There is no `spec.crs`. Put CRS setup on a `CRS` object named by a RuleSet. See [CRS](/docs/configure/crs).
+Paranoia comes from a CRS object named by a RuleSet. The WAFPolicy selects that RuleSet with `ruleSetRefs`. See [CRS](/docs/configure/crs).

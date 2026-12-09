@@ -35,7 +35,7 @@ kubectl get wafp checkout -n shop
 
 `mode` is `Blocking` (default) or `DetectionOnly`. `inspection` is `RequestOnly` (default) or `Full`. `moduleName` defaults to `composer` and must match the EnvoyProxy.
 
-With no RuleSet, this is CRS at paranoia 1. That object scores 47, grade D.
+Every policy includes the embedded OWASP CRS. With no CRS object, paranoia is 1. That object scores 47, grade D. To change paranoia, `ruleSetRefs` names a RuleSet and that RuleSet names a CRS object. The chain is on [CRS](/docs/configure/crs).
 
 `ruleSetRefs` selects RuleSets by name or label, up to 16. A name in another namespace needs a ReferenceGrant. Deleting that grant removes the EnvoyExtensionPolicy. The route then has no WAF at all, including rules that did not come from that RuleSet. Sharing a RuleSet is on [RuleSets](/docs/configure/rulesets).
 

@@ -125,7 +125,7 @@ helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
 
 ## WAFPolicy
 
-With no CRS object, paranoia is 1 and the inbound anomaly threshold is 5.
+With no CRS object, this policy uses the embedded CRS at paranoia 1 and an inbound anomaly threshold of 5. To change that, `ruleSetRefs` names a RuleSet and the RuleSet names a CRS object. The chain is on [CRS](/docs/configure/crs).
 
 ```yaml
 apiVersion: waf.kubewaf.io/v1alpha1

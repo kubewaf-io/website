@@ -15,6 +15,7 @@ import HowItWorks from './HowItWorks.vue'
         <a href="/docs/configure/wafpolicy">Configure</a>
         <a href="/docs/operate/score">Operate</a>
         <a href="/docs/reference/">Reference</a>
+        <a href="/blog/">Blog</a>
         <a href="mailto:hello@kubewaf.io">Contact</a>
         <a href="https://github.com/kubewaf-io/kubewaf">GitHub</a>
       </nav>
@@ -62,7 +63,7 @@ spec:
         </p>
         <ol class="kw-steps">
           <li><strong>1. Attach</strong><span>Set targetRefs to a Gateway or one HTTPRoute. A route policy replaces the gateway policy for that route.</span></li>
-          <li><strong>2. Compile</strong><span>CRS comes with the operator. Your RuleSets add setup, exclusions, and custom rules. One CRS object wins.</span></li>
+          <li><strong>2. Compile</strong><span>Every policy includes the OWASP CRS. A RuleSet names the CRS object. One in the same namespace wins.</span></li>
           <li><strong>3. Enforce</strong><span>Blocking denies at the gateway. DetectionOnly logs the same rules and lets the request through.</span></li>
         </ol>
       </section>
@@ -105,6 +106,7 @@ spec:
     <footer class="kw-wrap kw-foot">
       <span>buzz-IT GmbH, Belp. Apache License 2.0.</span>
       <span class="kw-foot-links">
+        <a href="/blog/">Blog</a>
         <a href="mailto:hello@kubewaf.io">hello@kubewaf.io</a>
         <a href="https://github.com/kubewaf-io/kubewaf">github.com/kubewaf-io/kubewaf</a>
       </span>

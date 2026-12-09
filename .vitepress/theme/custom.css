@@ -403,6 +403,73 @@ body:has(.kw-page) .vp-doc {
   flex-wrap: wrap;
 }
 
+.blog-list {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-list li {
+  margin: 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--kw-line);
+}
+
+.blog-list a {
+  color: var(--kw-ink);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.blog-list a:hover {
+  color: var(--kw-accent);
+}
+
+.blog-list time {
+  display: block;
+  margin: 6px 0 8px;
+  color: var(--kw-muted);
+  font-size: 13px;
+}
+
+.blog-list p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--kw-muted);
+  line-height: 1.5;
+}
+
+.blog-post-head {
+  margin-bottom: 8px;
+}
+
+.blog-back {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--kw-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.blog-post-head h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.blog-byline {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 8px;
+  color: var(--kw-muted);
+  font-size: 14px;
+}
+
 .kw-flow {
   display: flex;
   flex-wrap: wrap;

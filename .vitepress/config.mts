@@ -32,6 +32,7 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:image', content: 'https://kubewaf.io/assets/logo-full.png' }],
     ['meta', { name: 'author', content: 'buzz-IT GmbH' }],
+    ['link', { rel: 'alternate', type: 'application/atom+xml', title: 'kubeWAF blog', href: '/blog/feed.xml' }],
   ],
   themeConfig: {
     logo: '/assets/logo-icon.svg',
@@ -44,6 +45,7 @@ export default defineConfig({
       { text: 'Configure', link: '/docs/configure/wafpolicy', activeMatch: '/docs/configure/' },
       { text: 'Operate', link: '/docs/operate/score', activeMatch: '/docs/operate/' },
       { text: 'Reference', link: '/docs/reference/', activeMatch: '/docs/reference/' },
+      { text: 'Blog', link: '/blog/', activeMatch: '/blog/' },
       { text: 'Contact', link: 'mailto:hello@kubewaf.io' },
       { text: 'GitHub', link: 'https://github.com/kubewaf-io/kubewaf' },
     ],
@@ -103,7 +105,7 @@ export default defineConfig({
       ],
     },
     footer: {
-      message: 'Apache License 2.0. API v1alpha1. <a href="mailto:hello@kubewaf.io">Contact</a>',
+      message: 'Apache License 2.0. API v1alpha1. <a href="/blog/">Blog</a> <a href="mailto:hello@kubewaf.io">Contact</a>',
       copyright: 'buzz-IT GmbH, Belp',
     },
     socialLinks: [
