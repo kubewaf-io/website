@@ -40,4 +40,4 @@ description: Chart values and their defaults.
 
 The chart NetworkPolicy allows health probes only from the release namespace, and the webhook port only from `webhooks.clientNamespace`.
 
-Install and upgrade use `$VERSION`. See [Upgrades](/docs/install/upgrades).
+The chart version is `0.2.0-beta.1`. An empty `image.tag` uses that `appVersion`. See [Upgrades](/docs/install/upgrades).

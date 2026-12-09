@@ -18,12 +18,12 @@ Each Gateway must reference an EnvoyProxy that loads Composer. The manifest is i
 
 ```bash
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
-  --version "$VERSION" \
+  --version 0.2.0-beta.1 \
   --namespace kubewaf-system --create-namespace \
   --wait --timeout 5m
 ```
 
-The current chart is `0.0.0-4f396258eaf3`. Its image is `ghcr.io/kubewaf-io/kubewaf:sha-4f396258eaf3`. Set `VERSION` to that chart version. The chart installs the CRDs, one replica, the webhook (`failurePolicy: Fail`), and a metrics Service on port 8080. `POST /v1/score` stays off until you set `score.enabled=true`. Leader election is on. Raise `replicaCount` when you want another pod. Every value is in [Helm values](/docs/install/helm). Helm does not upgrade CRDs on a later release. See [Upgrades](/docs/install/upgrades).
+The chart version is `0.2.0-beta.1`. An empty `image.tag` uses `Chart.appVersion`, so the image is `ghcr.io/kubewaf-io/kubewaf:0.2.0-beta.1`. The chart installs the CRDs, one replica, the webhook (`failurePolicy: Fail`), and a metrics Service on port 8080. `POST /v1/score` stays off until you set `score.enabled=true`. Leader election is on. Raise `replicaCount` when you want another pod. Every value is in [Helm values](/docs/install/helm). Helm does not upgrade CRDs on a later release. See [Upgrades](/docs/install/upgrades).
 
 `proxyRBAC.enabled` is false. Turn it on only after `envoy-gateway-system` exists and a policy uses `@pmFromFile` or `@ipMatchFromFile`.
 
