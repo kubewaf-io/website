@@ -21,6 +21,7 @@ description: Chart values and their defaults.
 | `leaderElection.enabled` | `true` | One reconciler. Metrics, the webhook, and the score port run on every pod. |
 | `webhooks.enabled` | `true` | |
 | `webhooks.failurePolicy` | `Fail` | |
+| `webhooks.clientNamespace` | `kube-system` | Namespace allowed to call the webhook port. Empty leaves it closed. |
 | `exclusion.protectedRules` | `949110`, `959100`, `980000-980999`, `901000-901999` | Ids an Exclusion cannot remove. |
 | `metrics.enabled` | `true` | Service `<fullname>-metrics` on port 8080. |
 | `metrics.clientNamespace` | `""` | Namespace allowed to scrape 8080. Empty leaves the port closed. |
@@ -36,5 +37,7 @@ description: Chart values and their defaults.
 | `podLabels` | `{}` | |
 | `podSecurityContext` | restricted | uid/gid/fsGroup 65532, `seccompProfile: RuntimeDefault`. |
 | `securityContext` | restricted | `readOnlyRootFilesystem: true`, drop all capabilities. |
+
+The chart NetworkPolicy allows health probes only from the release namespace, and the webhook port only from `webhooks.clientNamespace`.
 
 Install and upgrade use `$VERSION`. See [Upgrades](/docs/install/upgrades).

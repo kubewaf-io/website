@@ -20,7 +20,7 @@ helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
 
 Set `VERSION` to the chart version on [Envoy Gateway](/docs/install/envoy-gateway).
 
-This `v1alpha1` does not convert older objects. Delete them and apply them again with the new apiVersions. `SecRule` and `SecAction` stay `seclang.kubewaf.io/v1alpha1`. `Include`, `RuleSet`, `CRS`, `Exclusion`, and `WAFPolicy` are `waf.kubewaf.io/v1alpha1`.
+This `v1alpha1` is a hard break. There is no conversion webhook. Delete objects that used the old apiVersions and apply them again. `SecRule` and `SecAction` stay `seclang.kubewaf.io/v1alpha1`. `Include`, `RuleSet`, `CRS`, `Exclusion`, and `WAFPolicy` are `waf.kubewaf.io/v1alpha1`.
 
 From 0.1.x, uninstall the old release, delete its CRDs, and install again.
 

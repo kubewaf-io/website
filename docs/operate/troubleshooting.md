@@ -20,4 +20,6 @@ kubectl describe wafp crs -n default
 | Webhook timeout | `failurePolicy` is Fail. On kind, recreate the cluster with `kubeProxyMode: nftables`. |
 | Operator ignores Gateways | It started before the Envoy Gateway CRDs existed. Restart the Deployment. |
 
+A blocked request is one JSON line, schema `v2`. `host`, `method`, and `path` are URL-encoded. The fields are on [Observability](/docs/operate/observability).
+
 There is no `spec.crs`. Put CRS setup on a `CRS` object named by a RuleSet. See [CRS](/docs/configure/crs).

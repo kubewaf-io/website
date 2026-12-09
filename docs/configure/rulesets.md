@@ -74,6 +74,8 @@ spec:
 
 A RuleSet in the WAFPolicy's own namespace overrides the shared one. A larger layout is [Immich](/docs/configure/immich).
 
+A RuleSet shared to another namespace is limited to the same safe directives as `customRules`.
+
 Deleting the ReferenceGrant removes the EnvoyExtensionPolicy. The route is then unprotected, including for CRS rules that did not come from that RuleSet. `status.score` can still show a number. Check `RulesResolved` before you trust it.
 
 Fields are in the [RuleSet reference](/docs/reference/generated/ruleset).

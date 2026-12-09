@@ -7,7 +7,7 @@ description: POST /v1/score request and response.
 
 `POST /v1/score` scores a WAFPolicy without creating it. It does not write `status.score` and it does not update `kubewaf_wafpolicy_score`.
 
-The chart leaves it off. Set `score.enabled=true`. The Service is `<release>-score` on port 8090, and it is HTTPS. The chart stores the CA in Secret `<release>-score-certs` (`ca.crt`).
+The chart leaves it off. Set `score.enabled=true`. The Service is `<release>-score` on port 8090, and it is HTTPS with a certificate the chart issues. The CA is in Secret `<release>-score-certs` (`ca.crt`). The endpoint limits how often a caller can ask for a score.
 
 Send `Authorization: Bearer <token>`. The token's subject must be able to `get` `wafpolicies.waf.kubewaf.io` in the object's namespace. A missing token is HTTP 401. A token that is not allowed is HTTP 403. Both return `{"findings":[],"error":"denied"}` and no `value`.
 

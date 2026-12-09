@@ -1,9 +1,9 @@
 # Enforce scores the WAFPolicy in the admission request.
-# The score Service exists only when score.enabled is true.
+# The chart leaves the score Service off until score.enabled is true.
 # POST https://kubewaf-score.kubewaf-system.svc:8090/v1/score
-# Set scoreToken to a bearer token for a subject that can get
-# WAFPolicies in the object's namespace.
-# Set scoreCA to the CA in Secret kubewaf-score-certs, key ca.crt.
+# Change the host when the Helm release name or namespace differs.
+# Set scoreToken to a bearer token for a subject that can get WAFPolicies
+# in the object's namespace. Set scoreCA to the score Service CA, base64.
 # DELETE is not matched. A status update does not change spec, so the precondition skips it.
 apiVersion: kyverno.io/v1
 kind: ClusterPolicy
