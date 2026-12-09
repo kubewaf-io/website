@@ -1,0 +1,389 @@
+{
+  "kind": "Exclusion",
+  "group": "waf.kubewaf.io",
+  "version": "v1alpha1",
+  "plural": "exclusions",
+  "scope": "Namespaced",
+  "shortNames": [
+    "excl"
+  ],
+  "categories": [
+    "waf",
+    "security"
+  ],
+  "sourceCommit": "4f396258eaf3",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: Exclusion\nmetadata:\n  name: session-a\nspec:\n  reason: Session-A is the gateway cookie, not an attack\n  rules:\n    ids: [942340]\n  targets:\n    - REQUEST_COOKIES:Session-A\n",
+  "validations": [
+    "rules sets ids or tags, not both",
+    "each path sets exactly one of exact, prefix, or regex"
+  ],
+  "printerColumns": [
+    {
+      "name": "Ready",
+      "type": "string",
+      "jsonPath": ".status.conditions[?(@.type==\"Ready\")].status"
+    },
+    {
+      "name": "Expires",
+      "type": "date",
+      "jsonPath": ".spec.expiresAt"
+    },
+    {
+      "name": "Age",
+      "type": "date",
+      "jsonPath": ".metadata.creationTimestamp"
+    }
+  ],
+  "spec": [
+    {
+      "name": "expiresAt",
+      "path": "spec.expiresAt",
+      "type": "string",
+      "required": false,
+      "description": "ExpiresAt drops the exclusion from the bundle after this time.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "date-time"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "match",
+      "path": "spec.match",
+      "type": "object",
+      "required": false,
+      "description": "Match limits the exclusion to paths and methods. Empty means every request.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "methods",
+          "path": "spec.match.methods",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "9"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "paths",
+          "path": "spec.match.paths",
+          "type": "object[]",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "16"
+            }
+          ],
+          "children": [
+            {
+              "name": "exact",
+              "path": "spec.match.paths.exact",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "512"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "prefix",
+              "path": "spec.match.paths.prefix",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "512"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "regex",
+              "path": "spec.match.paths.regex",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "512"
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reason",
+      "path": "spec.reason",
+      "type": "string",
+      "required": true,
+      "description": "Reason is why this exclusion exists.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "512"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "rules",
+      "path": "spec.rules",
+      "type": "object",
+      "required": true,
+      "description": "Rules selects CRS rules by id or by tag.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "ids",
+          "path": "spec.rules.ids",
+          "type": "integer[]",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "64"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "tags",
+          "path": "spec.rules.tags",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "64"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "targets",
+      "path": "spec.targets",
+      "type": "string[]",
+      "required": false,
+      "description": "Targets are collection:key variables to drop, for example ARGS:c. Empty removes the whole rule. A bare collection such as ARGS is rejected.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "32"
+        }
+      ],
+      "children": []
+    }
+  ],
+  "status": [
+    {
+      "name": "conditions",
+      "path": "status.conditions",
+      "type": "object[]",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "lastTransitionTime",
+          "path": "status.conditions.lastTransitionTime",
+          "type": "string",
+          "required": true,
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "format",
+              "value": "date-time"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "message",
+          "path": "status.conditions.message",
+          "type": "string",
+          "required": true,
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "32768"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "observedGeneration",
+          "path": "status.conditions.observedGeneration",
+          "type": "integer",
+          "required": false,
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "0"
+            },
+            {
+              "label": "format",
+              "value": "int64"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "reason",
+          "path": "status.conditions.reason",
+          "type": "string",
+          "required": true,
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "1024"
+            },
+            {
+              "label": "pattern",
+              "value": "^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "status",
+          "path": "status.conditions.status",
+          "type": "string",
+          "required": true,
+          "description": "status of the condition, one of True, False, Unknown.",
+          "default": null,
+          "enum": [
+            "True",
+            "False",
+            "Unknown"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "type",
+          "path": "status.conditions.type",
+          "type": "string",
+          "required": true,
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "316"
+            },
+            {
+              "label": "pattern",
+              "value": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "observedGeneration",
+      "path": "status.observedGeneration",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int64"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "ruleID",
+      "path": "status.ruleID",
+      "type": "integer",
+      "required": false,
+      "description": "RuleID is the generated phase-1 id when match is set.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

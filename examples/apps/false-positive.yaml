@@ -1,0 +1,29 @@
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: Exclusion
+metadata:
+  name: session-a
+  namespace: default
+spec:
+  reason: Envoy Gateway Session-A cookie matches CRS 942340
+  rules:
+    ids:
+      - 942340
+  targets:
+    - REQUEST_COOKIES:Session-A
+---
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: WAFPolicy
+metadata:
+  name: crs
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: backend
+  mode: Blocking
+  inspection: RequestOnly
+  requestBodyAccess: true
+  customRules:
+    - kind: Exclusion
+      name: session-a

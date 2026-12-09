@@ -1,0 +1,708 @@
+{
+  "kind": "CRS",
+  "group": "waf.kubewaf.io",
+  "version": "v1alpha1",
+  "plural": "crs",
+  "scope": "Namespaced",
+  "shortNames": [
+    "crsc"
+  ],
+  "categories": [
+    "waf",
+    "security"
+  ],
+  "sourceCommit": "4f396258eaf3",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: CRS\nmetadata:\n  name: baseline-crs\nspec:\n  paranoia: 2\n",
+  "validations": [
+    "detectionParanoia must be greater than or equal to paranoia"
+  ],
+  "printerColumns": [
+    {
+      "name": "Paranoia",
+      "type": "integer",
+      "jsonPath": ".spec.paranoia"
+    },
+    {
+      "name": "Age",
+      "type": "date",
+      "jsonPath": ".metadata.creationTimestamp"
+    }
+  ],
+  "spec": [
+    {
+      "name": "allowMethodOverrideParameter",
+      "path": "spec.allowMethodOverrideParameter",
+      "type": "boolean",
+      "required": false,
+      "description": "AllowMethodOverrideParameter sets tx.allow_method_override_parameter. CRS default is 0.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "allowedHTTPVersions",
+      "path": "spec.allowedHTTPVersions",
+      "type": "string[]",
+      "required": false,
+      "description": "AllowedHTTPVersions sets tx.allowed_http_versions, space-joined. CRS default is HTTP/1.0 HTTP/1.1 HTTP/2 HTTP/2.0 HTTP/3 HTTP/3.0.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "8"
+        },
+        {
+          "label": "pattern",
+          "value": "^HTTP/[0-9]+(\\.[0-9]+)?$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "allowedMethods",
+      "path": "spec.allowedMethods",
+      "type": "string[]",
+      "required": false,
+      "description": "AllowedMethods sets tx.allowed_methods, space-joined. CRS default is GET HEAD POST OPTIONS.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "16"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "32"
+        },
+        {
+          "label": "pattern",
+          "value": "^[A-Z][A-Z0-9_-]*$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "allowedRequestContentTypeCharsets",
+      "path": "spec.allowedRequestContentTypeCharsets",
+      "type": "string[]",
+      "required": false,
+      "description": "AllowedRequestContentTypeCharsets sets tx.allowed_request_content_type_charset in the CRS |charset| |charset| form.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "8"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "32"
+        },
+        {
+          "label": "pattern",
+          "value": "^[a-z0-9][a-z0-9._+-]*$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "allowedRequestContentTypes",
+      "path": "spec.allowedRequestContentTypes",
+      "type": "string[]",
+      "required": false,
+      "description": "AllowedRequestContentTypes sets tx.allowed_request_content_type in the CRS |type| |type| form. Values are lowercase.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "16"
+        },
+        {
+          "label": "min length",
+          "value": "3"
+        },
+        {
+          "label": "max length",
+          "value": "128"
+        },
+        {
+          "label": "pattern",
+          "value": "^[a-z0-9][a-z0-9.+-]{0,62}/[a-z0-9][a-z0-9.+-]{0,62}$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "anomalyScores",
+      "path": "spec.anomalyScores",
+      "type": "object",
+      "required": false,
+      "description": "AnomalyScores sets tx.critical_anomaly_score, tx.error_anomaly_score, tx.warning_anomaly_score, and tx.notice_anomaly_score. CRS defaults are 5, 4, 3, and 2.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "critical",
+          "path": "spec.anomalyScores.critical",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "100"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "error",
+          "path": "spec.anomalyScores.error",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "100"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "notice",
+          "path": "spec.anomalyScores.notice",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "100"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "warning",
+          "path": "spec.anomalyScores.warning",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "100"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "argLimits",
+      "path": "spec.argLimits",
+      "type": "object",
+      "required": false,
+      "description": "ArgLimits sets tx.max_num_args, tx.arg_name_length, tx.arg_length, and tx.total_arg_length. CRS leaves these unset, which means unlimited. The commented crs-setup examples are 255, 100, 400, and 64000.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "argLength",
+          "path": "spec.argLimits.argLength",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "1000000"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "argNameLength",
+          "path": "spec.argLimits.argNameLength",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "65535"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "maxNumArgs",
+          "path": "spec.argLimits.maxNumArgs",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "100000"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "totalArgLength",
+          "path": "spec.argLimits.totalArgLength",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "100000000"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "detectionParanoia",
+      "path": "spec.detectionParanoia",
+      "type": "integer",
+      "required": false,
+      "description": "DetectionParanoia sets tx.detection_paranoia_level. Empty uses Paranoia. CRS requires this value to be at least Paranoia.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min",
+          "value": "1"
+        },
+        {
+          "label": "max",
+          "value": "4"
+        },
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "earlyBlocking",
+      "path": "spec.earlyBlocking",
+      "type": "boolean",
+      "required": false,
+      "description": "EarlyBlocking sets tx.early_blocking. CRS default is 0.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "enableDefaultCollections",
+      "path": "spec.enableDefaultCollections",
+      "type": "boolean",
+      "required": false,
+      "description": "EnableDefaultCollections sets tx.enable_default_collections. Unset leaves the CRS behavior, which does not initialize the collections.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "enforceBodyprocURLEncoded",
+      "path": "spec.enforceBodyprocURLEncoded",
+      "type": "boolean",
+      "required": false,
+      "description": "EnforceBodyprocURLEncoded sets tx.enforce_bodyproc_urlencoded. CRS default is 0.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "fileLimits",
+      "path": "spec.fileLimits",
+      "type": "object",
+      "required": false,
+      "description": "FileLimits sets tx.max_file_size and tx.combined_file_sizes. CRS leaves these unset. The commented examples are both 1048576.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "combinedFileSizes",
+          "path": "spec.fileLimits.combinedFileSizes",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "1073741824"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "maxFileSize",
+          "path": "spec.fileLimits.maxFileSize",
+          "type": "integer",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "1073741824"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "inboundAnomalyThreshold",
+      "path": "spec.inboundAnomalyThreshold",
+      "type": "integer",
+      "required": false,
+      "description": "InboundAnomalyThreshold sets tx.inbound_anomaly_score_threshold.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min",
+          "value": "1"
+        },
+        {
+          "label": "max",
+          "value": "100000"
+        },
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "outboundAnomalyThreshold",
+      "path": "spec.outboundAnomalyThreshold",
+      "type": "integer",
+      "required": false,
+      "description": "OutboundAnomalyThreshold sets tx.outbound_anomaly_score_threshold. The CRS default is 4.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min",
+          "value": "1"
+        },
+        {
+          "label": "max",
+          "value": "100000"
+        },
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "paranoia",
+      "path": "spec.paranoia",
+      "type": "integer",
+      "required": false,
+      "description": "Paranoia sets tx.blocking_paranoia_level.",
+      "default": 1,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min",
+          "value": "1"
+        },
+        {
+          "label": "max",
+          "value": "4"
+        },
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "reportingLevel",
+      "path": "spec.reportingLevel",
+      "type": "integer",
+      "required": false,
+      "description": "ReportingLevel sets tx.reporting_level. CRS default is 4.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min",
+          "value": "0"
+        },
+        {
+          "label": "max",
+          "value": "5"
+        },
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "restrictedExtensions",
+      "path": "spec.restrictedExtensions",
+      "type": "string[]",
+      "required": false,
+      "description": "RestrictedExtensions sets tx.restricted_extensions. Each entry is an extension such as bak, emitted as .bak/.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "128"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "32"
+        },
+        {
+          "label": "pattern",
+          "value": "^[A-Za-z0-9][A-Za-z0-9._+-]*$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "restrictedHeadersBasic",
+      "path": "spec.restrictedHeadersBasic",
+      "type": "string[]",
+      "required": false,
+      "description": "RestrictedHeadersBasic sets tx.restricted_headers_basic. Each entry is a header name, emitted as /name/.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "32"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "64"
+        },
+        {
+          "label": "pattern",
+          "value": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "restrictedHeadersExtended",
+      "path": "spec.restrictedHeadersExtended",
+      "type": "string[]",
+      "required": false,
+      "description": "RestrictedHeadersExtended sets tx.restricted_headers_extended.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "32"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "64"
+        },
+        {
+          "label": "pattern",
+          "value": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "samplingPercentage",
+      "path": "spec.samplingPercentage",
+      "type": "integer",
+      "required": false,
+      "description": "SamplingPercentage sets tx.sampling_percentage. CRS default is 100.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min",
+          "value": "1"
+        },
+        {
+          "label": "max",
+          "value": "100"
+        },
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "skipResponseAnalysis",
+      "path": "spec.skipResponseAnalysis",
+      "type": "boolean",
+      "required": false,
+      "description": "SkipResponseAnalysis sets tx.crs_skip_response_analysis. CRS default is 0, so response bodies are inspected when response body access is on.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "validateUTF8Encoding",
+      "path": "spec.validateUTF8Encoding",
+      "type": "boolean",
+      "required": false,
+      "description": "ValidateUTF8Encoding sets tx.crs_validate_utf8_encoding. CRS default is 0.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    }
+  ],
+  "status": []
+}

@@ -1,0 +1,17 @@
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: Exclusion
+metadata:
+  name: drop-xss-941110
+  namespace: default
+spec:
+  reason: Same rule, limited to one path and one argument
+  rules:
+    ids:
+      - 941110
+  match:
+    paths:
+      - exact: /api/search
+    methods:
+      - GET
+  targets:
+    - ARGS:q

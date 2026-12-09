@@ -1,0 +1,63 @@
+name: CI
+
+# SITE_DIR is the site root relative to the git checkout.
+# It is "." here. If this tree moves into kubewaf-io/kubewaf as website/,
+# change SITE_DIR to website and nothing else in the steps.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  SITE_DIR: .
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SITE_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.SITE_DIR }}/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - run: python3 scripts/generate-reference.py --check
+      - run: npm run build
+      - run: npm run links
+
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SITE_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.SITE_DIR }}/package-lock.json
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: docker build -t kubewaf-website:ci .
+      - run: docker run -d --name kubewaf-website -p 8080:8080 kubewaf-website:ci
+      - run: |
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8080/; then
+              break
+            fi
+            sleep 1
+          done
+      - run: node scripts/browser-check.mjs
+        env:
+          SITE_URL: http://127.0.0.1:8080

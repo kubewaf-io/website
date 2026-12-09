@@ -1,0 +1,1107 @@
+{
+  "kind": "WAFPolicy",
+  "group": "waf.kubewaf.io",
+  "version": "v1alpha1",
+  "plural": "wafpolicies",
+  "scope": "Namespaced",
+  "shortNames": [
+    "wafp"
+  ],
+  "categories": [
+    "waf",
+    "security"
+  ],
+  "sourceCommit": "4f396258eaf3",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
+  "validations": [
+    "at most 16 ruleSetRefs",
+    "ruleSetRefs are RuleSets, name or selector, selector only in this namespace",
+    "targetRefs must be a Gateway or HTTPRoute in gateway.networking.k8s.io",
+    "each custom rule selector sets name or selector, not both",
+    "rateLimit targetRef must be an HTTPRoute"
+  ],
+  "printerColumns": [
+    {
+      "name": "Ready",
+      "type": "string",
+      "jsonPath": ".status.conditions[?(@.type==\"Ready\")].status"
+    },
+    {
+      "name": "Mode",
+      "type": "string",
+      "jsonPath": ".spec.mode"
+    },
+    {
+      "name": "Score",
+      "type": "integer",
+      "jsonPath": ".status.score.value"
+    },
+    {
+      "name": "Grade",
+      "type": "string",
+      "jsonPath": ".status.score.grade"
+    },
+    {
+      "name": "Age",
+      "type": "date",
+      "jsonPath": ".metadata.creationTimestamp"
+    }
+  ],
+  "spec": [
+    {
+      "name": "customRules",
+      "path": "spec.customRules",
+      "type": "object[]",
+      "required": false,
+      "description": "CustomRules selects SecRule, SecAction, Include, and Exclusion objects in this namespace. They are appended after the CRS include.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        }
+      ],
+      "children": [
+        {
+          "name": "kind",
+          "path": "spec.customRules.kind",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [
+            "SecRule",
+            "SecAction",
+            "Include",
+            "Exclusion"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "name",
+          "path": "spec.customRules.name",
+          "type": "string",
+          "required": false,
+          "description": "Name and Selector are mutually exclusive. One is required.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "selector",
+          "path": "spec.customRules.selector",
+          "type": "object",
+          "required": false,
+          "description": "A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "matchExpressions",
+              "path": "spec.customRules.selector.matchExpressions",
+              "type": "object[]",
+              "required": false,
+              "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": [
+                {
+                  "name": "key",
+                  "path": "spec.customRules.selector.matchExpressions.key",
+                  "type": "string",
+                  "required": true,
+                  "description": "key is the label key that the selector applies to.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "operator",
+                  "path": "spec.customRules.selector.matchExpressions.operator",
+                  "type": "string",
+                  "required": true,
+                  "description": "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "values",
+                  "path": "spec.customRules.selector.matchExpressions.values",
+                  "type": "string[]",
+                  "required": false,
+                  "description": "values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "matchLabels",
+              "path": "spec.customRules.selector.matchLabels",
+              "type": "map[string]string",
+              "required": false,
+              "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is \"key\", the operator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inspection",
+      "path": "spec.inspection",
+      "type": "string",
+      "required": false,
+      "description": "Inspection maps to the Coraza module mode.",
+      "default": "RequestOnly",
+      "enum": [
+        "RequestOnly",
+        "Full"
+      ],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "logging",
+      "path": "spec.logging",
+      "type": "object",
+      "required": false,
+      "description": "Logging controls Coraza debug noise and the one-line block summary.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "level",
+          "path": "spec.logging.level",
+          "type": "string",
+          "required": false,
+          "description": "Level Normal (the default) sets SecDebugLogLevel 0 so collection-miss warnings stay quiet. Debug sets SecDebugLogLevel 4 and those warnings show up.",
+          "default": "Normal",
+          "enum": [
+            "Normal",
+            "Debug"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "matchedValues",
+          "path": "spec.logging.matchedValues",
+          "type": "boolean",
+          "required": false,
+          "description": "MatchedValues appends the matched value to each matches record. That value is request data. Leave it unset to log only the variable name.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "mode",
+      "path": "spec.mode",
+      "type": "string",
+      "required": false,
+      "description": "Mode maps to SecRuleEngine. Blocking is On. DetectionOnly does not deny.",
+      "default": "Blocking",
+      "enum": [
+        "Blocking",
+        "DetectionOnly"
+      ],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "moduleName",
+      "path": "spec.moduleName",
+      "type": "string",
+      "required": false,
+      "description": "ModuleName is the dynamicModules[].name the platform registered.",
+      "default": "composer",
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        },
+        {
+          "label": "pattern",
+          "value": "^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "rateLimit",
+      "path": "spec.rateLimit",
+      "type": "object[]",
+      "required": false,
+      "description": "RateLimit creates one local Envoy Gateway BackendTrafficPolicy per entry. It is not a SecLang collection. Deleting the WAFPolicy deletes those policies.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "16"
+        }
+      ],
+      "children": [
+        {
+          "name": "name",
+          "path": "spec.rateLimit.name",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "63"
+            },
+            {
+              "label": "pattern",
+              "value": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "requests",
+          "path": "spec.rateLimit.requests",
+          "type": "integer",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "targetRef",
+          "path": "spec.rateLimit.targetRef",
+          "type": "object",
+          "required": true,
+          "description": "TargetRef is the HTTPRoute this limit applies to.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "group",
+              "path": "spec.rateLimit.targetRef.group",
+              "type": "string",
+              "required": true,
+              "description": "Group is the group of the target resource.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "253"
+                },
+                {
+                  "label": "pattern",
+                  "value": "^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "kind",
+              "path": "spec.rateLimit.targetRef.kind",
+              "type": "string",
+              "required": true,
+              "description": "Kind is kind of the target resource.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "min length",
+                  "value": "1"
+                },
+                {
+                  "label": "max length",
+                  "value": "63"
+                },
+                {
+                  "label": "pattern",
+                  "value": "^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "name",
+              "path": "spec.rateLimit.targetRef.name",
+              "type": "string",
+              "required": true,
+              "description": "Name is the name of the target resource.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "min length",
+                  "value": "1"
+                },
+                {
+                  "label": "max length",
+                  "value": "253"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "path": "spec.rateLimit.unit",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "default": "Second",
+          "enum": [
+            "Second",
+            "Minute",
+            "Hour",
+            "Day"
+          ],
+          "constraints": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "requestBodyAccess",
+      "path": "spec.requestBodyAccess",
+      "type": "boolean",
+      "required": false,
+      "description": "RequestBodyAccess emits SecRequestBodyAccess.",
+      "default": true,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "responseBodyAccess",
+      "path": "spec.responseBodyAccess",
+      "type": "boolean",
+      "required": false,
+      "description": "ResponseBodyAccess emits SecResponseBodyAccess.",
+      "default": false,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "ruleSetRefs",
+      "path": "spec.ruleSetRefs",
+      "type": "object[]",
+      "required": false,
+      "description": "RuleSetRefs selects RuleSet objects. They are expanded in order after the CRS include and the built-in pseudo-header exclusion, so a shared preset can hold exclusions. CRS setup comes from a CRS object named by one of these sets. A RuleSet in another namespace needs a ReferenceGrant in that namespace whose from is this WAFPolicy.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "16"
+        }
+      ],
+      "children": [
+        {
+          "name": "group",
+          "path": "spec.ruleSetRefs.group",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [
+            "seclang.kubewaf.io",
+            "waf.kubewaf.io"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "kind",
+          "path": "spec.ruleSetRefs.kind",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [
+            "RuleSet",
+            "SecRule",
+            "SecAction",
+            "Include",
+            "CRS",
+            "Exclusion"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "name",
+          "path": "spec.ruleSetRefs.name",
+          "type": "string",
+          "required": false,
+          "description": "Name and Selector are mutually exclusive.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "253"
+            },
+            {
+              "label": "pattern",
+              "value": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "namespace",
+          "path": "spec.ruleSetRefs.namespace",
+          "type": "string",
+          "required": false,
+          "description": "Namespace is the target namespace for a named object. Empty means the referrer's namespace.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "63"
+            },
+            {
+              "label": "pattern",
+              "value": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "selector",
+          "path": "spec.ruleSetRefs.selector",
+          "type": "object",
+          "required": false,
+          "description": "Selector matches labels in the containing object's namespace only.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "matchExpressions",
+              "path": "spec.ruleSetRefs.selector.matchExpressions",
+              "type": "object[]",
+              "required": false,
+              "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": [
+                {
+                  "name": "key",
+                  "path": "spec.ruleSetRefs.selector.matchExpressions.key",
+                  "type": "string",
+                  "required": true,
+                  "description": "key is the label key that the selector applies to.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "operator",
+                  "path": "spec.ruleSetRefs.selector.matchExpressions.operator",
+                  "type": "string",
+                  "required": true,
+                  "description": "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "values",
+                  "path": "spec.ruleSetRefs.selector.matchExpressions.values",
+                  "type": "string[]",
+                  "required": false,
+                  "description": "values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "matchLabels",
+              "path": "spec.ruleSetRefs.selector.matchLabels",
+              "type": "map[string]string",
+              "required": false,
+              "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is \"key\", the operator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "targetRefs",
+      "path": "spec.targetRefs",
+      "type": "object[]",
+      "required": true,
+      "description": "TargetRefs attach to a Gateway or an HTTPRoute in this namespace. An HTTPRoute WAFPolicy overrides a Gateway WAFPolicy for that route.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min items",
+          "value": "1"
+        },
+        {
+          "label": "max items",
+          "value": "16"
+        }
+      ],
+      "children": [
+        {
+          "name": "group",
+          "path": "spec.targetRefs.group",
+          "type": "string",
+          "required": true,
+          "description": "Group is the group of the target resource.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "253"
+            },
+            {
+              "label": "pattern",
+              "value": "^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "kind",
+          "path": "spec.targetRefs.kind",
+          "type": "string",
+          "required": true,
+          "description": "Kind is kind of the target resource.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "63"
+            },
+            {
+              "label": "pattern",
+              "value": "^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "name",
+          "path": "spec.targetRefs.name",
+          "type": "string",
+          "required": true,
+          "description": "Name is the name of the target resource.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "253"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "status": [
+    {
+      "name": "actionsLoaded",
+      "path": "status.actionsLoaded",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "conditions",
+      "path": "status.conditions",
+      "type": "object[]",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "lastTransitionTime",
+          "path": "status.conditions.lastTransitionTime",
+          "type": "string",
+          "required": true,
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "format",
+              "value": "date-time"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "message",
+          "path": "status.conditions.message",
+          "type": "string",
+          "required": true,
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "32768"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "observedGeneration",
+          "path": "status.conditions.observedGeneration",
+          "type": "integer",
+          "required": false,
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "0"
+            },
+            {
+              "label": "format",
+              "value": "int64"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "reason",
+          "path": "status.conditions.reason",
+          "type": "string",
+          "required": true,
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "1024"
+            },
+            {
+              "label": "pattern",
+              "value": "^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "status",
+          "path": "status.conditions.status",
+          "type": "string",
+          "required": true,
+          "description": "status of the condition, one of True, False, Unknown.",
+          "default": null,
+          "enum": [
+            "True",
+            "False",
+            "Unknown"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "type",
+          "path": "status.conditions.type",
+          "type": "string",
+          "required": true,
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "316"
+            },
+            {
+              "label": "pattern",
+              "value": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "configMapName",
+      "path": "status.configMapName",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "configMapNamespace",
+      "path": "status.configMapNamespace",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "crsVersion",
+      "path": "status.crsVersion",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "engineImage",
+      "path": "status.engineImage",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "envoyExtensionPolicyName",
+      "path": "status.envoyExtensionPolicyName",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "envoyProxyName",
+      "path": "status.envoyProxyName",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "envoyProxyNamespace",
+      "path": "status.envoyProxyNamespace",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "findings",
+      "path": "status.findings",
+      "type": "object[]",
+      "required": false,
+      "description": "Findings explain the score. Points are negative for weakenings and positive for posture. One Exclusion may name 64 rules, so this holds that list plus the posture lines. The controller truncates to this cap. The score value still counts every finding.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "256"
+        }
+      ],
+      "children": [
+        {
+          "name": "points",
+          "path": "status.findings.points",
+          "type": "integer",
+          "required": true,
+          "description": "Points is added to the score. Negative points are weakenings.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "-100"
+            },
+            {
+              "label": "max",
+              "value": "100"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "reason",
+          "path": "status.findings.reason",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "512"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "ruleId",
+          "path": "status.findings.ruleId",
+          "type": "integer",
+          "required": false,
+          "description": "RuleID is set when the finding is about one CRS rule.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "gatewayName",
+      "path": "status.gatewayName",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "includesLoaded",
+      "path": "status.includesLoaded",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "rateLimitPolicies",
+      "path": "status.rateLimitPolicies",
+      "type": "string[]",
+      "required": false,
+      "description": "RateLimitPolicies are the BackendTrafficPolicy names this object owns.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "rulesLoaded",
+      "path": "status.rulesLoaded",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "score",
+      "path": "status.score",
+      "type": "object",
+      "required": false,
+      "description": "Score is the static posture score. Runtime block rates are not included.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "grade",
+          "path": "status.score.grade",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "observedGeneration",
+          "path": "status.score.observedGeneration",
+          "type": "integer",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "format",
+              "value": "int64"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "value",
+          "path": "status.score.value",
+          "type": "integer",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "0"
+            },
+            {
+              "label": "max",
+              "value": "100"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "secLangHash",
+      "path": "status.secLangHash",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    }
+  ]
+}

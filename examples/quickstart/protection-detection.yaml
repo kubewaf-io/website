@@ -1,0 +1,14 @@
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: WAFPolicy
+metadata:
+  name: crs
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: backend
+  mode: DetectionOnly
+  inspection: RequestOnly
+  requestBodyAccess: true
+  responseBodyAccess: false

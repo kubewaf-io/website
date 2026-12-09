@@ -1,0 +1,12 @@
+# Removes one paranoia-level 1 rule for every request.
+# The score charges the full base for that rule. See status.findings.
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: Exclusion
+metadata:
+  name: drop-xss-941110
+  namespace: default
+spec:
+  reason: Demonstrate the score cost of an unscoped removal
+  rules:
+    ids:
+      - 941110
