@@ -116,7 +116,7 @@ kubectl -n envoy-gateway-system port-forward "svc/${SVC}" 8888:80
 Install Envoy Gateway before this. CRD upgrades are on [Upgrades](/docs/install/upgrades).
 
 ```bash
-VERSION=0.2.0-beta.1
+VERSION=0.2.0-beta.2
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
   --version "$VERSION" \
   --namespace kubewaf-system --create-namespace \

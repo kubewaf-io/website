@@ -37,7 +37,7 @@ Custom rules on the WAFPolicy (`spec.customRules`) are appended after RuleSets. 
 
 `spec.allowedNamespaces` is on RuleSet, CRS, Include, and Exclusion. `from` is `Same` (the default), `All`, or `Selector`. `Same` allows only the object's own namespace. `All` allows every namespace. `Selector` matches labels on the referring namespace. `selector` is required when `from` is `Selector`. Omit `selector` when `from` is `Same` or `All`. The object's own namespace is always allowed. Omitting the field is the same as `Same`.
 
-Each hop uses the target's own `allowedNamespaces`. A RuleSet that names an object in a third namespace needs that object's field to permit the RuleSet's namespace. Put a SecRule or SecAction in the RuleSet's namespace and share the RuleSet. A cross-namespace name of those kinds sets `RefNotPermitted`.
+Each hop uses the target's own `allowedNamespaces`. A RuleSet that names an object in a third namespace needs that object's field to permit the RuleSet's namespace. Put a SecRule or SecAction in the RuleSet's namespace and share the RuleSet. A cross-namespace name of those kinds leaves the WAFPolicy in the cluster and sets `RulesResolved` to False with reason `RefNotPermitted`.
 
 ```yaml
 apiVersion: waf.kubewaf.io/v1alpha1
@@ -96,6 +96,6 @@ spec:
           values: [team-a, team-b]
 ```
 
-A denied reference sets `RulesResolved` to False with reason `RefNotPermitted`. The EnvoyExtensionPolicy is removed. The route is then unprotected, including rules that did not come from that object. `status.score` can still show a number. Check `RulesResolved` before you trust it.
+`kubectl apply` stores the WAFPolicy, including when you apply it before the RuleSet or the namespace label exists. `RulesResolved` is then False with reason `RefNotPermitted`. The EnvoyExtensionPolicy is removed. The route is unprotected, including rules that did not come from that object. `status.score` can still show a number. Check `RulesResolved` before you trust it.
 
 Fields are in the [RuleSet reference](/docs/reference/generated/ruleset).

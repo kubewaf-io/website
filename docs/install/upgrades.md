@@ -8,13 +8,13 @@ description: Apply CRDs before the chart upgrade.
 Helm does not upgrade CRDs. Apply them from the chart version you are installing, then upgrade the release.
 
 ```bash
-helm show crds oci://ghcr.io/kubewaf-io/charts/kubewaf --version 0.2.0-beta.1 \
+helm show crds oci://ghcr.io/kubewaf-io/charts/kubewaf --version 0.2.0-beta.2 \
   | kubectl apply --server-side --force-conflicts -f -
 ```
 
 ```bash
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
-  --version 0.2.0-beta.1 \
+  --version 0.2.0-beta.2 \
   --namespace kubewaf-system --create-namespace
 ```
 
