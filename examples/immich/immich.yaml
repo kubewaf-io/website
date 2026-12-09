@@ -1,5 +1,5 @@
-# Platform namespace. App teams attach the baseline RuleSet through a
-# ReferenceGrant whose from.kind is WAFPolicy. The baseline CRS is paranoia 2.
+# Platform namespace. The immich namespace attaches RuleSet immich-shared
+# because allowedNamespaces names that namespace. The baseline CRS is paranoia 2.
 # An app namespace overrides it with its own CRS; that object wins because its
 # RuleSet is in the WAFPolicy's namespace.
 apiVersion: v1
@@ -94,6 +94,13 @@ metadata:
   labels:
     kubewaf.io/tier: baseline
 spec:
+  allowedNamespaces:
+    from: Selector
+    selector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [immich]
   ruleRefs:
     - group: seclang.kubewaf.io
       kind: SecRule
@@ -108,21 +115,6 @@ spec:
     - group: waf.kubewaf.io
       kind: CRS
       name: immich-shared-crs
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: ReferenceGrant
-metadata:
-  name: immich-baseline
-  namespace: waf-system
-spec:
-  from:
-    - group: waf.kubewaf.io
-      kind: WAFPolicy
-      namespace: immich
-  to:
-    - group: waf.kubewaf.io
-      kind: RuleSet
-      name: immich-shared
 ---
 apiVersion: waf.kubewaf.io/v1alpha1
 kind: CRS

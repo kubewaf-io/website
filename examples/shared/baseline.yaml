@@ -46,6 +46,13 @@ metadata:
   labels:
     kubewaf.io/tier: baseline
 spec:
+  allowedNamespaces:
+    from: Selector
+    selector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [default]
   ruleRefs:
     - group: seclang.kubewaf.io
       kind: SecRule
@@ -55,21 +62,6 @@ spec:
     - group: waf.kubewaf.io
       kind: CRS
       name: baseline-crs
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: ReferenceGrant
-metadata:
-  name: default-baseline
-  namespace: waf-system
-spec:
-  from:
-    - group: waf.kubewaf.io
-      kind: WAFPolicy
-      namespace: default
-  to:
-    - group: waf.kubewaf.io
-      kind: RuleSet
-      name: baseline
 ---
 apiVersion: waf.kubewaf.io/v1alpha1
 kind: WAFPolicy
