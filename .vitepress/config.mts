@@ -36,7 +36,7 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'kubeWAF' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:image', content: 'https://kubewaf.io/assets/logo-full.png' }],
-    ['meta', { name: 'author', content: 'Buzz-IT GmbH' }],
+    ['meta', { name: 'author', content: 'buzz-IT GmbH' }],
   ],
   themeConfig: {
     logo: '/assets/logo-icon.svg',
@@ -106,7 +106,7 @@ export default defineConfig({
     },
     footer: {
       message: 'Apache License 2.0. API v1alpha1.',
-      copyright: 'Buzz-IT GmbH, Bern',
+      copyright: 'buzz-IT GmbH, Belp',
     },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/kubewaf-io/kubewaf' },

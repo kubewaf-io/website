@@ -20,7 +20,7 @@
           <h1>OWASP CRS on the gateway you already run</h1>
           <p class="kw-lead">
             kubeWAF compiles ModSecurity rules and the OWASP Core Rule Set into SecLang and attaches them to Envoy Gateway.
-            Policies, shared baselines, and exclusions are Kubernetes objects. Buzz-IT GmbH maintains the operator.
+            Policies, shared baselines, and exclusions are Kubernetes objects. buzz-IT GmbH maintains the operator.
           </p>
           <div class="kw-actions">
             <a class="kw-btn kw-btn-primary" href="/docs/getting-started">Get started</a>
@@ -79,7 +79,7 @@ spec:
     </main>
 
     <footer class="kw-wrap kw-foot">
-      <span>Buzz-IT GmbH, Bern. Apache License 2.0.</span>
+      <span>buzz-IT GmbH, Belp. Apache License 2.0.</span>
       <span><a href="https://github.com/kubewaf-io/kubewaf">github.com/kubewaf-io/kubewaf</a></span>
     </footer>
   </div>
