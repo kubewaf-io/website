@@ -17,7 +17,7 @@ description: Status conditions on WAFPolicy, SecRule, and Exclusion.
 | `Programmed` | `EnvoyExtensionPolicy is accepted` | The same reason that removed the policy (`RefNotPermitted`, `ModuleMissing`, `DualAttachment`, `MountMissing`), or `ParseError`, `DataFileConflict`, `ConfigMapTooLarge`, `Pending`. |
 | `Ready` | All four True | `Pending` |
 
-On `RefNotPermitted` the extension policy is deleted. On `ModuleMissing` it is removed as well. Permit the referring namespace in the target's `allowedNamespaces`, or fix the EnvoyProxy. The previous filter does not stay as a fallback.
+On `RefNotPermitted` the WAFPolicy stays in the cluster and `RulesResolved` is False. The extension policy is deleted. On `ModuleMissing` it is removed as well. Permit the referring namespace in the target's `allowedNamespaces`, or fix the EnvoyProxy. The previous filter does not stay as a fallback.
 
 SecRule, SecAction, and Include use a single condition:
 
