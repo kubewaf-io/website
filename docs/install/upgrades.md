@@ -27,4 +27,4 @@ helm uninstall kubewaf -n kubewaf-system
 kubectl delete crd -l app.kubernetes.io/name=kubewaf
 ```
 
-Delete WAFPolicies and SecLangPolicies before the CRDs. They carry finalizers.
+Delete WAFPolicies before the CRDs. They carry finalizers.

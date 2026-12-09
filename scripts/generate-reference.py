@@ -32,7 +32,6 @@ ORDER = [
     "SecRule",
     "SecAction",
     "Include",
-    "SecLangPolicy",
 ]
 
 EXAMPLES = {
@@ -121,20 +120,6 @@ metadata:
 spec:
   placement: BeforeCRS
   virtualPath: "@crs-setup.conf"
-""",
-    "SecLangPolicy": """\
-apiVersion: seclang.kubewaf.io/v1alpha1
-kind: SecLangPolicy
-metadata:
-  name: edge
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: eg
-  rules:
-    - kind: SecRule
-      name: block-sqlmap
 """,
 }
 

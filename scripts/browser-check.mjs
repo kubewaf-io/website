@@ -32,7 +32,6 @@ const paths = [
   '/docs/reference/generated/secrule',
   '/docs/reference/generated/secaction',
   '/docs/reference/generated/include',
-  '/docs/reference/generated/seclangpolicy',
   '/docs/reference/conditions',
   '/docs/reference/labels',
   '/docs/reference/metrics',
@@ -62,7 +61,8 @@ const redirects = {
   '/docs/platform/observability': '/docs/operate/observability',
   '/docs/platform/troubleshooting': '/docs/operate/troubleshooting',
   '/docs/reference/generated/protection': '/docs/reference/generated/wafpolicy',
-  '/docs/reference/generated/secpolicy': '/docs/reference/generated/seclangpolicy',
+  '/docs/reference/generated/secpolicy': '/docs/reference/generated/wafpolicy',
+  '/docs/reference/generated/seclangpolicy': '/docs/reference/generated/wafpolicy',
 }
 
 function request(url) {

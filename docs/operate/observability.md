@@ -21,7 +21,7 @@ Phase-5 rule `980100` logs one JSON object, schema `v2`, when the inbound anomal
 | `event` | `kubewaf.block` or `kubewaf.detect` |
 | `action` | `deny` or `detect` |
 | `policy` | `namespace/name` |
-| `policy_kind` | `WAFPolicy` or `SecLangPolicy` |
+| `policy_kind` | `WAFPolicy` |
 | `score` | Blocking inbound anomaly score |
 | `threshold` | Inbound anomaly threshold |
 | `scores` | `pl1` to `pl4` |

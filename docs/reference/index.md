@@ -16,6 +16,5 @@ Each page is the field tree for one kind. A field path is an anchor, for example
 | [SecRule](/docs/reference/generated/secrule) | One rule or a chain |
 | [SecAction](/docs/reference/generated/secaction) | Unconditional action |
 | [Include](/docs/reference/generated/include) | Virtual path or ConfigMap |
-| [SecLangPolicy](/docs/reference/generated/seclangpolicy) | Raw SecLang attachment |
 
 How to attach a WAFPolicy is on [WAFPolicy](/docs/configure/wafpolicy). Conditions, labels, metrics, and the score API are the other reference pages.

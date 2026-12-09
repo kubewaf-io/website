@@ -8,7 +8,6 @@ const crds = [
   { text: 'SecRule', link: '/docs/reference/generated/secrule' },
   { text: 'SecAction', link: '/docs/reference/generated/secaction' },
   { text: 'Include', link: '/docs/reference/generated/include' },
-  { text: 'SecLangPolicy', link: '/docs/reference/generated/seclangpolicy' },
 ]
 
 export default defineConfig({

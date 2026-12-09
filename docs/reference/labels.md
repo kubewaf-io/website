@@ -22,7 +22,7 @@ EnvoyExtensionPolicy objects:
 | Key | Value |
 | --- | --- |
 | `app.kubernetes.io/managed-by` | `kubewaf` |
-| `seclang.kubewaf.io/policy` | Bundle name: `p-<name>` for a WAFPolicy, or the SecLangPolicy name |
+| `seclang.kubewaf.io/policy` | Bundle name: `p-<name>` for the WAFPolicy |
 
 ConfigMap `kubewaf-seclang` in the proxy namespace, only when a policy has data files:
 
@@ -44,4 +44,4 @@ Operator pods and Services use the standard Helm labels:
 
 The pod's `managed-by` value is `Helm`. The extension policy's is `kubewaf`. Do not mix the selectors.
 
-Finalizers, not labels: `waf.kubewaf.io/wafpolicy` on WAFPolicy, `seclang.kubewaf.io/policy` on SecLangPolicy. Delete the objects before you delete the CRDs. See [Upgrades](/docs/install/upgrades).
+Finalizers, not labels: `waf.kubewaf.io/wafpolicy` on WAFPolicy. Delete the objects before you delete the CRDs. See [Upgrades](/docs/install/upgrades).

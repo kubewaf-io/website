@@ -1,18 +1,18 @@
 ---
 title: Conditions
-description: Status conditions on WAFPolicy, SecLangPolicy, SecRule, and Exclusion.
+description: Status conditions on WAFPolicy, SecRule, and Exclusion.
 ---
 
 # Conditions
 
-## WAFPolicy and SecLangPolicy
+## WAFPolicy
 
 `Ready` is True only when the other four are True. Otherwise `Ready` is False with reason `Pending` and message `not all attachment conditions are True`. When they are True, reason `Ready`, message `rules are programmed on a ready engine`.
 
 | Type | True | False reasons |
 | --- | --- | --- |
 | `RulesResolved` | References compiled. Message names the CRS winner when one CRS overrode another. | `NotFound`, `RefNotPermitted`, `ReferenceGrantUnavailable`, `NotReady`, `SelectorEmpty`, `Duplicate`, `DuplicateID`, `Cycle`, `InvalidRef`, `DepthExceeded`, `CRSConflict`, `Invalid` |
-| `Accepted` | `targets are owned by this WAFPolicy` (or `this policy` on a SecLangPolicy) | `DualAttachment` when another object already targets the same Gateway or HTTPRoute. `NotFound` when the HTTPRoute does not exist. `MultipleParents` when the route has more than one Gateway parent, or the parent is in another namespace. |
+| `Accepted` | `targets are owned by this WAFPolicy` | `DualAttachment` when another WAFPolicy already targets the same Gateway or HTTPRoute. `NotFound` when the HTTPRoute does not exist. `MultipleParents` when the route has more than one Gateway parent, or the parent is in another namespace. |
 | `EngineReady` | `platform module is registered` | `ModuleMissing` when the Gateway, GatewayClass, EnvoyProxy, or dynamic module is missing. `MountMissing` when data files need ConfigMap `kubewaf-seclang` mounted and the EnvoyProxy does not mount it. |
 | `Programmed` | `EnvoyExtensionPolicy is accepted` | The same reason that removed the policy (`RefNotPermitted`, `ModuleMissing`, `DualAttachment`, `MountMissing`), or `ParseError`, `DataFileConflict`, `ConfigMapTooLarge`, `Pending`. |
 | `Ready` | All four True | `Pending` |

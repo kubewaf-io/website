@@ -33,7 +33,7 @@ Custom rules on the WAFPolicy (`spec.customRules`) are appended after RuleSets. 
 
 ## Sharing
 
-Put the CRS object and the RuleSet in one namespace. A WAFPolicy in another namespace selects that RuleSet through `ruleSetRefs`. The RuleSet's namespace needs a ReferenceGrant whose `from.kind` is `WAFPolicy` or `SecLangPolicy`.
+Put the CRS object and the RuleSet in one namespace. A WAFPolicy in another namespace selects that RuleSet through `ruleSetRefs`. The RuleSet's namespace needs a ReferenceGrant whose `from.kind` is `WAFPolicy`.
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1beta1
