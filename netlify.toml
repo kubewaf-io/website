@@ -1,0 +1,8 @@
+# Publish the VitePress build. The repository root no longer contains index.html.
+# If this tree moves into kubewaf-io/kubewaf as website/, set base = "website".
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

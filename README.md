@@ -16,7 +16,7 @@ npm run build
 npm run links
 ```
 
-The site is VitePress. GitHub Pages deploys the `dist/` directory from `main`.
+The site is VitePress. GitHub Pages and Netlify both publish `dist/`. Netlify's build is `netlify.toml`. GitHub Pages is `.github/workflows/deploy.yml`.
 
 API status: `v1alpha1`. The operator programs Envoy Gateway. Cilium and Istio are not data-plane providers.
 
@@ -28,7 +28,7 @@ To put it in `kubewaf-io/kubewaf` later, copy this directory in as a unit, for e
 
 Then:
 
-1. Set `SITE_DIR` in `.github/workflows/ci.yml` and `deploy.yml` from `.` to `website` (both the `env` value and, if the workflow files themselves move, their location).
+1. Set `SITE_DIR` in `.github/workflows/ci.yml` and `deploy.yml` from `.` to `website` (both the `env` value and, if the workflow files themselves move, their location). Set `base` in `netlify.toml` to the same folder.
 2. Point Pages at `website/dist`.
 3. Keep `npm ci`, `python3 scripts/generate-reference.py`, and `npm run build` running with that directory as the working directory. `requirements.txt` is the only Python dependency.
 4. Regenerate `schema/crds/` from the operator chart when the API changes (`make reference`). The committed schemas are what the site builds from, so CI does not need a second checkout.
