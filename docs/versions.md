@@ -5,7 +5,7 @@ description: Envoy Gateway version, chart install, and the CRD upgrade step.
 
 # Versions
 
-kubeWAF runs on Envoy Gateway v1.10. The proxy image in these pages is `docker.io/envoyproxy/envoy:distroless-v1.40.2` with Composer `0.13.0`. The rule set is OWASP CRS 4.25. Cilium and Istio are not supported: without an Envoy Gateway EnvoyProxy that loads Composer, the Protection stays `EngineReady=False` / `ModuleMissing`.
+kubeWAF runs on Envoy Gateway v1.10. The proxy image in these pages is `docker.io/envoyproxy/envoy:distroless-v1.40.2` with Composer `0.13.0`. The rule set is OWASP CRS 4.25. Cilium and Istio are not supported: without an Envoy Gateway EnvoyProxy that loads Composer, the WAFPolicy stays `EngineReady=False` / `ModuleMissing`.
 
 Set `VERSION` to the chart version you are installing. The same value is the upgrade.
 
@@ -29,4 +29,4 @@ helm uninstall kubewaf -n kubewaf-system
 kubectl delete crd -l app.kubernetes.io/name=kubewaf
 ```
 
-Delete Protections and SecPolicies before the CRDs. They carry finalizers.
+Delete WAFPolicies and SecPolicies before the CRDs. They carry finalizers.

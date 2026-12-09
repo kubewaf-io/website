@@ -5,7 +5,7 @@ description: Remove or retarget a CRS rule without turning the WAF off.
 
 # Exclusions
 
-An Exclusion removes CRS rules, or limits them to part of the request. A RuleSet or `Protection.spec.customRules` selects it. The operator rejects an Exclusion of `949110`, `959100`, `980000-980999`, or `901000-901999`. Those ranges are `exclusion.protectedRules`.
+An Exclusion removes CRS rules, or limits them to part of the request. A RuleSet or `WAFPolicy.spec.customRules` selects it. The operator rejects an Exclusion of `949110`, `959100`, `980000-980999`, or `901000-901999`. Those ranges are `exclusion.protectedRules`.
 
 ```yaml
 apiVersion: seclang.kubewaf.io/v1alpha1
@@ -25,4 +25,4 @@ spec:
 
 `match.variables` keeps the rule but not for those targets. `match.paths` and `match.methods` narrow it further. An exact path costs less than a regex. No match at all is the full removal.
 
-An unscoped exclusion of `941110` on the default Protection moves the score from 47 to 39. Read the finding on `status.findings` before you widen the match. See [Score](/docs/concepts/score) and the [Exclusion reference](/docs/reference/generated/exclusion).
+An unscoped exclusion of `941110` on the default WAFPolicy moves the score from 47 to 39. Read the finding on `status.findings` before you widen the match. See [Score](/docs/concepts/score) and the [Exclusion reference](/docs/reference/generated/exclusion).

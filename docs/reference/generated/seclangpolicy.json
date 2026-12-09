@@ -1,18 +1,18 @@
 {
-  "kind": "SecPolicy",
+  "kind": "SecLangPolicy",
   "group": "seclang.kubewaf.io",
   "version": "v1alpha1",
-  "plural": "secpolicies",
+  "plural": "seclangpolicies",
   "scope": "Namespaced",
   "shortNames": [
-    "sp"
+    "slp"
   ],
   "categories": [
     "waf",
     "security"
   ],
-  "sourceCommit": "131bdff44593",
-  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecPolicy\nmetadata:\n  name: edge\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: Gateway\n      name: eg\n  rules:\n    - kind: SecRule\n      name: block-sqlmap\n",
+  "sourceCommit": "505bb38e9b31",
+  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecLangPolicy\nmetadata:\n  name: edge\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: Gateway\n      name: eg\n  rules:\n    - kind: SecRule\n      name: block-sqlmap\n",
   "validations": [
     "targetRefs must be a Gateway or HTTPRoute in gateway.networking.k8s.io",
     "each rule selector sets name or selector, not both",

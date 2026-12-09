@@ -6,7 +6,7 @@ description: The condition that is False, and the few cases that drop protection
 # Troubleshooting
 
 ```bash
-kubectl describe protection crs -n default
+kubectl describe wafp crs -n default
 ```
 
 `Ready` is False until `RulesResolved`, `Accepted`, `EngineReady`, and `Programmed` are True. Read the False reason. The list is in [Conditions](/docs/reference/conditions).

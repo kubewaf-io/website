@@ -2,14 +2,14 @@ import { defineConfig } from 'vitepress'
 
 const reference = [
   { text: 'Overview', link: '/docs/reference/' },
-  { text: 'Protection', link: '/docs/reference/generated/protection' },
+  { text: 'WAFPolicy', link: '/docs/reference/generated/wafpolicy' },
   { text: 'RuleSet', link: '/docs/reference/generated/ruleset' },
   { text: 'CRS', link: '/docs/reference/generated/crs' },
   { text: 'Exclusion', link: '/docs/reference/generated/exclusion' },
   { text: 'SecRule', link: '/docs/reference/generated/secrule' },
   { text: 'SecAction', link: '/docs/reference/generated/secaction' },
   { text: 'Include', link: '/docs/reference/generated/include' },
-  { text: 'SecPolicy', link: '/docs/reference/generated/secpolicy' },
+  { text: 'SecLangPolicy', link: '/docs/reference/generated/seclangpolicy' },
   { text: 'Score API', link: '/docs/reference/score-api' },
   { text: 'Helm values', link: '/docs/reference/helm' },
   { text: 'Labels', link: '/docs/reference/labels' },
@@ -64,7 +64,7 @@ export default defineConfig({
         {
           text: 'Concepts',
           items: [
-            { text: 'Protection', link: '/docs/concepts/protection' },
+            { text: 'WAFPolicy', link: '/docs/concepts/wafpolicy' },
             { text: 'Rules and RuleSets', link: '/docs/concepts/rulesets' },
             { text: 'CRS', link: '/docs/concepts/crs' },
             { text: 'Score', link: '/docs/concepts/score' },

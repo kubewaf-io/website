@@ -120,13 +120,13 @@ helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
   --wait --timeout 5m
 ```
 
-## Protection
+## WAFPolicy
 
 With no CRS object, paranoia is 1 and the inbound anomaly threshold is 5.
 
 ```yaml
 apiVersion: waf.kubewaf.io/v1alpha1
-kind: Protection
+kind: WAFPolicy
 metadata:
   name: crs
   namespace: default
@@ -140,7 +140,7 @@ spec:
 
 ```bash
 kubectl apply -f protection.yaml
-kubectl wait --for=condition=Ready protection/crs -n default --timeout 180s
+kubectl wait --for=condition=Ready wafp/crs -n default --timeout 180s
 ```
 
 ## Requests
@@ -153,4 +153,4 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: www.example.com' \
 
 The first command is 200. The SQL injection is 403. This object scores 47, grade D. See [Score](/docs/concepts/score).
 
-Next: [roll out blocking](/docs/security/rollout), a [shared baseline](/docs/security/baselines), or the [Protection reference](/docs/reference/generated/protection).
+Next: [roll out blocking](/docs/security/rollout), a [shared baseline](/docs/security/baselines), or the [WAFPolicy reference](/docs/reference/generated/wafpolicy).

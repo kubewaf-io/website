@@ -25,20 +25,20 @@ SOURCE = (ROOT / "schema" / "SOURCE").read_text().strip()
 SKIP_TOP = {"apiVersion", "kind", "metadata"}
 
 ORDER = [
-    "Protection",
+    "WAFPolicy",
     "RuleSet",
     "CRS",
     "Exclusion",
     "SecRule",
     "SecAction",
     "Include",
-    "SecPolicy",
+    "SecLangPolicy",
 ]
 
 EXAMPLES = {
-    "Protection": """\
+    "WAFPolicy": """\
 apiVersion: waf.kubewaf.io/v1alpha1
-kind: Protection
+kind: WAFPolicy
 metadata:
   name: checkout
 spec:
@@ -122,9 +122,9 @@ spec:
   placement: BeforeCRS
   virtualPath: "@crs-setup.conf"
 """,
-    "SecPolicy": """\
+    "SecLangPolicy": """\
 apiVersion: seclang.kubewaf.io/v1alpha1
-kind: SecPolicy
+kind: SecLangPolicy
 metadata:
   name: edge
 spec:

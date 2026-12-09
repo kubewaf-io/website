@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "131bdff44593",
+  "sourceCommit": "505bb38e9b31",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: Exclusion\nmetadata:\n  name: session-a\nspec:\n  reason: Session-A is the gateway cookie, not an attack\n  rules:\n    ids: [942340]\n  targets:\n    - REQUEST_COOKIES:Session-A\n",
   "validations": [
     "rules sets ids or tags, not both",

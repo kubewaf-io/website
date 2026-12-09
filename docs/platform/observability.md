@@ -7,7 +7,7 @@ description: The score gauge and the block log line.
 
 ## Metrics
 
-Scrape Service `<release>-metrics` port 8080. The kubeWAF series is `kubewaf_protection_score`, labeled `namespace` and `protection`. It follows `status.score` and is removed when the Protection is deleted. The same port serves controller-runtime metrics. Names are in [Metrics](/docs/reference/metrics).
+Scrape Service `<release>-metrics` port 8080. The kubeWAF series is `kubewaf_wafpolicy_score`, labeled `namespace` and `wafpolicy`. It follows `status.score` and is removed when the WAFPolicy is deleted. The same port serves controller-runtime metrics. Names are in [Metrics](/docs/reference/metrics).
 
 The chart's NetworkPolicy leaves port 8080 closed until you set `metrics.clientNamespace`.
 
@@ -21,7 +21,7 @@ Phase-5 rule `980100` logs one JSON object, schema `v2`, when the inbound anomal
 | `event` | `kubewaf.block` or `kubewaf.detect` |
 | `action` | `deny` or `detect` |
 | `policy` | `namespace/name` |
-| `policy_kind` | `Protection` or `SecPolicy` |
+| `policy_kind` | `WAFPolicy` or `SecLangPolicy` |
 | `score` | Blocking inbound anomaly score |
 | `threshold` | Inbound anomaly threshold |
 | `scores` | `pl1` to `pl4` |

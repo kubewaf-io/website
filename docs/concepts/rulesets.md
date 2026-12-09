@@ -23,10 +23,10 @@ spec:
       name: scanner-ua
 ```
 
-`kind` is `CRS`, `Exclusion`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name may point at another namespace when a ReferenceGrant allows the Protection that uses the RuleSet.
+`kind` is `CRS`, `Exclusion`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name may point at another namespace when a ReferenceGrant allows the WAFPolicy that uses the RuleSet.
 
-A RuleSet named `baseline`, or labeled `kubewaf.io/tier=baseline`, adds 15 to the Protection score once.
+A RuleSet named `baseline`, or labeled `kubewaf.io/tier=baseline`, adds 15 to the WAFPolicy score once.
 
-CRS setup comes from a `CRS` object on a RuleSet. Same-namespace RuleSet wins, then a RuleSet in another namespace. Two CRS objects at the same rank are a conflict and the Protection is not programmed.
+CRS setup comes from a `CRS` object on a RuleSet. Same-namespace RuleSet wins, then a RuleSet in another namespace. Two CRS objects at the same rank are a conflict and the WAFPolicy is not programmed.
 
-Custom rules on the Protection (`spec.customRules`) are appended after RuleSets. See [Custom rules](/docs/apps/custom-rules) and the [RuleSet reference](/docs/reference/generated/ruleset).
+Custom rules on the WAFPolicy (`spec.customRules`) are appended after RuleSets. See [Custom rules](/docs/apps/custom-rules) and the [RuleSet reference](/docs/reference/generated/ruleset).

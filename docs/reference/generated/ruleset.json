@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "131bdff44593",
+  "sourceCommit": "505bb38e9b31",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: RuleSet\nmetadata:\n  name: baseline\nspec:\n  ruleRefs:\n    - group: seclang.kubewaf.io\n      kind: CRS\n      name: baseline-crs\n",
   "validations": [
     "each ruleRef sets name or selector, not both",

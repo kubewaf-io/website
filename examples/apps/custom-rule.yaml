@@ -24,7 +24,7 @@ spec:
             value: "403"
 ---
 apiVersion: waf.kubewaf.io/v1alpha1
-kind: Protection
+kind: WAFPolicy
 metadata:
   name: app
   namespace: default

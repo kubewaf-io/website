@@ -12,7 +12,7 @@ spec:
     - REQUEST_COOKIES:Session-A
 ---
 apiVersion: waf.kubewaf.io/v1alpha1
-kind: Protection
+kind: WAFPolicy
 metadata:
   name: crs
   namespace: default

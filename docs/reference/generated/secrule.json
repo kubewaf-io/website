@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "131bdff44593",
+  "sourceCommit": "505bb38e9b31",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecRule\nmetadata:\n  name: block-sqlmap\nspec:\n  metadata:\n    id: 100001\n    phase: 1\n  chain:\n    - targets:\n        - name: REQUEST_HEADERS\n          selector: User-Agent\n      operator:\n        name: rx\n        value: (?i)sqlmap\n      actions:\n        disruptive:\n          type: deny\n",
   "validations": [],
   "printerColumns": [
@@ -150,8 +150,6 @@
                     "deny",
                     "drop",
                     "pass",
-                    "pause",
-                    "proxy",
                     "redirect"
                   ],
                   "constraints": [],
@@ -162,7 +160,7 @@
                   "path": "spec.chain.actions.disruptive.value",
                   "type": "string",
                   "required": false,
-                  "description": "Value is the argument: allow:phase, allow:request, pause:<ms>, proxy:<url>, redirect:<url>. Empty for deny, drop, block, pass.",
+                  "description": "Value is the argument: allow:phase, allow:request, or redirect:<url>. Empty for deny, drop, block, and pass.",
                   "default": null,
                   "enum": [],
                   "constraints": [
@@ -252,7 +250,6 @@
                     "capture",
                     "ctl",
                     "deprecatevar",
-                    "exec",
                     "expirevar",
                     "initcol",
                     "log",
@@ -270,10 +267,7 @@
                     "sanitizeRequestHeader",
                     "sanitiseResponseHeader",
                     "sanitizeResponseHeader",
-                    "setenv",
                     "setrsc",
-                    "setsid",
-                    "setuid",
                     "setvar"
                   ],
                   "constraints": [],
@@ -334,7 +328,6 @@
                 "geoLookup",
                 "gsbLookup",
                 "gt",
-                "inspectFile",
                 "ipMatch",
                 "ipMatchFromFile",
                 "ipMatchF",
@@ -583,10 +576,23 @@
               "path": "spec.chain.targets.selector",
               "type": "string",
               "required": false,
-              "description": "",
+              "description": "Selector is one collection key. It is a single token.",
               "default": null,
               "enum": [],
-              "constraints": [],
+              "constraints": [
+                {
+                  "label": "min length",
+                  "value": "1"
+                },
+                {
+                  "label": "max length",
+                  "value": "256"
+                },
+                {
+                  "label": "pattern",
+                  "value": "^[A-Za-z0-9_./|*^+?()\\[\\]{}=~!-]+$"
+                }
+              ],
               "children": []
             }
           ]
@@ -778,7 +784,7 @@
       "path": "spec.order",
       "type": "integer",
       "required": false,
-      "description": "Order is the sort key inside a SecPolicy. Lower runs first. Ties break by object name. Zero is a real value.",
+      "description": "Order is the sort key inside a SecLangPolicy. Lower runs first. Ties break by object name. Zero is a real value.",
       "default": 1000,
       "enum": [],
       "constraints": [

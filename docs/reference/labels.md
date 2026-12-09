@@ -9,7 +9,7 @@ description: Labels and annotations kubeWAF reads or writes.
 
 | Label | Where | Effect |
 | --- | --- | --- |
-| `kubewaf.io/tier: baseline` | RuleSet | +15 on the Protection score, once, together with a RuleSet literally named `baseline` |
+| `kubewaf.io/tier: baseline` | RuleSet | +15 on the WAFPolicy score, once, together with a RuleSet literally named `baseline` |
 
 No other label changes compilation. Selectors in `ruleRefs` and `customRules` are ordinary Kubernetes label selectors. `app.kubernetes.io/name: immich` in the Immich example is only a selector the RuleSet uses. The operator does not special-case it.
 
@@ -22,7 +22,7 @@ EnvoyExtensionPolicy objects:
 | Key | Value |
 | --- | --- |
 | `app.kubernetes.io/managed-by` | `kubewaf` |
-| `seclang.kubewaf.io/policy` | Bundle name: `p-<protection>` or the SecPolicy name |
+| `seclang.kubewaf.io/policy` | Bundle name: `p-<name>` for a WAFPolicy, or the SecLangPolicy name |
 
 ConfigMap `kubewaf-seclang` in the proxy namespace, only when a policy has data files:
 
@@ -44,4 +44,4 @@ Operator pods and Services use the standard Helm labels:
 
 The pod's `managed-by` value is `Helm`. The extension policy's is `kubewaf`. Do not mix the selectors.
 
-Finalizers, not labels: `waf.kubewaf.io/protection` on Protection, `seclang.kubewaf.io/policy` on SecPolicy. Delete the objects before you delete the CRDs. See [Versions](/docs/versions).
+Finalizers, not labels: `waf.kubewaf.io/wafpolicy` on WAFPolicy, `seclang.kubewaf.io/policy` on SecLangPolicy. Delete the objects before you delete the CRDs. See [Versions](/docs/versions).

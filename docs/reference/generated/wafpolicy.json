@@ -1,18 +1,18 @@
 {
-  "kind": "Protection",
+  "kind": "WAFPolicy",
   "group": "waf.kubewaf.io",
   "version": "v1alpha1",
-  "plural": "protections",
+  "plural": "wafpolicies",
   "scope": "Namespaced",
   "shortNames": [
-    "prot"
+    "wafp"
   ],
   "categories": [
     "waf",
     "security"
   ],
-  "sourceCommit": "131bdff44593",
-  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: Protection\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
+  "sourceCommit": "505bb38e9b31",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
   "validations": [
     "at most 16 ruleSetRefs",
     "ruleSetRefs are RuleSets, name or selector, selector only in this namespace",
@@ -254,7 +254,7 @@
       "path": "spec.rateLimit",
       "type": "object[]",
       "required": false,
-      "description": "RateLimit creates one local Envoy Gateway BackendTrafficPolicy per entry. It is not a SecLang collection. Deleting the Protection deletes those policies.",
+      "description": "RateLimit creates one local Envoy Gateway BackendTrafficPolicy per entry. It is not a SecLang collection. Deleting the WAFPolicy deletes those policies.",
       "default": null,
       "enum": [],
       "constraints": [
@@ -429,7 +429,7 @@
       "path": "spec.ruleSetRefs",
       "type": "object[]",
       "required": false,
-      "description": "RuleSetRefs selects RuleSet objects. They are expanded in order after the CRS include and the built-in pseudo-header exclusion, so a shared preset can hold exclusions. CRS setup comes from a CRS object named by one of these sets. A RuleSet in another namespace needs a ReferenceGrant in that namespace whose from is this Protection.",
+      "description": "RuleSetRefs selects RuleSet objects. They are expanded in order after the CRS include and the built-in pseudo-header exclusion, so a shared preset can hold exclusions. CRS setup comes from a CRS object named by one of these sets. A RuleSet in another namespace needs a ReferenceGrant in that namespace whose from is this WAFPolicy.",
       "default": null,
       "enum": [],
       "constraints": [
@@ -589,7 +589,7 @@
       "path": "spec.targetRefs",
       "type": "object[]",
       "required": true,
-      "description": "TargetRefs attach to a Gateway or an HTTPRoute in this namespace. An HTTPRoute Protection overrides a Gateway Protection for that route.",
+      "description": "TargetRefs attach to a Gateway or an HTTPRoute in this namespace. An HTTPRoute WAFPolicy overrides a Gateway WAFPolicy for that route.",
       "default": null,
       "enum": [],
       "constraints": [

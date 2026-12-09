@@ -64,7 +64,7 @@ metadata:
 spec:
   from:
     - group: waf.kubewaf.io
-      kind: Protection
+      kind: WAFPolicy
       namespace: default
   to:
     - group: seclang.kubewaf.io
@@ -72,7 +72,7 @@ spec:
       name: baseline
 ---
 apiVersion: waf.kubewaf.io/v1alpha1
-kind: Protection
+kind: WAFPolicy
 metadata:
   name: edge
   namespace: default

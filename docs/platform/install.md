@@ -14,7 +14,7 @@ helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm \
   --wait --timeout 10m
 ```
 
-Each Gateway must reference an EnvoyProxy that loads Composer. The manifest is in [Getting started](/docs/getting-started#composer-on-the-proxy). `moduleName` on a Protection must match `dynamicModules[].name` (the sample uses `composer`). `GODEBUG=cgocheck=0` and `doNotClose: true` are required.
+Each Gateway must reference an EnvoyProxy that loads Composer. The manifest is in [Getting started](/docs/getting-started#composer-on-the-proxy). `moduleName` on a WAFPolicy must match `dynamicModules[].name` (the sample uses `composer`). `GODEBUG=cgocheck=0` and `doNotClose: true` are required.
 
 ```bash
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \

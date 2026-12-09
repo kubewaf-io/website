@@ -23,6 +23,6 @@ description: The 0 to 100 posture score and the grades.
 | Request body / response body | +8 / +7 |
 | A RuleSet named `baseline`, or labeled `kubewaf.io/tier=baseline` | +15 once |
 
-An empty Protection is paranoia 1, Blocking, RequestOnly, and request body access: 47, grade D.
+An empty WAFPolicy is paranoia 1, Blocking, RequestOnly, and request body access: 47, grade D.
 
-Findings subtract points for weakenings: a removed rule, a looser threshold, a paranoia drop against the CRS you overrode. The same rule id counts once. A critical rule at paranoia 1 costs 8 before scope. Targets, a path, or a method list reduce that. The gauge `kubewaf_protection_score` follows `status.score`. [POST /v1/score](/docs/reference/score-api) returns the same number and does not write status.
+Findings subtract points for weakenings: a removed rule, a looser threshold, a paranoia drop against the CRS you overrode. The same rule id counts once. A critical rule at paranoia 1 costs 8 before scope. Targets, a path, or a method list reduce that. The gauge `kubewaf_wafpolicy_score` follows `status.score`. [POST /v1/score](/docs/reference/score-api) returns the same number and does not write status.

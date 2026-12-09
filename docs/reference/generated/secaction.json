@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "131bdff44593",
+  "sourceCommit": "505bb38e9b31",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecAction\nmetadata:\n  name: note\nspec:\n  metadata:\n    id: 100010\n    phase: 1\n  actions:\n    nonDisruptive:\n      - type: setvar\n        value: tx.note=1\n",
   "validations": [
     "chain is not valid on SecAction"
@@ -133,8 +133,6 @@
                 "deny",
                 "drop",
                 "pass",
-                "pause",
-                "proxy",
                 "redirect"
               ],
               "constraints": [],
@@ -145,7 +143,7 @@
               "path": "spec.actions.disruptive.value",
               "type": "string",
               "required": false,
-              "description": "Value is the argument: allow:phase, allow:request, pause:<ms>, proxy:<url>, redirect:<url>. Empty for deny, drop, block, pass.",
+              "description": "Value is the argument: allow:phase, allow:request, or redirect:<url>. Empty for deny, drop, block, and pass.",
               "default": null,
               "enum": [],
               "constraints": [
@@ -235,7 +233,6 @@
                 "capture",
                 "ctl",
                 "deprecatevar",
-                "exec",
                 "expirevar",
                 "initcol",
                 "log",
@@ -253,10 +250,7 @@
                 "sanitizeRequestHeader",
                 "sanitiseResponseHeader",
                 "sanitizeResponseHeader",
-                "setenv",
                 "setrsc",
-                "setsid",
-                "setuid",
                 "setvar"
               ],
               "constraints": [],
@@ -467,7 +461,7 @@
       "path": "spec.placement",
       "type": "string",
       "required": false,
-      "description": "Placement selects which file a SecPolicy writes the object into. BeforeCRS is included first. AfterCRS is included second. CRS itself is an Include object, not a boolean on the policy.",
+      "description": "Placement selects which file a SecLangPolicy writes the object into. BeforeCRS is included first. AfterCRS is included second. CRS itself is an Include object, not a boolean on the policy.",
       "default": "AfterCRS",
       "enum": [
         "BeforeCRS",
