@@ -13,7 +13,7 @@ kubectl describe wafp crs -n default
 
 | What you see | What to do |
 | --- | --- |
-| `RefNotPermitted` | The cross-namespace RuleSet has no ReferenceGrant. Add the grant. Until you do, the EnvoyExtensionPolicy is gone and the route is not protected. |
+| `RefNotPermitted` | The target's `allowedNamespaces` does not permit this namespace. SecRule and SecAction stay in the referrer's namespace; share them from a RuleSet there. Until the target permits the reference, the EnvoyExtensionPolicy is gone and the route is not protected. |
 | `ModuleMissing` | The Gateway has no EnvoyProxy, or that EnvoyProxy does not load `moduleName`. See [Envoy Gateway](/docs/install/envoy-gateway). |
 | `MultipleParents` | The HTTPRoute parent Gateway must be in the route's namespace, and there can be only one. |
 | `AddressNotAssigned` | Kind did not give the proxy a load balancer. Port-forward still works. See [Getting started](/docs/overview/getting-started). |

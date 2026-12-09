@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "4f396258eaf3",
+  "sourceCommit": "bc6f4402fc31",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: CRS\nmetadata:\n  name: baseline-crs\nspec:\n  paranoia: 2\n",
   "validations": [
     "detectionParanoia must be greater than or equal to paranoia"
@@ -87,6 +87,108 @@
         }
       ],
       "children": []
+    },
+    {
+      "name": "allowedNamespaces",
+      "path": "spec.allowedNamespaces",
+      "type": "object",
+      "required": false,
+      "description": "AllowedNamespaces selects namespaces that may reference this CRS. Same, the default, allows only this object's namespace. All allows every namespace. Selector allows namespaces whose labels match selector. The CRS object's own namespace is always allowed. A RuleSet in another namespace may name this object only when this field permits that namespace.",
+      "default": {
+        "from": "Same"
+      },
+      "enum": [],
+      "constraints": [
+        {
+          "label": "rule",
+          "value": "selector is required when from is Selector and must be unset otherwise"
+        }
+      ],
+      "children": [
+        {
+          "name": "from",
+          "path": "spec.allowedNamespaces.from",
+          "type": "string",
+          "required": false,
+          "description": "From is Same, All, or Selector.",
+          "default": "Same",
+          "enum": [
+            "All",
+            "Selector",
+            "Same"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "selector",
+          "path": "spec.allowedNamespaces.selector",
+          "type": "object",
+          "required": false,
+          "description": "Selector matches the referring namespace's labels. It is required when From is Selector and forbidden otherwise. kubernetes.io/metadata.name is set by the API server. In a multi-tenant cluster, prefer a label the tenant cannot set.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "matchExpressions",
+              "path": "spec.allowedNamespaces.selector.matchExpressions",
+              "type": "object[]",
+              "required": false,
+              "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": [
+                {
+                  "name": "key",
+                  "path": "spec.allowedNamespaces.selector.matchExpressions.key",
+                  "type": "string",
+                  "required": true,
+                  "description": "key is the label key that the selector applies to.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "operator",
+                  "path": "spec.allowedNamespaces.selector.matchExpressions.operator",
+                  "type": "string",
+                  "required": true,
+                  "description": "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "values",
+                  "path": "spec.allowedNamespaces.selector.matchExpressions.values",
+                  "type": "string[]",
+                  "required": false,
+                  "description": "values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "matchLabels",
+              "path": "spec.allowedNamespaces.selector.matchLabels",
+              "type": "map[string]string",
+              "required": false,
+              "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is \"key\", the operator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "allowedRequestContentTypeCharsets",

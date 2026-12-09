@@ -11,13 +11,13 @@ description: Status conditions on WAFPolicy, SecRule, and Exclusion.
 
 | Type | True | False reasons |
 | --- | --- | --- |
-| `RulesResolved` | References compiled. Message names the CRS winner when one CRS overrode another. | `NotFound`, `RefNotPermitted`, `ReferenceGrantUnavailable`, `NotReady`, `SelectorEmpty`, `Duplicate`, `DuplicateID`, `Cycle`, `InvalidRef`, `DepthExceeded`, `CRSConflict`, `Invalid` |
+| `RulesResolved` | References compiled. Message names the CRS winner when one CRS overrode another. | `NotFound`, `RefNotPermitted`, `NotReady`, `SelectorEmpty`, `Duplicate`, `DuplicateID`, `Cycle`, `InvalidRef`, `DepthExceeded`, `CRSConflict`, `Invalid` |
 | `Accepted` | `targets are owned by this WAFPolicy` | `DualAttachment` when another WAFPolicy already targets the same Gateway or HTTPRoute. `NotFound` when the HTTPRoute does not exist. `MultipleParents` when the route has more than one Gateway parent, or the parent is in another namespace. |
 | `EngineReady` | `platform module is registered` | `ModuleMissing` when the Gateway, GatewayClass, EnvoyProxy, or dynamic module is missing. `MountMissing` when data files need ConfigMap `kubewaf-seclang` mounted and the EnvoyProxy does not mount it. |
 | `Programmed` | `EnvoyExtensionPolicy is accepted` | The same reason that removed the policy (`RefNotPermitted`, `ModuleMissing`, `DualAttachment`, `MountMissing`), or `ParseError`, `DataFileConflict`, `ConfigMapTooLarge`, `Pending`. |
 | `Ready` | All four True | `Pending` |
 
-On `RefNotPermitted` and `ReferenceGrantUnavailable` the extension policy is deleted. On `ModuleMissing` it is removed as well. Fix the grant or the EnvoyProxy. The previous filter does not stay as a fallback.
+On `RefNotPermitted` the extension policy is deleted. On `ModuleMissing` it is removed as well. Permit the referring namespace in the target's `allowedNamespaces`, or fix the EnvoyProxy. The previous filter does not stay as a fallback.
 
 SecRule, SecAction, and Include use a single condition:
 

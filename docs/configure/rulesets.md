@@ -1,6 +1,6 @@
 ---
 title: RuleSets
-description: Order CRS, exclusions, and custom rules, and share them with ReferenceGrant.
+description: Order CRS, exclusions, and custom rules, and share them across namespaces.
 ---
 
 # RuleSets
@@ -25,7 +25,7 @@ spec:
       name: scanner-ua
 ```
 
-`kind` is `CRS`, `Exclusion`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. `SecRule` and `SecAction` use group `seclang.kubewaf.io`. The others use `waf.kubewaf.io`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name may point at another namespace when a ReferenceGrant allows the WAFPolicy that uses the RuleSet.
+`kind` is `CRS`, `Exclusion`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. `SecRule` and `SecAction` use group `seclang.kubewaf.io`. The others use `waf.kubewaf.io`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name in another namespace is allowed when that object's `spec.allowedNamespaces` permits the namespace making the reference.
 
 A RuleSet named `baseline`, or labeled `kubewaf.io/tier=baseline`, adds 15 to the WAFPolicy score once.
 
@@ -35,23 +35,28 @@ Custom rules on the WAFPolicy (`spec.customRules`) are appended after RuleSets. 
 
 ## Sharing
 
-Put the CRS object and the RuleSet in one namespace. A WAFPolicy in another namespace selects that RuleSet through `ruleSetRefs`. The RuleSet's namespace needs a ReferenceGrant whose `from.kind` is `WAFPolicy`.
+`spec.allowedNamespaces` is on RuleSet, CRS, Include, and Exclusion. `from` is `Same` (the default), `All`, or `Selector`. `Same` allows only the object's own namespace. `All` allows every namespace. `Selector` matches labels on the referring namespace. `selector` is required when `from` is `Selector`. Omit `selector` when `from` is `Same` or `All`. The object's own namespace is always allowed. Omitting the field is the same as `Same`.
+
+Each hop uses the target's own `allowedNamespaces`. A RuleSet that names an object in a third namespace needs that object's field to permit the RuleSet's namespace. Put a SecRule or SecAction in the RuleSet's namespace and share the RuleSet. A cross-namespace name of those kinds sets `RefNotPermitted`.
 
 ```yaml
-apiVersion: gateway.networking.k8s.io/v1beta1
-kind: ReferenceGrant
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: RuleSet
 metadata:
-  name: default-baseline
+  name: baseline
   namespace: waf-system
 spec:
-  from:
+  allowedNamespaces:
+    from: Selector
+    selector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [default]
+  ruleRefs:
     - group: waf.kubewaf.io
-      kind: WAFPolicy
-      namespace: default
-  to:
-    - group: waf.kubewaf.io
-      kind: RuleSet
-      name: baseline
+      kind: CRS
+      name: baseline-crs
 ```
 
 ```yaml
@@ -76,6 +81,21 @@ A RuleSet in the WAFPolicy's own namespace overrides the shared one. A larger la
 
 A RuleSet shared to another namespace is limited to the same safe directives as `customRules`.
 
-Deleting the ReferenceGrant removes the EnvoyExtensionPolicy. The route is then unprotected, including for CRS rules that did not come from that RuleSet. `status.score` can still show a number. Check `RulesResolved` before you trust it.
+On a multi-tenant cluster (for example Capsule), select a namespace label tenants cannot set themselves. `kubernetes.io/metadata.name` is set by the API server.
+
+To allow namespaces `team-a` and `team-b`:
+
+```yaml
+spec:
+  allowedNamespaces:
+    from: Selector
+    selector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [team-a, team-b]
+```
+
+A denied reference sets `RulesResolved` to False with reason `RefNotPermitted`. The EnvoyExtensionPolicy is removed. The route is then unprotected, including rules that did not come from that object. `status.score` can still show a number. Check `RulesResolved` before you trust it.
 
 Fields are in the [RuleSet reference](/docs/reference/generated/ruleset).

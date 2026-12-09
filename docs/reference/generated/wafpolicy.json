@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "4f396258eaf3",
+  "sourceCommit": "bc6f4402fc31",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
   "validations": [
     "at most 16 ruleSetRefs",
@@ -429,7 +429,7 @@
       "path": "spec.ruleSetRefs",
       "type": "object[]",
       "required": false,
-      "description": "RuleSetRefs selects RuleSet objects. They are expanded in order after the CRS include and the built-in pseudo-header exclusion, so a shared preset can hold exclusions. CRS setup comes from a CRS object named by one of these sets. A RuleSet in another namespace needs a ReferenceGrant in that namespace whose from is this WAFPolicy.",
+      "description": "RuleSetRefs selects RuleSet objects. They are expanded in order after the CRS include and the built-in pseudo-header exclusion, so a shared preset can hold exclusions. CRS setup comes from a CRS object named by one of these sets. A RuleSet in another namespace is allowed when that RuleSet's allowedNamespaces permits this namespace.",
       "default": null,
       "enum": [],
       "constraints": [

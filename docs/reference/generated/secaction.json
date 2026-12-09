@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "4f396258eaf3",
+  "sourceCommit": "bc6f4402fc31",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecAction\nmetadata:\n  name: note\nspec:\n  metadata:\n    id: 100010\n    phase: 1\n  actions:\n    nonDisruptive:\n      - type: setvar\n        value: tx.note=1\n",
   "validations": [
     "chain is not valid on SecAction"

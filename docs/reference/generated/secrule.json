@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "4f396258eaf3",
+  "sourceCommit": "bc6f4402fc31",
   "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecRule\nmetadata:\n  name: block-sqlmap\nspec:\n  metadata:\n    id: 100001\n    phase: 1\n  chain:\n    - targets:\n        - name: REQUEST_HEADERS\n          selector: User-Agent\n      operator:\n        name: rx\n        value: (?i)sqlmap\n      actions:\n        disruptive:\n          type: deny\n",
   "validations": [],
   "printerColumns": [
