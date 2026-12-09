@@ -333,24 +333,64 @@ body:has(.kw-page) .vp-doc {
   flex-wrap: wrap;
 }
 
-.kw-contact {
+.kw-close {
+  padding: 8px 0 64px;
+}
+
+.kw-close-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  flex-wrap: wrap;
-  padding: 28px 0 8px;
-  border-top: 1px solid var(--kw-line);
+  gap: 36px 56px;
+  padding: 56px 60px;
+  border-radius: 12px;
+  background: #1f3b5c;
+  color: #f7f6f3;
 }
 
-.kw-contact p {
+.dark .kw-close-panel {
+  background: #1a3352;
+  color: #f4f7fb;
+}
+
+.kw-close-panel h2 {
+  margin: 0 0 10px;
+  color: inherit;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.kw-close-panel p {
   margin: 0;
-  color: var(--kw-muted);
-  font-size: 15px;
+  max-width: 34rem;
+  color: #d5e0ec;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-.kw-contact p a {
-  color: var(--kw-ink);
+.kw-close-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 0 240px;
+}
+
+.kw-btn-on-navy {
+  justify-content: center;
+  background: #f7f6f3;
+  color: #1f3b5c;
+}
+
+.kw-btn-ghost {
+  justify-content: center;
+  background: transparent;
+  color: #f7f6f3;
+  border: 1px solid rgba(247, 246, 243, 0.45);
+}
+
+.kw-btn-ghost:hover {
+  border-color: #f7f6f3;
 }
 
 .kw-foot a {
@@ -399,6 +439,21 @@ body:has(.kw-page) .vp-doc {
   .kw-steps,
   .kw-roles {
     grid-template-columns: 1fr;
+  }
+
+  .kw-close {
+    padding-bottom: 40px;
+  }
+
+  .kw-close-panel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    padding: 40px 24px;
+  }
+
+  .kw-close-actions {
+    flex-basis: auto;
   }
 
   .kw-nav {

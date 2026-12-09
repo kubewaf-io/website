@@ -88,12 +88,17 @@ spec:
         </div>
       </section>
 
-      <section class="kw-wrap kw-contact" aria-labelledby="kw-contact-title">
-        <p id="kw-contact-title">
-          Questions or want to try kubeWAF?
-          <a href="mailto:hello@kubewaf.io">hello@kubewaf.io</a>
-        </p>
-        <a class="kw-btn kw-btn-secondary" href="mailto:hello@kubewaf.io">Contact us</a>
+      <section class="kw-wrap kw-close" aria-labelledby="kw-contact-title">
+        <div class="kw-close-panel">
+          <div>
+            <h2 id="kw-contact-title">Talk to us</h2>
+            <p>Questions about kubeWAF, a pilot, or rolling it out on your gateways? Write to us.</p>
+          </div>
+          <div class="kw-close-actions">
+            <a class="kw-btn kw-btn-on-navy" href="mailto:hello@kubewaf.io">Email hello@kubewaf.io</a>
+            <a class="kw-btn kw-btn-ghost" href="/docs/overview/getting-started">Get started</a>
+          </div>
+        </div>
       </section>
     </main>
 
