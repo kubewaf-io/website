@@ -24,7 +24,7 @@ export default defineConfig({
   description: 'Kubernetes operator that attaches OWASP CRS, through Coraza, to Envoy Gateway.',
   lang: 'en-US',
   cleanUrls: true,
-  lastUpdated: true,
+  lastUpdated: false,
   ignoreDeadLinks: false,
   srcExclude: ['README.md', 'schema/**', 'examples/**', 'scripts/**', 'snippets/**'],
   head: [
