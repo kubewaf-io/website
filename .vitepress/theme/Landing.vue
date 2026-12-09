@@ -15,6 +15,7 @@ import HowItWorks from './HowItWorks.vue'
         <a href="/docs/configure/wafpolicy">Configure</a>
         <a href="/docs/operate/score">Operate</a>
         <a href="/docs/reference/">Reference</a>
+        <a href="mailto:hello@kubewaf.io">Contact</a>
         <a href="https://github.com/kubewaf-io/kubewaf">GitHub</a>
       </nav>
     </header>
@@ -86,11 +87,22 @@ spec:
           </div>
         </div>
       </section>
+
+      <section class="kw-wrap kw-contact" aria-labelledby="kw-contact-title">
+        <p id="kw-contact-title">
+          Questions or want to try kubeWAF?
+          <a href="mailto:hello@kubewaf.io">hello@kubewaf.io</a>
+        </p>
+        <a class="kw-btn kw-btn-secondary" href="mailto:hello@kubewaf.io">Contact us</a>
+      </section>
     </main>
 
     <footer class="kw-wrap kw-foot">
       <span>buzz-IT GmbH, Belp. Apache License 2.0.</span>
-      <span><a href="https://github.com/kubewaf-io/kubewaf">github.com/kubewaf-io/kubewaf</a></span>
+      <span class="kw-foot-links">
+        <a href="mailto:hello@kubewaf.io">hello@kubewaf.io</a>
+        <a href="https://github.com/kubewaf-io/kubewaf">github.com/kubewaf-io/kubewaf</a>
+      </span>
     </footer>
   </div>
 </template>

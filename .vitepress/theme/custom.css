@@ -333,8 +333,34 @@ body:has(.kw-page) .vp-doc {
   flex-wrap: wrap;
 }
 
+.kw-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--kw-line);
+}
+
+.kw-contact p {
+  margin: 0;
+  color: var(--kw-muted);
+  font-size: 15px;
+}
+
+.kw-contact p a {
+  color: var(--kw-ink);
+}
+
 .kw-foot a {
   color: inherit;
+}
+
+.kw-foot-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .kw-flow {

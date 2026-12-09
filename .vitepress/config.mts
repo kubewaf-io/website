@@ -44,6 +44,7 @@ export default defineConfig({
       { text: 'Configure', link: '/docs/configure/wafpolicy', activeMatch: '/docs/configure/' },
       { text: 'Operate', link: '/docs/operate/score', activeMatch: '/docs/operate/' },
       { text: 'Reference', link: '/docs/reference/', activeMatch: '/docs/reference/' },
+      { text: 'Contact', link: 'mailto:hello@kubewaf.io' },
       { text: 'GitHub', link: 'https://github.com/kubewaf-io/kubewaf' },
     ],
     sidebar: {
@@ -102,7 +103,7 @@ export default defineConfig({
       ],
     },
     footer: {
-      message: 'Apache License 2.0. API v1alpha1.',
+      message: 'Apache License 2.0. API v1alpha1. <a href="mailto:hello@kubewaf.io">Contact</a>',
       copyright: 'buzz-IT GmbH, Belp',
     },
     socialLinks: [
