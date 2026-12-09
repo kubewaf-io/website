@@ -8,9 +8,7 @@ outline: [2, 3]
 
 The operator programs Envoy Gateway only. It writes `EnvoyExtensionPolicy` and, when you set `rateLimit`, `BackendTrafficPolicy`. It does not install Envoy, and it does not edit the Gateway's `parametersRef`.
 
-[Getting started](/docs/getting-started) is the same install plus a sample route. This page is the platform half.
-
-<!--@include: ../../snippets/versions.md-->
+[Getting started](/docs/getting-started) is the same install plus a sample route. This page is the platform half. Chart and image tags for this API are on [Versions](/docs/versions).
 
 ## Gateway
 

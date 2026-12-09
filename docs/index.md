@@ -23,8 +23,6 @@ The current API is `v1alpha1`. There are eight kinds:
 
 `ClusterProtectionPolicy` and `ClusterRuleSet` are not part of this API. A floor that applies to many namespaces is a Kyverno `ClusterPolicy`. See [Minimum score](/docs/security/minimum-score).
 
-<!--@include: ../snippets/versions.md-->
-
 ## Pick a path
 
 **Platform.** [Getting started](/docs/getting-started) stands up a kind cluster and blocks a request. [Install on Envoy Gateway](/docs/platform/install) is the same stack without the sample application. [Upgrades](/docs/platform/upgrades) covers CRDs. [Other gateways](/docs/platform/other-gateways) states the data-plane limit.
@@ -33,4 +31,4 @@ The current API is `v1alpha1`. There are eight kinds:
 
 **Applications.** [Protect a route](/docs/apps/protect) is the small object. [Status and false positives](/docs/apps/status) is how you read a block. [Immich](/docs/apps/immich) is a full baseline plus app exclusions.
 
-The [reference](/docs/reference/) is generated from the CRD schemas at the commit above, plus the score API, Helm values, and conditions.
+The [reference](/docs/reference/) is generated from the CRD schemas, plus the score API, Helm values, and conditions. The commit those schemas come from is on [Versions](/docs/versions).
