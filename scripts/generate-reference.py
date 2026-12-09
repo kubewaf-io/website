@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate CRD reference pages from the vendored OpenAPI schemas.
+"""Generate CRD reference data from the vendored OpenAPI schemas.
 
-Source of the YAML is schema/crds/, copied from kubeWAF pull request 191
-(commit recorded in schema/SOURCE). Re-run after replacing those files:
+Writes one JSON document and a short markdown page per kind. The page renders
+that JSON with the CrdReference Vue component. Re-run after replacing schema/crds:
 
     python3 scripts/generate-reference.py
     python3 scripts/generate-reference.py --check
@@ -11,6 +11,7 @@ Source of the YAML is schema/crds/, copied from kubeWAF pull request 191
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -23,7 +24,6 @@ SOURCE = (ROOT / "schema" / "SOURCE").read_text().strip()
 
 SKIP_TOP = {"apiVersion", "kind", "metadata"}
 
-# Stable nav order.
 ORDER = [
     "Protection",
     "RuleSet",
@@ -34,6 +34,109 @@ ORDER = [
     "Include",
     "SecPolicy",
 ]
+
+EXAMPLES = {
+    "Protection": """\
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: Protection
+metadata:
+  name: checkout
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: checkout
+  mode: Blocking
+""",
+    "RuleSet": """\
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: RuleSet
+metadata:
+  name: baseline
+spec:
+  ruleRefs:
+    - group: seclang.kubewaf.io
+      kind: CRS
+      name: baseline-crs
+""",
+    "CRS": """\
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: CRS
+metadata:
+  name: baseline-crs
+spec:
+  paranoia: 2
+""",
+    "Exclusion": """\
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: Exclusion
+metadata:
+  name: session-a
+spec:
+  reason: Session-A is the gateway cookie, not an attack
+  rules:
+    ids: [942340]
+  targets:
+    - REQUEST_COOKIES:Session-A
+""",
+    "SecRule": """\
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: SecRule
+metadata:
+  name: block-sqlmap
+spec:
+  metadata:
+    id: 100001
+    phase: 1
+  chain:
+    - targets:
+        - name: REQUEST_HEADERS
+          selector: User-Agent
+      operator:
+        name: rx
+        value: (?i)sqlmap
+      actions:
+        disruptive:
+          type: deny
+""",
+    "SecAction": """\
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: SecAction
+metadata:
+  name: note
+spec:
+  metadata:
+    id: 100010
+    phase: 1
+  actions:
+    nonDisruptive:
+      - type: setvar
+        value: tx.note=1
+""",
+    "Include": """\
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: Include
+metadata:
+  name: crs-setup
+spec:
+  placement: BeforeCRS
+  virtualPath: "@crs-setup.conf"
+""",
+    "SecPolicy": """\
+apiVersion: seclang.kubewaf.io/v1alpha1
+kind: SecPolicy
+metadata:
+  name: edge
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: eg
+  rules:
+    - kind: SecRule
+      name: block-sqlmap
+""",
+}
 
 
 def load_crds() -> list[dict]:
@@ -47,200 +150,184 @@ def load_crds() -> list[dict]:
     return crds
 
 
-def esc(text: str) -> str:
-    return (
-        text.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace("|", "\\|")
-        .replace("\n", " ")
-        .strip()
-    )
+def one_line(text: str) -> str:
+    return " ".join(text.split())
 
 
-def type_name(schema: dict) -> str:
-    if "$ref" in schema:
-        return schema["$ref"].rsplit("/", 1)[-1]
-    if "enum" in schema and schema.get("type") == "string" and len(schema["enum"]) <= 8:
-        return "enum"
-    t = schema.get("type")
-    if t == "array":
-        item = schema.get("items") or {}
-        return f"array of {type_name(item)}"
-    if t == "object" and "properties" not in schema and "additionalProperties" in schema:
-        add = schema["additionalProperties"]
-        if add is True:
-            return "object"
-        return f"map of {type_name(add)}"
-    if not t and "properties" in schema:
-        return "object"
-    return t or "object"
+def source_commit() -> str:
+    for line in SOURCE.splitlines():
+        if line.startswith("commit:"):
+            return line.split(":", 1)[1].strip()[:12]
+    return ""
 
 
-def constraints(schema: dict) -> list[str]:
-    bits = []
-    for key, label in (
-        ("default", "default"),
-        ("minimum", "minimum"),
-        ("maximum", "maximum"),
+def constraint_badges(schema: dict) -> list[dict]:
+    badges = []
+    labels = (
+        ("minimum", "min"),
+        ("maximum", "max"),
         ("minLength", "min length"),
         ("maxLength", "max length"),
         ("minItems", "min items"),
         ("maxItems", "max items"),
         ("pattern", "pattern"),
         ("format", "format"),
-    ):
+    )
+    for key, label in labels:
         if key in schema:
-            bits.append(f"{label} `{schema[key]}`")
-    if schema.get("enum") and len(schema["enum"]) <= 12:
-        joined = ", ".join(f"`{v}`" for v in schema["enum"])
-        bits.append(f"enum {joined}")
+            badges.append({"label": label, "value": str(schema[key])})
     if schema.get("nullable"):
-        bits.append("nullable")
+        badges.append({"label": "nullable", "value": ""})
     for rule in schema.get("x-kubernetes-validations") or []:
         msg = rule.get("message") or rule.get("rule")
         if msg:
-            bits.append(f"validation: {esc(msg)}")
-    return bits
+            badges.append({"label": "rule", "value": one_line(str(msg))})
+    return badges
 
 
-def walk(schema: dict, prefix: str, required: set[str], lines: list[str], depth: int) -> None:
+def type_of(schema: dict) -> str:
+    if schema.get("type") == "array":
+        item = schema.get("items") or {}
+        return f"{type_of(item)}[]"
+    if schema.get("enum") and schema.get("type") == "string" and len(schema["enum"]) <= 8:
+        return "string"
+    extra = schema.get("additionalProperties")
+    if schema.get("type") == "object" and "properties" not in schema and isinstance(extra, dict):
+        return f"map[string]{type_of(extra)}"
+    if not schema.get("type") and "properties" in schema:
+        return "object"
+    return schema.get("type") or "object"
+
+
+def children_of(schema: dict, path: str) -> list[dict]:
+    if schema.get("type") == "array":
+        item = schema.get("items") or {}
+        return children_of(item, path)
     props = schema.get("properties") or {}
-    if not props and schema.get("type") == "array":
-        items = schema.get("items") or {}
-        walk(items, prefix + "[]", set(items.get("required") or []), lines, depth)
-        return
-    for name, prop in props.items():
-        path = f"{prefix}.{name}" if prefix else name
-        if prefix == "" and name in SKIP_TOP:
-            continue
-        req = "required" if name in required else "optional"
-        heading = "#" * min(depth, 6)
-        lines.append(f"{heading} `{path}`")
-        lines.append("")
-        desc = (prop.get("description") or "").strip()
-        if desc:
-            lines.append(esc(desc))
-            lines.append("")
-        meta = [f"**Type:** {type_name(prop)}", f"**{req}**"]
-        extra = constraints(prop)
-        if extra:
-            meta.append("**Constraints:** " + "; ".join(extra))
-        lines.append(" ".join(meta))
-        lines.append("")
-        enums = prop.get("enum") or []
-        if len(enums) > 12:
-            lines.append("<details>")
-            lines.append(f"<summary>{len(enums)} allowed values</summary>")
-            lines.append("")
-            lines.append(", ".join(f"`{v}`" for v in enums))
-            lines.append("")
-            lines.append("</details>")
-            lines.append("")
-        if prop.get("type") == "array":
-            items = prop.get("items") or {}
-            item_req = set(items.get("required") or [])
-            item_rules = constraints(items)
-            if item_rules and "properties" not in items:
-                lines.append("Each item: " + "; ".join(item_rules) + ".")
-                lines.append("")
-            if items.get("properties"):
-                walk(items, path + "[]", item_req, lines, depth + 1)
-            elif items.get("x-kubernetes-validations"):
-                pass
-        elif prop.get("properties"):
-            walk(prop, path, set(prop.get("required") or []), lines, depth + 1)
-        elif prop.get("additionalProperties") not in (None, True, False) and isinstance(prop.get("additionalProperties"), dict):
-            add = prop["additionalProperties"]
-            if add.get("properties"):
-                walk(add, path + ".*", set(add.get("required") or []), lines, depth + 1)
+    required = set(schema.get("required") or [])
+    nodes = [field_node(name, prop, path, name in required) for name, prop in props.items()]
+    extra = schema.get("additionalProperties")
+    if isinstance(extra, dict) and extra.get("properties") and not props:
+        nodes = children_of(extra, path)
+    return nodes
 
 
-def render(crd: dict) -> str:
+def field_node(name: str, schema: dict, parent: str, required: bool) -> dict:
+    path = f"{parent}.{name}" if parent else name
+    enums = schema.get("enum") or []
+    default = schema["default"] if "default" in schema else None
+    node = {
+        "name": name,
+        "path": path,
+        "type": type_of(schema),
+        "required": required,
+        "description": one_line(schema.get("description") or ""),
+        "default": default,
+        "enum": [str(item) for item in enums],
+        "constraints": constraint_badges(schema),
+        "children": children_of(schema, path),
+    }
+    if schema.get("type") == "array":
+        item = schema.get("items") or {}
+        extra = constraint_badges(item)
+        if extra and "properties" not in item:
+            node["constraints"].extend(extra)
+    return node
+
+
+def section(schema: dict, key: str) -> list[dict]:
+    prop = (schema.get("properties") or {}).get(key) or {}
+    return children_of(prop, key)
+
+
+def document(crd: dict) -> dict:
     spec = crd["spec"]
     names = spec["names"]
     kind = names["kind"]
-    group = spec["group"]
     version = spec["versions"][0]
     schema = version["schema"]["openAPIV3Schema"]
-    scope = spec.get("scope", "Namespaced")
-    short = ", ".join(f"`{s}`" for s in names.get("shortNames") or []) or "none"
-    cats = ", ".join(names.get("categories") or []) or "none"
-    plural = names["plural"]
-    lines = [
-        "---",
-        f"title: {kind}",
-        f"description: Field reference for {group}/{version['name']} {kind}.",
-        "outline: deep",
-        "---",
-        "",
-        f"# {kind}",
-        "",
-        f"`{group}/{version['name']}`, plural `{plural}`, scope {scope.lower()}, short name {short}. Categories: {cats}.",
-        "",
-        "Generated from the CRD OpenAPI schema. Do not edit this page by hand.",
-        "",
-        "```text",
-        SOURCE,
-        "```",
-        "",
-        "Regenerate with `make reference`.",
-        "",
-    ]
-    cols = version.get("additionalPrinterColumns") or []
-    if cols:
-        lines.append("## Printer columns")
-        lines.append("")
-        lines.append("| Column | Type | JSON path |")
-        lines.append("| --- | --- | --- |")
-        for col in cols:
-            lines.append(f"| {esc(col.get('name',''))} | {esc(col.get('type',''))} | `{esc(col.get('jsonPath',''))}` |")
-        lines.append("")
-    obj_rules = schema.get("x-kubernetes-validations") or []
-    if obj_rules:
-        lines.append("## Object validation")
-        lines.append("")
-        for rule in obj_rules:
-            msg = rule.get("message") or rule.get("rule")
-            lines.append(f"- {esc(str(msg))}")
-        lines.append("")
-    lines.append("## Fields")
-    lines.append("")
-    walk(schema, "", set(schema.get("required") or []), lines, 3)
-    text = "\n".join(lines).rstrip() + "\n"
-    return text
+    rules = []
+    for rule in schema.get("x-kubernetes-validations") or []:
+        msg = rule.get("message") or rule.get("rule")
+        if msg:
+            rules.append(one_line(str(msg)))
+    columns = []
+    for col in version.get("additionalPrinterColumns") or []:
+        columns.append({
+            "name": col.get("name", ""),
+            "type": col.get("type", ""),
+            "jsonPath": col.get("jsonPath", ""),
+        })
+    return {
+        "kind": kind,
+        "group": spec["group"],
+        "version": version["name"],
+        "plural": names["plural"],
+        "scope": spec.get("scope", "Namespaced"),
+        "shortNames": names.get("shortNames") or [],
+        "categories": names.get("categories") or [],
+        "sourceCommit": source_commit(),
+        "example": EXAMPLES.get(kind, "").rstrip() + "\n",
+        "validations": rules,
+        "printerColumns": columns,
+        "spec": section(schema, "spec"),
+        "status": section(schema, "status"),
+    }
+
+
+def markdown(data: dict) -> str:
+    kind = data["kind"]
+    slug = kind.lower()
+    description = f"Field reference for {data['group']}/{data['version']} {kind}."
+    return (
+        "---\n"
+        f"title: {kind}\n"
+        f"description: {description}\n"
+        "outline: false\n"
+        "---\n\n"
+        "<script setup>\n"
+        f"import data from './{slug}.json'\n"
+        "</script>\n\n"
+        "<CrdReference :data=\"data\" />\n"
+    )
+
+
+def dumps(data: dict) -> str:
+    return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="exit 1 if generated pages are stale")
+    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    written = []
+    keep_md = set()
+    keep_json = set()
     stale = False
     for crd in load_crds():
-        kind = crd["spec"]["names"]["kind"]
-        slug = kind.lower()
-        body = render(crd)
-        path = OUT_DIR / f"{slug}.md"
-        written.append(path.name)
-        if args.check:
-            current = path.read_text() if path.exists() else ""
-            if current != body:
-                print(f"stale: {path.relative_to(ROOT)}", file=sys.stderr)
-                stale = True
-        else:
-            path.write_text(body)
-            print(f"wrote {path.relative_to(ROOT)}")
-    index = ["# Generated CRD pages", ""]
-    for name in written:
-        index.append(f"- [{name[:-3]}](./{name})")
-    index_path = OUT_DIR / "README.md"
-    # README is not a docs page we link; keep it out of the site via srcExclude if needed.
+        data = document(crd)
+        slug = data["kind"].lower()
+        md_name = f"{slug}.md"
+        json_name = f"{slug}.json"
+        keep_md.add(md_name)
+        keep_json.add(json_name)
+        md_body = markdown(data)
+        json_body = dumps(data)
+        for name, body in ((md_name, md_body), (json_name, json_body)):
+            path = OUT_DIR / name
+            if args.check:
+                current = path.read_text() if path.exists() else ""
+                if current != body:
+                    print(f"stale: {path.relative_to(ROOT)}", file=sys.stderr)
+                    stale = True
+            else:
+                path.write_text(body)
+                print(f"wrote {path.relative_to(ROOT)}")
     if not args.check:
-        # Drop pages for kinds that disappeared.
-        for old in OUT_DIR.glob("*.md"):
-            if old.name not in written and old.name != "README.md":
+        for old in OUT_DIR.iterdir():
+            if old.suffix == ".md" and old.name not in keep_md:
+                old.unlink()
+            if old.suffix == ".json" and old.name not in keep_json:
                 old.unlink()
     return 1 if stale else 0
 

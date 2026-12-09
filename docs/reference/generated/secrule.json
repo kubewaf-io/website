@@ -1,0 +1,943 @@
+{
+  "kind": "SecRule",
+  "group": "seclang.kubewaf.io",
+  "version": "v1alpha1",
+  "plural": "secrules",
+  "scope": "Namespaced",
+  "shortNames": [
+    "sr"
+  ],
+  "categories": [
+    "waf",
+    "security"
+  ],
+  "sourceCommit": "131bdff44593",
+  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: SecRule\nmetadata:\n  name: block-sqlmap\nspec:\n  metadata:\n    id: 100001\n    phase: 1\n  chain:\n    - targets:\n        - name: REQUEST_HEADERS\n          selector: User-Agent\n      operator:\n        name: rx\n        value: (?i)sqlmap\n      actions:\n        disruptive:\n          type: deny\n",
+  "validations": [],
+  "printerColumns": [
+    {
+      "name": "Ready",
+      "type": "string",
+      "jsonPath": ".status.conditions[?(@.type==\"Ready\")].status"
+    },
+    {
+      "name": "ID",
+      "type": "integer",
+      "jsonPath": ".spec.metadata.id"
+    },
+    {
+      "name": "Phase",
+      "type": "integer",
+      "jsonPath": ".spec.metadata.phase"
+    },
+    {
+      "name": "Age",
+      "type": "date",
+      "jsonPath": ".metadata.creationTimestamp"
+    }
+  ],
+  "spec": [
+    {
+      "name": "chain",
+      "path": "spec.chain",
+      "type": "object[]",
+      "required": true,
+      "description": "Chain is one or more links. Link 0 is the SecRule. Later links are emitted with the chain action on the previous link.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min items",
+          "value": "1"
+        },
+        {
+          "label": "max items",
+          "value": "16"
+        }
+      ],
+      "children": [
+        {
+          "name": "actions",
+          "path": "spec.chain.actions",
+          "type": "object",
+          "required": false,
+          "description": "Actions on link 0 may include one disruptive action. Later links must leave Disruptive empty. The chain action is not set here.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "rule",
+              "value": "chain is emitted from the chain list, not from a flow action"
+            },
+            {
+              "label": "rule",
+              "value": "action value does not match the action type"
+            }
+          ],
+          "children": [
+            {
+              "name": "data",
+              "path": "spec.chain.actions.data",
+              "type": "object[]",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "8"
+                }
+              ],
+              "children": [
+                {
+                  "name": "type",
+                  "path": "spec.chain.actions.data.type",
+                  "type": "string",
+                  "required": true,
+                  "description": "",
+                  "default": null,
+                  "enum": [
+                    "status",
+                    "xmlns"
+                  ],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "value",
+                  "path": "spec.chain.actions.data.value",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "512"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "disruptive",
+              "path": "spec.chain.actions.disruptive",
+              "type": "object",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "rule",
+                  "value": "disruptive action value does not match the action type"
+                }
+              ],
+              "children": [
+                {
+                  "name": "type",
+                  "path": "spec.chain.actions.disruptive.type",
+                  "type": "string",
+                  "required": true,
+                  "description": "",
+                  "default": null,
+                  "enum": [
+                    "allow",
+                    "block",
+                    "deny",
+                    "drop",
+                    "pass",
+                    "pause",
+                    "proxy",
+                    "redirect"
+                  ],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "value",
+                  "path": "spec.chain.actions.disruptive.value",
+                  "type": "string",
+                  "required": false,
+                  "description": "Value is the argument: allow:phase, allow:request, pause:<ms>, proxy:<url>, redirect:<url>. Empty for deny, drop, block, pass.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "2048"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "flow",
+              "path": "spec.chain.actions.flow",
+              "type": "object[]",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "8"
+                }
+              ],
+              "children": [
+                {
+                  "name": "type",
+                  "path": "spec.chain.actions.flow.type",
+                  "type": "string",
+                  "required": true,
+                  "description": "chain is rejected. skip and skipAfter are the accepted types.",
+                  "default": null,
+                  "enum": [
+                    "skip",
+                    "skipAfter",
+                    "chain"
+                  ],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "value",
+                  "path": "spec.chain.actions.flow.value",
+                  "type": "string",
+                  "required": true,
+                  "description": "",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "64"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "nonDisruptive",
+              "path": "spec.chain.actions.nonDisruptive",
+              "type": "object[]",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "32"
+                }
+              ],
+              "children": [
+                {
+                  "name": "type",
+                  "path": "spec.chain.actions.nonDisruptive.type",
+                  "type": "string",
+                  "required": true,
+                  "description": "",
+                  "default": null,
+                  "enum": [
+                    "append",
+                    "prepend",
+                    "auditlog",
+                    "capture",
+                    "ctl",
+                    "deprecatevar",
+                    "exec",
+                    "expirevar",
+                    "initcol",
+                    "log",
+                    "logdata",
+                    "multiMatch",
+                    "noauditlog",
+                    "nolog",
+                    "sanitiseArg",
+                    "sanitizeArg",
+                    "sanitiseMatched",
+                    "sanitizeMatched",
+                    "sanitiseMatchedBytes",
+                    "sanitizeMatchedBytes",
+                    "sanitiseRequestHeader",
+                    "sanitizeRequestHeader",
+                    "sanitiseResponseHeader",
+                    "sanitizeResponseHeader",
+                    "setenv",
+                    "setrsc",
+                    "setsid",
+                    "setuid",
+                    "setvar"
+                  ],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "value",
+                  "path": "spec.chain.actions.nonDisruptive.value",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "2048"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "operator",
+          "path": "spec.chain.operator",
+          "type": "object",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "rule",
+              "value": "operator value is required or forbidden based on the operator"
+            }
+          ],
+          "children": [
+            {
+              "name": "name",
+              "path": "spec.chain.operator.name",
+              "type": "string",
+              "required": true,
+              "description": "",
+              "default": null,
+              "enum": [
+                "beginsWith",
+                "contains",
+                "containsWord",
+                "detectSQLi",
+                "detectXSS",
+                "endsWith",
+                "eq",
+                "fuzzyHash",
+                "ge",
+                "geoLookup",
+                "gsbLookup",
+                "gt",
+                "inspectFile",
+                "ipMatch",
+                "ipMatchFromFile",
+                "ipMatchF",
+                "le",
+                "lt",
+                "pm",
+                "pmFromFile",
+                "pmf",
+                "rbl",
+                "rsub",
+                "rx",
+                "rxGlobal",
+                "streq",
+                "strEq",
+                "strmatch",
+                "strMatch",
+                "unconditionalMatch",
+                "validateByteRange",
+                "validateDTD",
+                "validateHash",
+                "validateSchema",
+                "validateUrlEncoding",
+                "validateUtf8Encoding",
+                "verifyCC",
+                "verifyCPF",
+                "verifySSN",
+                "verifySVNR",
+                "within"
+              ],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "negate",
+              "path": "spec.chain.operator.negate",
+              "type": "boolean",
+              "required": false,
+              "description": "Negate emits !@name.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "value",
+              "path": "spec.chain.operator.value",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "4096"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "targets",
+          "path": "spec.chain.targets",
+          "type": "object[]",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min items",
+              "value": "1"
+            },
+            {
+              "label": "max items",
+              "value": "32"
+            }
+          ],
+          "children": [
+            {
+              "name": "count",
+              "path": "spec.chain.targets.count",
+              "type": "boolean",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "exclude",
+              "path": "spec.chain.targets.exclude",
+              "type": "boolean",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "name",
+              "path": "spec.chain.targets.name",
+              "type": "string",
+              "required": true,
+              "description": "",
+              "default": null,
+              "enum": [
+                "ARGS_COMBINED_SIZE",
+                "AUTH_TYPE",
+                "DURATION",
+                "FILES_COMBINED_SIZE",
+                "FILES_NAMES",
+                "FILES_SIZES",
+                "FILES_TMP_CONTENT",
+                "FILES_TMPNAMES",
+                "FULL_REQUEST",
+                "FULL_REQUEST_LENGTH",
+                "HIGHEST_SEVERITY",
+                "INBOUND_DATA_ERROR",
+                "MATCHED_VAR",
+                "MATCHED_VAR_NAME",
+                "MODSEC_BUILD",
+                "MSC_PCRE_ERROR",
+                "MSC_PCRE_LIMITS_EXCEEDED",
+                "MULTIPART_BOUNDARY_QUOTED",
+                "MULTIPART_BOUNDARY_WHITESPACE",
+                "MULTIPART_CRLF_LF_LINES",
+                "MULTIPART_DATA_AFTER",
+                "MULTIPART_DATA_BEFORE",
+                "MULTIPART_FILE_LIMIT_EXCEEDED",
+                "MULTIPART_FILENAME",
+                "MULTIPART_HEADER_FOLDING",
+                "MULTIPART_INVALID_HEADER_FOLDING",
+                "MULTIPART_INVALID_PART",
+                "MULTIPART_INVALID_QUOTING",
+                "MULTIPART_LF_LINE",
+                "MULTIPART_MISSING_SEMICOLON",
+                "MULTIPART_NAME",
+                "MULTIPART_SEMICOLON_MISSING",
+                "MULTIPART_STRICT_ERROR",
+                "MULTIPART_UNMATCHED_BOUNDARY",
+                "OUTBOUND_DATA_ERROR",
+                "PATH_INFO",
+                "PERF_ALL",
+                "PERF_COMBINED",
+                "PERF_GC",
+                "PERF_LOGGING",
+                "PERF_PHASE1",
+                "PERF_PHASE2",
+                "PERF_PHASE3",
+                "PERF_PHASE4",
+                "PERF_PHASE5",
+                "PERF_SREAD",
+                "PERF_SWRITE",
+                "QUERY_STRING",
+                "REMOTE_ADDR",
+                "REMOTE_HOST",
+                "REMOTE_PORT",
+                "REMOTE_USER",
+                "REQBODY_ERROR",
+                "REQBODY_ERROR_MSG",
+                "REQBODY_PROCESSOR",
+                "REQBODY_PROCESSOR_ERROR",
+                "REQBODY_PROCESSOR_ERROR_MSG",
+                "REQUEST_BASENAME",
+                "REQUEST_BODY",
+                "REQUEST_BODY_LENGTH",
+                "REQUEST_FILENAME",
+                "REQUEST_LINE",
+                "REQUEST_METHOD",
+                "REQUEST_PROTOCOL",
+                "REQUEST_URI",
+                "REQUEST_URI_RAW",
+                "RESPONSE_BODY",
+                "RESPONSE_CONTENT_LENGTH",
+                "RESPONSE_CONTENT_TYPE",
+                "RESPONSE_PROTOCOL",
+                "RESPONSE_STATUS",
+                "SCRIPT_BASENAME",
+                "SCRIPT_FILENAME",
+                "SCRIPT_GID",
+                "SCRIPT_GROUPNAME",
+                "SCRIPT_MODE",
+                "SCRIPT_UID",
+                "SCRIPT_USERNAME",
+                "SDBM_DELETE_ERROR",
+                "SERVER_ADDR",
+                "SERVER_NAME",
+                "SERVER_PORT",
+                "SESSIONID",
+                "STATUS",
+                "STATUS_LINE",
+                "STREAM_INPUT_BODY",
+                "STREAM_OUTPUT_BODY",
+                "TIME",
+                "TIME_DAY",
+                "TIME_EPOCH",
+                "TIME_HOUR",
+                "TIME_MIN",
+                "TIME_MON",
+                "TIME_SEC",
+                "TIME_WDAY",
+                "TIME_YEAR",
+                "UNIQUE_ID",
+                "URLENCODED_ERROR",
+                "USERAGENT_IP",
+                "USERID",
+                "WEBAPPID",
+                "WEBSERVER_ERROR_LOG",
+                "ARGS",
+                "ARGS_GET",
+                "ARGS_GET_NAMES",
+                "ARGS_NAMES",
+                "ARGS_POST",
+                "ARGS_POST_NAMES",
+                "ENV",
+                "FILES",
+                "GEO",
+                "GLOBAL",
+                "IP",
+                "MATCHED_VARS",
+                "MATCHED_VARS_NAMES",
+                "MULTIPART_PART_HEADERS",
+                "PERF_RULES",
+                "REQUEST_COOKIES",
+                "REQUEST_COOKIES_NAMES",
+                "REQUEST_HEADERS",
+                "REQUEST_HEADERS_NAMES",
+                "RESOURCE",
+                "RESPONSE_HEADERS",
+                "RESPONSE_HEADERS_NAMES",
+                "RULE",
+                "SESSION",
+                "TX",
+                "USER",
+                "XML"
+              ],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "selector",
+              "path": "spec.chain.targets.selector",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "transformations",
+          "path": "spec.chain.transformations",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "16"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "markerAfter",
+      "path": "spec.markerAfter",
+      "type": "string",
+      "required": false,
+      "description": "MarkerAfter emits a SecMarker line after this rule. skipAfter targets it.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max length",
+          "value": "64"
+        },
+        {
+          "label": "pattern",
+          "value": "^[A-Za-z_][A-Za-z0-9_-]*$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "metadata",
+      "path": "spec.metadata",
+      "type": "object",
+      "required": true,
+      "description": "Metadata is the SecLang metadata actions. id and phase are required.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "accuracy",
+          "path": "spec.metadata.accuracy",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "id",
+          "path": "spec.metadata.id",
+          "type": "integer",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "2147483647"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "maturity",
+          "path": "spec.metadata.maturity",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "message",
+          "path": "spec.metadata.message",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "2048"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "phase",
+          "path": "spec.metadata.phase",
+          "type": "integer",
+          "required": true,
+          "description": "Phase is 1 request headers, 2 request body, 3 response headers, 4 response body, 5 logging.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "max",
+              "value": "5"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "revision",
+          "path": "spec.metadata.revision",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "severity",
+          "path": "spec.metadata.severity",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "pattern",
+              "value": "^([0-7]|EMERGENCY|ALERT|CRITICAL|ERROR|WARNING|NOTICE|INFO|DEBUG)$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "tags",
+          "path": "spec.metadata.tags",
+          "type": "string[]",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "version",
+          "path": "spec.metadata.version",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "order",
+      "path": "spec.order",
+      "type": "integer",
+      "required": false,
+      "description": "Order is the sort key inside a SecPolicy. Lower runs first. Ties break by object name. Zero is a real value.",
+      "default": 1000,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "placement",
+      "path": "spec.placement",
+      "type": "string",
+      "required": false,
+      "description": "Placement selects which file the policy writes this rule into. BeforeCRS is for setup overrides. AfterCRS is the default and is where custom detections belong.",
+      "default": "AfterCRS",
+      "enum": [
+        "BeforeCRS",
+        "AfterCRS"
+      ],
+      "constraints": [],
+      "children": []
+    }
+  ],
+  "status": [
+    {
+      "name": "conditions",
+      "path": "status.conditions",
+      "type": "object[]",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "lastTransitionTime",
+          "path": "status.conditions.lastTransitionTime",
+          "type": "string",
+          "required": true,
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "format",
+              "value": "date-time"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "message",
+          "path": "status.conditions.message",
+          "type": "string",
+          "required": true,
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "32768"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "observedGeneration",
+          "path": "status.conditions.observedGeneration",
+          "type": "integer",
+          "required": false,
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "0"
+            },
+            {
+              "label": "format",
+              "value": "int64"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "reason",
+          "path": "status.conditions.reason",
+          "type": "string",
+          "required": true,
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "1024"
+            },
+            {
+              "label": "pattern",
+              "value": "^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "status",
+          "path": "status.conditions.status",
+          "type": "string",
+          "required": true,
+          "description": "status of the condition, one of True, False, Unknown.",
+          "default": null,
+          "enum": [
+            "True",
+            "False",
+            "Unknown"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "type",
+          "path": "status.conditions.type",
+          "type": "string",
+          "required": true,
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "316"
+            },
+            {
+              "label": "pattern",
+              "value": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "secLang",
+      "path": "status.secLang",
+      "type": "string",
+      "required": false,
+      "description": "SecLang is the rendered directive text, including a trailing SecMarker line.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    }
+  ]
+}

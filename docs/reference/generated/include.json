@@ -1,0 +1,300 @@
+{
+  "kind": "Include",
+  "group": "seclang.kubewaf.io",
+  "version": "v1alpha1",
+  "plural": "includes",
+  "scope": "Namespaced",
+  "shortNames": [
+    "inc"
+  ],
+  "categories": [
+    "waf",
+    "security"
+  ],
+  "sourceCommit": "131bdff44593",
+  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: Include\nmetadata:\n  name: crs-setup\nspec:\n  placement: BeforeCRS\n  virtualPath: \"@crs-setup.conf\"\n",
+  "validations": [
+    "set exactly one of virtualPath or configMapRef"
+  ],
+  "printerColumns": [
+    {
+      "name": "Ready",
+      "type": "string",
+      "jsonPath": ".status.conditions[?(@.type==\"Ready\")].status"
+    },
+    {
+      "name": "Placement",
+      "type": "string",
+      "jsonPath": ".spec.placement"
+    },
+    {
+      "name": "Age",
+      "type": "date",
+      "jsonPath": ".metadata.creationTimestamp"
+    }
+  ],
+  "spec": [
+    {
+      "name": "configMapRef",
+      "path": "spec.configMapRef",
+      "type": "object",
+      "required": false,
+      "description": "ConfigMapRef selects SecLang file content. The key cannot contain a glob.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "key",
+          "path": "spec.configMapRef.key",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "253"
+            },
+            {
+              "label": "pattern",
+              "value": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "name",
+          "path": "spec.configMapRef.name",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "253"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "markerAfter",
+      "path": "spec.markerAfter",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max length",
+          "value": "64"
+        },
+        {
+          "label": "pattern",
+          "value": "^[A-Za-z_][A-Za-z0-9_-]*$"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "order",
+      "path": "spec.order",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": 1000,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "placement",
+      "path": "spec.placement",
+      "type": "string",
+      "required": false,
+      "description": "Placement selects which file a SecPolicy writes the object into. BeforeCRS is included first. AfterCRS is included second. CRS itself is an Include object, not a boolean on the policy.",
+      "default": "AfterCRS",
+      "enum": [
+        "BeforeCRS",
+        "AfterCRS"
+      ],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "virtualPath",
+      "path": "spec.virtualPath",
+      "type": "string",
+      "required": false,
+      "description": "VirtualPath is a module-embedded path. It must start with @. One * glob is allowed, as in @owasp_crs/*.conf.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max length",
+          "value": "256"
+        },
+        {
+          "label": "pattern",
+          "value": "^@[A-Za-z0-9][A-Za-z0-9._/-]*(\\*[A-Za-z0-9._/-]*)?$"
+        }
+      ],
+      "children": []
+    }
+  ],
+  "status": [
+    {
+      "name": "conditions",
+      "path": "status.conditions",
+      "type": "object[]",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "lastTransitionTime",
+          "path": "status.conditions.lastTransitionTime",
+          "type": "string",
+          "required": true,
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "format",
+              "value": "date-time"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "message",
+          "path": "status.conditions.message",
+          "type": "string",
+          "required": true,
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "32768"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "observedGeneration",
+          "path": "status.conditions.observedGeneration",
+          "type": "integer",
+          "required": false,
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "0"
+            },
+            {
+              "label": "format",
+              "value": "int64"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "reason",
+          "path": "status.conditions.reason",
+          "type": "string",
+          "required": true,
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "1024"
+            },
+            {
+              "label": "pattern",
+              "value": "^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "status",
+          "path": "status.conditions.status",
+          "type": "string",
+          "required": true,
+          "description": "status of the condition, one of True, False, Unknown.",
+          "default": null,
+          "enum": [
+            "True",
+            "False",
+            "Unknown"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "type",
+          "path": "status.conditions.type",
+          "type": "string",
+          "required": true,
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "316"
+            },
+            {
+              "label": "pattern",
+              "value": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "secLang",
+      "path": "status.secLang",
+      "type": "string",
+      "required": false,
+      "description": "SecLang is the rendered directive text, including a trailing SecMarker line.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    }
+  ]
+}

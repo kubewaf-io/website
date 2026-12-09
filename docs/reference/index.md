@@ -5,7 +5,7 @@ description: CRD fields generated from the schemas, plus the score API, Helm val
 
 # Reference
 
-The CRD pages are generated from the OpenAPI schemas vendored in `schema/crds/`. Those files are the chart CRDs from kubeWAF commit `131bdff44593`. Regenerate after you replace them:
+Each CRD page is a collapsible field tree generated from the OpenAPI schemas in `schema/crds/`, taken from kubeWAF commit `131bdff44593`. Regenerate after you replace them:
 
 ```bash
 make reference
@@ -30,4 +30,4 @@ make reference
 | [Metrics](/docs/reference/metrics) | What port 8080 exports |
 | [Conditions](/docs/reference/conditions) | Status conditions and reasons |
 
-Printer columns, enums, defaults, patterns, and CEL validation messages are on the generated pages. Narrative for the same objects is under [Concepts](/docs/concepts/protection).
+A field path is an anchor, for example [`#spec.ruleSetRefs`](/docs/reference/generated/protection#spec.ruleSetRefs). The page opens the parents of that field. Narrative for the same objects is under [Concepts](/docs/concepts/protection).

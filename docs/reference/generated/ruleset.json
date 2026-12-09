@@ -1,0 +1,194 @@
+{
+  "kind": "RuleSet",
+  "group": "seclang.kubewaf.io",
+  "version": "v1alpha1",
+  "plural": "rulesets",
+  "scope": "Namespaced",
+  "shortNames": [
+    "rs"
+  ],
+  "categories": [
+    "waf",
+    "security"
+  ],
+  "sourceCommit": "131bdff44593",
+  "example": "apiVersion: seclang.kubewaf.io/v1alpha1\nkind: RuleSet\nmetadata:\n  name: baseline\nspec:\n  ruleRefs:\n    - group: seclang.kubewaf.io\n      kind: CRS\n      name: baseline-crs\n",
+  "validations": [
+    "each ruleRef sets name or selector, not both",
+    "a selector stays in this namespace"
+  ],
+  "printerColumns": [
+    {
+      "name": "Age",
+      "type": "date",
+      "jsonPath": ".metadata.creationTimestamp"
+    }
+  ],
+  "spec": [
+    {
+      "name": "ruleRefs",
+      "path": "spec.ruleRefs",
+      "type": "object[]",
+      "required": true,
+      "description": "RuleRefs are expanded in order. Selector matches are ordered by name.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min items",
+          "value": "1"
+        },
+        {
+          "label": "max items",
+          "value": "64"
+        }
+      ],
+      "children": [
+        {
+          "name": "group",
+          "path": "spec.ruleRefs.group",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [
+            "seclang.kubewaf.io"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "kind",
+          "path": "spec.ruleRefs.kind",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "default": null,
+          "enum": [
+            "RuleSet",
+            "SecRule",
+            "SecAction",
+            "Include",
+            "CRS",
+            "Exclusion"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "name",
+          "path": "spec.ruleRefs.name",
+          "type": "string",
+          "required": false,
+          "description": "Name and Selector are mutually exclusive.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "253"
+            },
+            {
+              "label": "pattern",
+              "value": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "namespace",
+          "path": "spec.ruleRefs.namespace",
+          "type": "string",
+          "required": false,
+          "description": "Namespace is the target namespace for a named object. Empty means the referrer's namespace.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "63"
+            },
+            {
+              "label": "pattern",
+              "value": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "selector",
+          "path": "spec.ruleRefs.selector",
+          "type": "object",
+          "required": false,
+          "description": "Selector matches labels in the containing object's namespace only.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "matchExpressions",
+              "path": "spec.ruleRefs.selector.matchExpressions",
+              "type": "object[]",
+              "required": false,
+              "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": [
+                {
+                  "name": "key",
+                  "path": "spec.ruleRefs.selector.matchExpressions.key",
+                  "type": "string",
+                  "required": true,
+                  "description": "key is the label key that the selector applies to.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "operator",
+                  "path": "spec.ruleRefs.selector.matchExpressions.operator",
+                  "type": "string",
+                  "required": true,
+                  "description": "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "values",
+                  "path": "spec.ruleRefs.selector.matchExpressions.values",
+                  "type": "string[]",
+                  "required": false,
+                  "description": "values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "matchLabels",
+              "path": "spec.ruleRefs.selector.matchLabels",
+              "type": "map[string]string",
+              "required": false,
+              "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is \"key\", the operator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "status": []
+}
