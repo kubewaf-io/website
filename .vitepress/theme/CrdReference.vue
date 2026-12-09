@@ -85,7 +85,6 @@ watch(() => route.hash, applyLocation)
         <span v-if="data.shortNames.length">short {{ data.shortNames.join(', ') }}</span>
         <span>plural {{ data.plural }}</span>
       </p>
-      <p class="crd-source">Schema {{ data.sourceCommit }}</p>
     </header>
 
     <pre v-if="data.example" class="crd-example"><code>{{ data.example }}</code></pre>
@@ -175,12 +174,6 @@ watch(() => route.hash, applyLocation)
 
 .crd-id code {
   color: var(--vp-c-text-1);
-}
-
-.crd-source {
-  margin: 8px 0 0;
-  color: var(--vp-c-text-3);
-  font-size: 13px;
 }
 
 .crd-example {

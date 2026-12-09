@@ -1,40 +1,28 @@
 ---
-title: Exclusions and cost
-description: How a narrow exclusion costs less than a global one, and what Kyverno can refuse.
+title: Exclusions
+description: Remove or retarget a CRS rule without turning the WAF off.
 ---
 
-# Exclusions and cost
+# Exclusions
 
-An exclusion's score is the CRS base for that id or tag, times how wide it is. Narrow it before you accept the cost.
-
-An unscoped removal of rule 941110 (paranoia-level 1, critical) costs the full base, 8. On a default Protection the score moves from 47 to 39, and the finding is `exclusion <namespace>/drop-xss-941110 removes 941110 (PL1 critical): 8 = 8`. The same id, limited to one argument, one exact path, and a method list, is `8 × 0.4 × 0.5 × 0.8 = 1` after half-up rounding. The finding prints the formula.
+An Exclusion removes CRS rules, or limits them to part of the request. A RuleSet or `Protection.spec.customRules` selects it. The operator rejects an Exclusion of `949110`, `959100`, `980000-980999`, or `901000-901999`. Those ranges are `exclusion.protectedRules`.
 
 ```yaml
 apiVersion: seclang.kubewaf.io/v1alpha1
 kind: Exclusion
 metadata:
-  name: search-query
-  namespace: shop
+  name: drop-xss-941110
+  namespace: default
 spec:
-  reason: The search box sends characters CRS treats as XSS
+  reason: checkout encodes this parameter
   rules:
     ids: [941110]
   match:
-    paths:
-      - exact: /api/search
-    methods: [GET]
-  targets:
-    - ARGS:q
+    variables: ["ARGS:q"]
 ```
 
-Prefer a target update over deleting the rule. Prefer one id over a tag. `OWASP_CRS` costs 12 before the scope factors. `attack-sqli` costs 8. Expired exclusions cost nothing.
+`rules.ids` removes those rule ids. `rules.tags` removes rules with those tags. `OWASP_CRS` and `paranoia-level/*` cost more on the score than `attack-*`. A tag with no target, path, or method removes the rules everywhere that RuleSet applies.
 
-The compiler refuses `949110`, `959100`, `980000-980999`, and `901000-901999` unless you change `exclusion.protectedRules`. `949110` is the inbound blocking evaluation. `980100` is the block log.
+`match.variables` keeps the rule but not for those targets. `match.paths` and `match.methods` narrow it further. An exact path costs less than a regex. No match at all is the full removal.
 
-Admission still stores an Exclusion of `949110`. There is no webhook for that kind. Status becomes `Ready=False` / `Invalid` and `Expired=False` / `Invalid`. A Protection that selects it goes `Programmed=False` / `ParseError` and keeps the previous EnvoyExtensionPolicy, so existing traffic stays filtered. The score still charges the removal. On a default Protection the finding is `exclusion default/block-eval removes 949110: 3 = 3` and the value moves from 47 to 44. The id is not in the CRS table, so it is priced as an unknown rule.
-
-## Company rules
-
-kubeWAF does not ship an admission policy for exclusions. Kyverno can require a path on a whole-rule removal, forbid ids, require `security.kubewaf.io/approved=true` for low paranoia rules, reject a path of `/` or `.*`, require `expiresAt`, and cap the count per namespace. Those rules are examples. The operator does not read the `security.kubewaf.io/approved` label. A sample shape is in the operator file `docs/exclusions.md`. Adjust the time functions to the Kyverno version you run. The expiry expression in that file is the shape, not a guarantee for every Kyverno release.
-
-The chart does not install any of this.
+An unscoped exclusion of `941110` on the default Protection moves the score from 47 to 39. Read the finding on `status.findings` before you widen the match. See [Score](/docs/concepts/score) and the [Exclusion reference](/docs/reference/generated/exclusion).

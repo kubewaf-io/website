@@ -1,16 +1,11 @@
 ---
 title: Getting started
 description: Kind, Envoy Gateway, and a request that CRS blocks.
-outline: [2, 3]
 ---
 
 # Getting started
 
-This stands up a kind cluster, Envoy Gateway, and one Protection. A normal request returns 200. A SQL injection in the query string returns 403.
-
-Image pulls dominate the first run. The cluster tests for these pages used kind `v0.33.0`, node `kindest/node:v1.37.0`, and Envoy Gateway `v1.10.0`. Versions are in [Versions](/docs/versions).
-
-You need Docker, kind 0.33 or newer, kubectl, and Helm 3. The operator install below builds commit `131bdff44593`. That commit's preview chart is not in the registry yet. Install Envoy Gateway before the operator.
+You need Docker, kind 0.33 or newer, kubectl, and Helm 3. This cluster uses node `kindest/node:v1.37.0` and Envoy Gateway v1.10.0. A normal request returns 200. A SQL injection in the query string returns 403.
 
 ## Cluster
 
@@ -26,7 +21,7 @@ nodes:
 EOF
 ```
 
-`kubeProxyMode: nftables` matches the operator end-to-end test. iptables mode needs the `xt_statistic` kernel module. Without it, ClusterIP is never programmed and the admission webhook times out.
+Use nftables. iptables mode on this node image needs `xt_statistic`. Without it, ClusterIP is not programmed and the webhook times out.
 
 ## Envoy Gateway
 
@@ -42,11 +37,11 @@ kubectl apply -f quickstart.yaml
 kubectl wait --for=condition=Available deployment/backend -n default --timeout 180s
 ```
 
-The quickstart creates Gateway `eg`, HTTPRoute `backend`, and a hostname of `www.example.com`.
+The quickstart creates Gateway `eg`, HTTPRoute `backend`, and host `www.example.com`.
 
 ## Composer on the proxy
 
-kubeWAF does not install the Coraza module. The platform EnvoyProxy does. The published Composer image is scratch and has no `cp`, so the init container is a small image that only copies `libcomposer.so`.
+The Composer image is scratch and has no `cp`. Build a one-file image that copies `libcomposer.so`, load it into kind, and point the Gateway at this EnvoyProxy.
 
 ```bash
 docker build -t composer-cp:0.13.0 -f - . <<'EOF'
@@ -105,9 +100,7 @@ kubectl patch gateway eg -n default --type merge -p \
   '{"spec":{"infrastructure":{"parametersRef":{"group":"gateway.envoyproxy.io","kind":"EnvoyProxy","name":"platform"}}}}'
 ```
 
-Kind does not assign a load balancer address. The Gateway then stays `Programmed=False` with reason `AddressNotAssigned`. The proxy still serves traffic. Port-forward is enough to test it. You do not need the Gateway condition to be True.
-
-Run the port-forward in a second terminal. It stays in the foreground.
+Port-forward the Envoy Service. Kind does not assign a load balancer, so the Gateway stays `AddressNotAssigned`. The proxy still answers.
 
 ```bash
 SVC=$(kubectl get svc -n envoy-gateway-system \
@@ -116,38 +109,20 @@ SVC=$(kubectl get svc -n envoy-gateway-system \
 kubectl -n envoy-gateway-system port-forward "svc/${SVC}" 8888:80
 ```
 
-To make the Gateway Programmed, give that Service an address. [cloud-provider-kind](https://github.com/kubernetes-sigs/cloud-provider-kind) or MetalLB will do it. The operator's own kind test patches the Service status with the node IP instead:
-
-```bash
-NODE_IP=$(docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' kubewaf-docs-control-plane)
-kubectl patch svc "$SVC" -n envoy-gateway-system --subresource=status --type merge \
-  -p '{"status":{"loadBalancer":{"ingress":[{"ip":"'"$NODE_IP"'"}]}}}'
-```
-
 ## Operator
 
+Install Envoy Gateway before this. `$VERSION` is the chart version from [Versions](/docs/versions).
+
 ```bash
-git clone https://github.com/kubewaf-io/kubewaf.git
-cd kubewaf
-git checkout 131bdff44593
-
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o bin/operator ./cmd/operator
-docker build -t ghcr.io/kubewaf-io/kubewaf:sha-131bdff44593 -f Dockerfile.operator bin
-kind load docker-image ghcr.io/kubewaf-io/kubewaf:sha-131bdff44593 --name kubewaf-docs
-
-helm upgrade --install kubewaf charts/kubewaf \
+helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
+  --version "$VERSION" \
   --namespace kubewaf-system --create-namespace \
-  --set image.repository=ghcr.io/kubewaf-io/kubewaf \
-  --set image.tag=sha-131bdff44593 \
-  --set image.pullPolicy=IfNotPresent \
   --wait --timeout 5m
 ```
 
-`image.pullPolicy=IfNotPresent` keeps kind on the image you loaded. When the registry tag exists, see [Versions](/docs/versions) for the OCI install and drop the Go build.
-
 ## Protection
 
-With no `CRS` object, paranoia is 1 and the inbound anomaly threshold stays at the CRS default of 5.
+With no CRS object, paranoia is 1 and the inbound anomaly threshold is 5.
 
 ```yaml
 apiVersion: waf.kubewaf.io/v1alpha1
@@ -161,9 +136,6 @@ spec:
       kind: HTTPRoute
       name: backend
   mode: Blocking
-  inspection: RequestOnly
-  requestBodyAccess: true
-  responseBodyAccess: false
 ```
 
 ```bash
@@ -173,23 +145,12 @@ kubectl wait --for=condition=Ready protection/crs -n default --timeout 180s
 
 ## Requests
 
-With the port-forward from above still running:
-
 ```bash
 curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: www.example.com' http://127.0.0.1:8888/
 curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: www.example.com' \
   "http://127.0.0.1:8888/?id=1%27%20OR%20%271%27%3D%271"
-curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: www.example.com' \
-  "http://127.0.0.1:8888/?q=%3Cscript%3Ealert(1)%3C/script%3E"
 ```
 
-The first command is 200. The SQL injection and the script tag are 403. This holds while the Gateway reports `AddressNotAssigned`.
+The first command is 200. The SQL injection is 403. This object scores 47, grade D. See [Score](/docs/concepts/score).
 
-`status.score` on this object is paranoia 1, Blocking, RequestOnly, and request body access: 20 + 15 + 4 + 8 = 47, grade D. Nothing has been removed yet.
-
-```bash
-kubectl get protection crs -n default \
-  -o jsonpath='{.status.score.grade}{" "}{.status.score.value}{"\n"}'
-```
-
-Next: [DetectionOnly](/docs/security/rollout), a [shared baseline](/docs/apps/baseline), or the [field reference](/docs/reference/generated/protection).
+Next: [roll out blocking](/docs/security/rollout), a [shared baseline](/docs/security/baselines), or the [Protection reference](/docs/reference/generated/protection).

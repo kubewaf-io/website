@@ -5,8 +5,6 @@ description: Status conditions on Protection, SecPolicy, SecRule, and Exclusion.
 
 # Conditions
 
-Conditions are `metav1.Condition`. `observedGeneration` is set from the object generation.
-
 ## Protection and SecPolicy
 
 `Ready` is True only when the other four are True. Otherwise `Ready` is False with reason `Pending` and message `not all attachment conditions are True`. When they are True, reason `Ready`, message `rules are programmed on a ready engine`.

@@ -1,26 +1,18 @@
 ---
 title: Minimum score
-description: Reject a weak Protection at admission with POST /v1/score and Kyverno.
+description: Reject a weak Protection at admission.
 ---
 
 # Minimum score
 
-The controller writes `status.score` after admission. A policy that only reads status cannot see the object being submitted. Kyverno Enforce calls `POST /v1/score` with the admission object.
+`status.score` is written after admission. To reject a weak object as it is created, call [POST /v1/score](/docs/reference/score-api).
 
-The chart listens on `<release>-score.<namespace>.svc:8090`. For a release named `kubewaf` in `kubewaf-system` the URL is `http://kubewaf-score.kubewaf-system.svc:8090/v1/score`. The listener is plain HTTP. The chart does not terminate TLS on that port.
-
-The NetworkPolicy allows port 8090 from the namespace whose `kubernetes.io/metadata.name` equals `score.clientNamespace` (default `kyverno`). Health, metrics, and the webhook stay open because a policy that selected the pod would otherwise deny them. Kind's default CNI does not enforce NetworkPolicy. A cluster that does will block a caller outside that namespace.
-
-The sample denies CREATE, and UPDATE when `spec` changes, if `error` is set or `value` is below 60. DELETE and status updates are skipped.
+The listener is off until you set `score.enabled=true`. It is plain HTTP on port 8090. For a release named `kubewaf` in `kubewaf-system` the URL is `http://kubewaf-score.kubewaf-system.svc:8090/v1/score`. The caller sends `Authorization: Bearer` for a subject that can `get` `protections.waf.kubewaf.io` in the object's namespace. The NetworkPolicy allows that port from `score.clientNamespace` (default `kyverno`).
 
 <<< @/examples/security/kyverno-enforce.yaml
 
-Replace the host if the release name or namespace is different. Install Kyverno yourself. Nothing in the kubeWAF chart installs it.
+Set `scoreToken` in that policy to the bearer token. A default Protection scores 47, so a floor of 60 rejects it. A baseline RuleSet is +15 and clears 60 if the rest stays at the defaults (47 + 15 = 62).
 
-A default Protection scores 47, so this policy rejects it. Adding a baseline RuleSet is +15, which clears 60 if the rest of the posture stays at the defaults (47 + 15 = 62). DetectionOnly without a baseline is 20 + 3 + 4 + 8 = 35, and is rejected.
-
-Audit reads the stored status and catches drift, for example a shared RuleSet that changed after admission. It does not deny.
+Audit reads the stored `status.score.value` and reports drift. It does not deny.
 
 <<< @/examples/security/kyverno-audit.yaml
-
-The score response and the error field are specified in the [Score API](/docs/reference/score-api).

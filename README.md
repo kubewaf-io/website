@@ -2,7 +2,7 @@
 
 Documentation and product site for [kubeWAF](https://github.com/kubewaf-io/kubewaf), the Kubernetes WAF operator from buzz-IT GmbH.
 
-The pages match operator commit `131bdff44593` (pull request 191). CRD reference pages are generated from `schema/crds/`.
+CRD reference pages are generated from `schema/crds/`.
 
 ```bash
 npm ci

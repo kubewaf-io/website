@@ -5,7 +5,7 @@ description: One Protection on the HTTPRoute you already expose.
 
 # Protect a route
 
-The route and the Protection are in the same namespace. The route's parent Gateway is in that namespace too, and it already points at an EnvoyProxy that loads Composer. Platform setup is [Install on Envoy Gateway](/docs/platform/install).
+The Protection and the HTTPRoute are in the same namespace. The route's parent Gateway is in that namespace and already loads Composer. Platform setup is [Install](/docs/platform/install).
 
 ```yaml
 apiVersion: waf.kubewaf.io/v1alpha1
@@ -19,23 +19,14 @@ spec:
       kind: HTTPRoute
       name: checkout
   mode: Blocking
-  inspection: RequestOnly
-  requestBodyAccess: true
 ```
 
 ```bash
 kubectl apply -f protection.yaml
 kubectl wait --for=condition=Ready protection/checkout -n shop --timeout 180s
-```
-
-This includes CRS at paranoia 1. You did not copy any rule files. A Gateway-level Protection would cover every route on that Gateway. A Protection on the HTTPRoute replaces it for this route only.
-
-Check the score:
-
-```bash
 kubectl get protection checkout -n shop
 ```
 
-The printed columns are Ready, Mode, Score, and Grade. Defaults are Ready (once the gateway is), Blocking, 47, D.
+This is CRS at paranoia 1. A Protection on the route replaces a Gateway Protection for that route only. Defaults score 47, grade D.
 
-If Ready stays False, [Troubleshooting](/docs/platform/troubleshooting) lists the four conditions. The usual application mistakes are a route name that does not exist (`HTTPRoute checkout not found`) and a Gateway that is not running Composer (`ModuleMissing`).
+`Ready` stays False when the route does not exist, or when the Gateway has no Composer EnvoyProxy (`ModuleMissing`). See [Troubleshooting](/docs/platform/troubleshooting).
