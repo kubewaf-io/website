@@ -77,8 +77,8 @@ The sidebar section **kubeWAF** lists WAFPolicy, RuleSet, CRS, Include, Exclusio
 A WAFPolicy page also shows `RulesResolved` and the objects that policy resolved.
 
 <figure class="kw-figure">
-  <img src="/assets/headlamp/30-score-diagram.png" alt="Diagram from a Gateway through a WAFPolicy and RuleSet to CRS, an Include, Exclusions, a SecRule, and a SecAction" width="1440" height="900" />
-  <figcaption><strong>How this policy is built</strong> draws the Gateway or HTTPRoute, the WAFPolicy, its RuleSets, then CRS, Includes, Exclusions, CrowdSec collections, and rules. A node is marked when a finding names it.</figcaption>
+  <img src="/assets/headlamp/10-wafpolicy-diagram.png" alt="Diagram from a Gateway through a WAFPolicy and RuleSet to CRS, an Include, an Exclusion, rules, and a CrowdSec collection, with score points on each node" width="1400" height="1600" />
+  <figcaption><strong>How this policy is built</strong> draws the Gateway or HTTPRoute, the WAFPolicy, its RuleSets, then CRS, Includes, Exclusions, CrowdSec collections, and rules. Green numbers were added to the quality score. Red numbers were subtracted. Zero does not change it.</figcaption>
 </figure>
 
 <figure class="kw-figure">
@@ -86,11 +86,21 @@ A WAFPolicy page also shows `RulesResolved` and the objects that policy resolved
   <figcaption>The page tails data-plane logs. Block and detect lines are <code>kubewaf.block</code> and <code>kubewaf.detect</code>. The wizard creates an Exclusion from a parsed line, in the CRD shape. It does not call <a href="/docs/reference/score-api"><code>POST /v1/score</code></a>, and it does not estimate a new score in the browser. You can also add that Exclusion to the policy's <code>customRules</code>.</figcaption>
 </figure>
 
-Detail pages show Kubernetes Events and `allowedNamespaces`. A reference that the object does not permit is shown on the page that uses it.
+Detail pages show Kubernetes Events. **Who may use this object** is `allowedNamespaces`: `Same`, `All`, or `Selector`. The object's own namespace is always allowed. A missing reference, or one that namespace may not use, is marked on the page that names it.
 
 <figure class="kw-figure">
-  <img src="/assets/headlamp/32-crowdsec-list.png" alt="CrowdSecCollection list with Ready, rule count, author, and tags" width="1400" height="900" />
-  <figcaption>A CrowdSecCollection list shows Ready, author, and tags. The detail page adds hub metadata and <code>status.secLang</code>. See <a href="/docs/configure/crowdsec">CrowdSec</a>.</figcaption>
+  <img src="/assets/headlamp/19-ruleset-checkout.png" alt="RuleSet detail with Who may use this object set to Selector, and the namespaces that may reference it" width="1400" height="900" />
+  <figcaption>A RuleSet. <code>Selector</code> names the namespaces that may reference it. The same page lists the CRS, Include, Exclusion, rules, and CrowdSec collections it uses.</figcaption>
+</figure>
+
+<figure class="kw-figure">
+  <img src="/assets/headlamp/20-crs-baseline.png" alt="CRS detail with Who may use this object set to Same" width="1400" height="900" />
+  <figcaption>A CRS object. <code>Same</code> means only its own namespace may reference it. That is the default.</figcaption>
+</figure>
+
+<figure class="kw-figure">
+  <img src="/assets/headlamp/34-ruleset-crowdsec.png" alt="RuleSet listing CrowdSec collections, including one that is not permitted and one that was not found" width="1400" height="900" />
+  <figcaption>CrowdSec collections named by a RuleSet. Ready, a reference <code>allowedNamespaces</code> does not permit, and a missing object are each marked here. A CrowdSecCollection page adds hub metadata and <code>status.secLang</code>. See <a href="/docs/configure/crowdsec">CrowdSec</a>.</figcaption>
 </figure>
 
 If the CRDs are not installed, the overview says so and the lists stay empty.

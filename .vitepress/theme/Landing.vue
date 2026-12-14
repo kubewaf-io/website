@@ -37,13 +37,13 @@ import HowItWorks from './HowItWorks.vue'
         </div>
         <figure class="kw-shot">
           <img
-            src="/assets/headlamp/30-score-diagram.png"
-            alt="Headlamp diagram of how a WAFPolicy is built, with objects that affect the quality score marked"
-            width="1440"
-            height="900"
+            src="/assets/headlamp/10-wafpolicy-diagram.png"
+            alt="Headlamp diagram of how a WAFPolicy is built, with quality-score points added or subtracted on each object"
+            width="1400"
+            height="1600"
           />
           <figcaption>
-            How this policy is built, and which objects affect the quality score.
+            How this policy is built. Green and red numbers are quality-score points each object adds or subtracts.
             <a href="/docs/install/headlamp">Headlamp plugin</a>
           </figcaption>
         </figure>
