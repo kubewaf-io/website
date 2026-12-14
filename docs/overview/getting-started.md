@@ -158,4 +158,4 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: www.example.com' \
 
 The first command is 200. The SQL injection is 403. This object scores 47, grade D. See [Score](/docs/operate/score).
 
-Next: [Rollout](/docs/operate/rollout), a shared [RuleSet](/docs/configure/rulesets), or the [WAFPolicy reference](/docs/reference/generated/wafpolicy).
+Next: [Rollout](/docs/operate/rollout), a shared [RuleSet](/docs/configure/rulesets), the [WAFPolicy reference](/docs/reference/generated/wafpolicy), or the [Headlamp plugin](/docs/install/headlamp).

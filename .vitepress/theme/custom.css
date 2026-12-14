@@ -161,11 +161,11 @@ body:has(.kw-page) .vp-doc {
 }
 
 .kw-hero {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 48px;
-  padding: 72px 0 56px;
-  align-items: center;
+  padding: 72px 0 48px;
+}
+
+.kw-hero-copy {
+  max-width: 40rem;
 }
 
 .kw-kicker {
@@ -226,29 +226,30 @@ body:has(.kw-page) .vp-doc {
   background: transparent;
 }
 
-.kw-code {
-  margin: 0;
-  padding: 18px 18px 14px;
+.kw-shot {
+  margin: 36px 0 0;
+}
+
+.kw-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
   background: #fffcf7;
   border: 1px solid var(--kw-line);
   border-radius: 6px;
-  overflow: auto;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12.5px;
-  line-height: 1.55;
 }
 
-.dark .kw-code {
-  background: #1c1b19;
-}
-
-.kw-code-label {
-  margin: 0 0 8px;
+.kw-shot figcaption {
+  margin: 10px 0 0;
   color: var(--kw-muted);
-  font-family: var(--vp-font-family-base);
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.kw-shot figcaption a {
+  color: var(--kw-accent);
   font-weight: 600;
-  letter-spacing: 0.01em;
+  text-decoration: none;
 }
 
 .kw-section {
@@ -501,8 +502,26 @@ body:has(.kw-page) .vp-doc {
   margin: 0;
 }
 
+.vp-doc .kw-figure {
+  margin: 1.25rem 0 1.75rem;
+}
+
+.vp-doc .kw-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+}
+
+.vp-doc .kw-figure figcaption {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 @media (max-width: 860px) {
-  .kw-hero,
   .kw-steps,
   .kw-roles {
     grid-template-columns: 1fr;

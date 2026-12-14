@@ -67,6 +67,7 @@ export default defineConfig({
             { text: 'Envoy Gateway', link: '/docs/install/envoy-gateway' },
             { text: 'Helm values', link: '/docs/install/helm' },
             { text: 'Upgrades', link: '/docs/install/upgrades' },
+            { text: 'Headlamp', link: '/docs/install/headlamp' },
           ],
         },
         {

@@ -16,6 +16,7 @@ const paths = [
   '/docs/install/envoy-gateway',
   '/docs/install/helm',
   '/docs/install/upgrades',
+  '/docs/install/headlamp',
   '/docs/configure/wafpolicy',
   '/docs/configure/rulesets',
   '/docs/configure/crowdsec',
