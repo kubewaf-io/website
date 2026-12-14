@@ -161,6 +161,9 @@ body:has(.kw-page) .vp-doc {
 }
 
 .kw-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   padding: 72px 0 48px;
 }
 
@@ -227,15 +230,20 @@ body:has(.kw-page) .vp-doc {
 }
 
 .kw-shot {
-  margin: 36px 0 0;
+  width: min(1400px, calc(100% - 48px));
+  max-width: 100%;
+  margin: 36px auto 0;
+  overflow: visible;
 }
 
 .kw-shot img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
-  background: #fffcf7;
-  border: 1px solid var(--kw-line);
+  object-fit: contain;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--kw-ink) 14%, transparent);
   border-radius: 6px;
 }
 
@@ -548,8 +556,13 @@ body:has(.kw-page) .vp-doc {
   }
 
   .kw-hero {
+    flex-direction: column;
     padding-top: 40px;
     gap: 28px;
+  }
+
+  .kw-shot {
+    width: min(1400px, calc(100% - 32px));
   }
 
   .kw-top {
