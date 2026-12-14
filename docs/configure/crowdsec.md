@@ -66,6 +66,12 @@ bin/csc-convert --namespace default --data-dir ./hub-data -o ./out ./collections
 
 ## Hub rules
 
-A packaged chart of CrowdSec hub rules is coming.
+The [`kubewaf-crowdsec`](https://github.com/kubewaf-io/crowdsec-rules) chart installs CrowdSec hub collections as CrowdSecCollection objects in your cluster.
+
+```bash
+helm install kubewaf-crowdsec \
+  oci://ghcr.io/kubewaf-io/charts/kubewaf-crowdsec/kubewaf-crowdsec \
+  --version 0.1.0
+```
 
 Fields are in the [CrowdSecCollection reference](/docs/reference/generated/crowdseccollection).
