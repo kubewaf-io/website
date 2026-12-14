@@ -22,19 +22,17 @@ import HowItWorks from './HowItWorks.vue'
     </header>
 
     <main>
-      <section class="kw-hero">
-        <div class="kw-wrap">
-          <div class="kw-hero-copy">
-            <p class="kw-kicker">Kubernetes WAF operator</p>
-            <h1>Web application firewall for the Kubernetes Gateway API</h1>
-            <p class="kw-lead">
-              kubeWAF compiles ModSecurity rules and the OWASP Core Rule Set into SecLang and attaches them to Envoy Gateway.
-              Policies, shared baselines, and exclusions are Kubernetes objects.
-            </p>
-            <div class="kw-actions">
-              <a class="kw-btn kw-btn-primary" href="/docs/overview/getting-started">Get started</a>
-              <a class="kw-btn kw-btn-secondary" href="/docs/overview/">Read the docs</a>
-            </div>
+      <section class="kw-wrap kw-hero">
+        <div class="kw-hero-copy">
+          <p class="kw-kicker">Kubernetes WAF operator</p>
+          <h1>Web application firewall for the Kubernetes Gateway API</h1>
+          <p class="kw-lead">
+            kubeWAF compiles ModSecurity rules and the OWASP Core Rule Set into SecLang and attaches them to Envoy Gateway.
+            Policies, shared baselines, and exclusions are Kubernetes objects.
+          </p>
+          <div class="kw-actions">
+            <a class="kw-btn kw-btn-primary" href="/docs/overview/getting-started">Get started</a>
+            <a class="kw-btn kw-btn-secondary" href="/docs/overview/">Read the docs</a>
           </div>
         </div>
         <figure class="kw-shot">

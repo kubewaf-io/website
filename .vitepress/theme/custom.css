@@ -161,10 +161,11 @@ body:has(.kw-page) .vp-doc {
 }
 
 .kw-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding: 72px 0 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
+  gap: 48px;
+  align-items: center;
+  padding: 72px 0 56px;
 }
 
 .kw-hero-copy {
@@ -230,10 +231,10 @@ body:has(.kw-page) .vp-doc {
 }
 
 .kw-shot {
-  width: min(1392px, calc(100% - 48px));
-  max-width: 100%;
-  margin: 36px auto 0;
-  overflow: visible;
+  width: 100%;
+  max-width: 580px;
+  margin: 0;
+  justify-self: end;
 }
 
 .kw-shot picture {
@@ -244,12 +245,17 @@ body:has(.kw-page) .vp-doc {
 .kw-shot img {
   display: block;
   width: 100%;
-  max-width: 100%;
+  max-width: 580px;
   height: auto;
   object-fit: contain;
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--kw-ink) 14%, transparent);
-  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--kw-ink) 12%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(28, 25, 23, 0.1);
+}
+
+.dark .kw-shot img {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
 }
 
 .kw-shot figcaption {
@@ -534,6 +540,25 @@ body:has(.kw-page) .vp-doc {
   line-height: 1.5;
 }
 
+@media (max-width: 900px) {
+  .kw-hero {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    padding-top: 40px;
+    gap: 28px;
+  }
+
+  .kw-shot,
+  .kw-shot img {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .kw-shot {
+    justify-self: stretch;
+  }
+}
+
 @media (max-width: 860px) {
   .kw-steps,
   .kw-roles {
@@ -558,16 +583,6 @@ body:has(.kw-page) .vp-doc {
   .kw-nav {
     flex-wrap: wrap;
     gap: 8px 16px;
-  }
-
-  .kw-hero {
-    flex-direction: column;
-    padding-top: 40px;
-    gap: 28px;
-  }
-
-  .kw-shot {
-    width: min(1392px, calc(100% - 32px));
   }
 
   .kw-top {
