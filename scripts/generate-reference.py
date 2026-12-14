@@ -27,6 +27,7 @@ SKIP_TOP = {"apiVersion", "kind", "metadata"}
 ORDER = [
     "WAFPolicy",
     "RuleSet",
+    "CrowdSecCollection",
     "CRS",
     "Exclusion",
     "SecRule",
@@ -57,6 +58,23 @@ spec:
     - group: waf.kubewaf.io
       kind: CRS
       name: baseline-crs
+""",
+    "CrowdSecCollection": """\
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: CrowdSecCollection
+metadata:
+  name: vpatch
+spec:
+  name: crowdsecurity/vpatch-example
+  appsec-rules:
+    - name: crowdsecurity/vpatch-example
+      description: example
+      rules:
+        - zones: [URI]
+          transform: [lowercase]
+          match:
+            type: endsWith
+            value: /admin
 """,
     "CRS": """\
 apiVersion: waf.kubewaf.io/v1alpha1

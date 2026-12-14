@@ -1,0 +1,43 @@
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: CrowdSecCollection
+metadata:
+  name: vpatch
+  namespace: default
+spec:
+  name: crowdsecurity/vpatch-example
+  appsec-rules:
+    - name: crowdsecurity/vpatch-example
+      description: example
+      rules:
+        - zones: [URI]
+          transform: [lowercase]
+          match:
+            type: endsWith
+            value: /admin
+---
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: RuleSet
+metadata:
+  name: vpatch
+  namespace: default
+spec:
+  ruleRefs:
+    - group: waf.kubewaf.io
+      kind: CrowdSecCollection
+      name: vpatch
+---
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: WAFPolicy
+metadata:
+  name: app
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: backend
+  mode: Blocking
+  ruleSetRefs:
+    - group: waf.kubewaf.io
+      kind: RuleSet
+      name: vpatch

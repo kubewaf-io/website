@@ -36,6 +36,16 @@ SecRule, SecAction, and Include use a single condition:
 
 `status.ruleID` is the generated phase-1 id when `match` is set.
 
+## CrowdSecCollection
+
+| Type | True | False |
+| --- | --- | --- |
+| `Ready` | reason `Compiled`. Message `SecLang compiled`, or `no AppSec rules to compile` when there is nothing to translate. | reason `Invalid` |
+
+`status.secLang` is the translated text. `status.ruleIDs` lists the ids.
+
+A WAFPolicy that names a collection which is not Ready has `RulesResolved` False with reason `NotReady`. A reference from a namespace outside `allowedNamespaces` uses `RefNotPermitted`.
+
 ## Findings
 
 Findings are not conditions. They hang off `status.findings` on WAFPolicy. The reason strings are documented in [Score](/docs/operate/score). `CRSOverridden` is a finding prefix, not a condition type.

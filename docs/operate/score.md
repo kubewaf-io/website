@@ -1,11 +1,11 @@
 ---
 title: Score
-description: The 0 to 100 posture score, and how to read a false positive.
+description: The 0 to 100 quality score, and how to read a false positive.
 ---
 
 # Score
 
-`status.score` is the static posture of the object, from 0 to 100. It is not a count of blocked requests.
+`status.score` is the static quality score, from 0 to 100. It is not a count of blocked requests.
 
 | Grade | Value |
 | --- | --- |
@@ -15,7 +15,7 @@ description: The 0 to 100 posture score, and how to read a false positive.
 | D | 40–59 |
 | F | below 40 |
 
-| Posture | Points |
+| Quality | Points |
 | --- | --- |
 | Paranoia 1 / 2 / 3 / 4 | +20 / +30 / +38 / +45 |
 | Blocking / DetectionOnly | +15 / +3 |

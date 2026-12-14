@@ -8,17 +8,17 @@ description: Apply CRDs before the chart upgrade.
 Helm does not upgrade CRDs. Apply them from the chart version you are installing, then upgrade the release.
 
 ```bash
-helm show crds oci://ghcr.io/kubewaf-io/charts/kubewaf --version 0.2.0-beta.2 \
+helm show crds oci://ghcr.io/kubewaf-io/charts/kubewaf --version 0.3.0-beta.1 \
   | kubectl apply --server-side --force-conflicts -f -
 ```
 
 ```bash
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
-  --version 0.2.0-beta.2 \
+  --version 0.3.0-beta.1 \
   --namespace kubewaf-system --create-namespace
 ```
 
-This `v1alpha1` is a hard break. There is no conversion webhook. Delete objects that used the old apiVersions and apply them again. `SecRule` and `SecAction` stay `seclang.kubewaf.io/v1alpha1`. `Include`, `RuleSet`, `CRS`, `Exclusion`, and `WAFPolicy` are `waf.kubewaf.io/v1alpha1`.
+This `v1alpha1` is a hard break. There is no conversion webhook. Delete objects that used the old apiVersions and apply them again. `SecRule` and `SecAction` stay `seclang.kubewaf.io/v1alpha1`. `Include`, `RuleSet`, `CRS`, `Exclusion`, `CrowdSecCollection`, and `WAFPolicy` are `waf.kubewaf.io/v1alpha1`.
 
 From 0.1.x, uninstall the old release, delete its CRDs, and install again.
 

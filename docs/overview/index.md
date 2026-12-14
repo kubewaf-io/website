@@ -27,6 +27,7 @@ Cilium and Istio are not a data plane here. The WAFPolicy stays `EngineReady=Fal
 | --- | --- | --- |
 | [WAFPolicy](/docs/configure/wafpolicy) | `waf.kubewaf.io` | Attach CRS to a Gateway or HTTPRoute |
 | [RuleSet](/docs/configure/rulesets) | `waf.kubewaf.io` | Group CRS setup, exclusions, and custom rules |
+| [CrowdSecCollection](/docs/configure/crowdsec) | `waf.kubewaf.io` | Compile a CrowdSec hub collection |
 | [CRS](/docs/configure/crs) | `waf.kubewaf.io` | Set paranoia and CRS thresholds |
 | [Exclusion](/docs/configure/exclusions) | `waf.kubewaf.io` | Remove or retarget a CRS rule |
 | [SecRule](/docs/reference/generated/secrule) | `seclang.kubewaf.io` | Add one rule or a chain |

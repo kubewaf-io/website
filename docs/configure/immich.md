@@ -21,4 +21,4 @@ kubectl apply -f immich.yaml
 kubectl get wafp immich -n immich
 ```
 
-Rules resolve without the route. `Ready` stays False until HTTPRoute `immich` and a Composer-backed Gateway exist. With those rules and no route, the score is 79, grade B: posture 100 minus 21 for the exclusions.
+Rules resolve without the route. `Ready` stays False until HTTPRoute `immich` and a Composer-backed Gateway exist. With those rules and no route, the score is 79, grade B: quality score 100 minus 21 for the exclusions.

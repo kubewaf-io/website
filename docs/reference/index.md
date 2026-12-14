@@ -11,6 +11,7 @@ Each page is the field tree for one kind. A field path is an anchor, for example
 | --- | --- |
 | [WAFPolicy](/docs/reference/generated/wafpolicy) | Attachment and status |
 | [RuleSet](/docs/reference/generated/ruleset) | `ruleRefs` |
+| [CrowdSecCollection](/docs/reference/generated/crowdseccollection) | Hub collection compiled to SecLang |
 | [CRS](/docs/reference/generated/crs) | CRS 4.25 setup |
 | [Exclusion](/docs/reference/generated/exclusion) | Removals and retargets |
 | [SecRule](/docs/reference/generated/secrule) | One rule or a chain |

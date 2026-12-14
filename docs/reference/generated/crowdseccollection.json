@@ -1,0 +1,1094 @@
+{
+  "kind": "CrowdSecCollection",
+  "group": "waf.kubewaf.io",
+  "version": "v1alpha1",
+  "plural": "crowdseccollections",
+  "scope": "Namespaced",
+  "shortNames": [
+    "csc"
+  ],
+  "categories": [
+    "waf",
+    "security"
+  ],
+  "sourceCommit": "22ef5e4aeab7",
+  "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: CrowdSecCollection\nmetadata:\n  name: vpatch\nspec:\n  name: crowdsecurity/vpatch-example\n  appsec-rules:\n    - name: crowdsecurity/vpatch-example\n      description: example\n      rules:\n        - zones: [URI]\n          transform: [lowercase]\n          match:\n            type: endsWith\n            value: /admin\n",
+  "validations": [],
+  "printerColumns": [
+    {
+      "name": "Ready",
+      "type": "string",
+      "jsonPath": ".status.conditions[?(@.type==\"Ready\")].status"
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "jsonPath": ".spec.name"
+    },
+    {
+      "name": "Age",
+      "type": "date",
+      "jsonPath": ".metadata.creationTimestamp"
+    }
+  ],
+  "spec": [
+    {
+      "name": "allowedNamespaces",
+      "path": "spec.allowedNamespaces",
+      "type": "object",
+      "required": false,
+      "description": "AllowedNamespaces selects namespaces that may reference this object. Same, the default, allows only this object's namespace. All allows every namespace. Selector allows namespaces whose labels match selector. This object's own namespace is always allowed.",
+      "default": {
+        "from": "Same"
+      },
+      "enum": [],
+      "constraints": [
+        {
+          "label": "rule",
+          "value": "selector is required when from is Selector and must be unset otherwise"
+        }
+      ],
+      "children": [
+        {
+          "name": "from",
+          "path": "spec.allowedNamespaces.from",
+          "type": "string",
+          "required": false,
+          "description": "From is Same, All, or Selector.",
+          "default": "Same",
+          "enum": [
+            "All",
+            "Selector",
+            "Same"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "selector",
+          "path": "spec.allowedNamespaces.selector",
+          "type": "object",
+          "required": false,
+          "description": "Selector matches the referring namespace's labels. It is required when From is Selector and forbidden otherwise. kubernetes.io/metadata.name is set by the API server. In a multi-tenant cluster, prefer a label the tenant cannot set.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "matchExpressions",
+              "path": "spec.allowedNamespaces.selector.matchExpressions",
+              "type": "object[]",
+              "required": false,
+              "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": [
+                {
+                  "name": "key",
+                  "path": "spec.allowedNamespaces.selector.matchExpressions.key",
+                  "type": "string",
+                  "required": true,
+                  "description": "key is the label key that the selector applies to.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "operator",
+                  "path": "spec.allowedNamespaces.selector.matchExpressions.operator",
+                  "type": "string",
+                  "required": true,
+                  "description": "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "values",
+                  "path": "spec.allowedNamespaces.selector.matchExpressions.values",
+                  "type": "string[]",
+                  "required": false,
+                  "description": "values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "matchLabels",
+              "path": "spec.allowedNamespaces.selector.matchLabels",
+              "type": "map[string]string",
+              "required": false,
+              "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is \"key\", the operator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "appsec-configs",
+      "path": "spec.appsec-configs",
+      "type": "string[]",
+      "required": false,
+      "description": "AppsecConfigs lists appsec-config names.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "appsec-rules",
+      "path": "spec.appsec-rules",
+      "type": "object[]",
+      "required": false,
+      "description": "AppsecRules are inlined appsec-rules/*.yaml documents.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        }
+      ],
+      "children": [
+        {
+          "name": "debug",
+          "path": "spec.appsec-rules.debug",
+          "type": "boolean",
+          "required": false,
+          "description": "Debug is the AppSec rule debug flag.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "description",
+          "path": "spec.appsec-rules.description",
+          "type": "string",
+          "required": false,
+          "description": "Description is copied into the SecLang msg of translated rules.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "4096"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "format",
+          "path": "spec.appsec-rules.format",
+          "type": "integer",
+          "required": false,
+          "description": "Format is the optional rule format version. CrowdSec requires it to be at least 1.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "1"
+            },
+            {
+              "label": "format",
+              "value": "int32"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "labels",
+          "path": "spec.appsec-rules.labels",
+          "type": "object",
+          "required": false,
+          "description": "Labels are the AppSec rule labels.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "behavior",
+              "path": "spec.appsec-rules.labels.behavior",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "256"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "classification",
+              "path": "spec.appsec-rules.labels.classification",
+              "type": "string[]",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "32"
+                },
+                {
+                  "label": "max length",
+                  "value": "128"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "confidence",
+              "path": "spec.appsec-rules.labels.confidence",
+              "type": "integer",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "min",
+                  "value": "0"
+                },
+                {
+                  "label": "max",
+                  "value": "5"
+                },
+                {
+                  "label": "format",
+                  "value": "int32"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "label",
+              "path": "spec.appsec-rules.labels.label",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "512"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "references",
+              "path": "spec.appsec-rules.labels.references",
+              "type": "string[]",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "32"
+                },
+                {
+                  "label": "max length",
+                  "value": "512"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "service",
+              "path": "spec.appsec-rules.labels.service",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "128"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "spoofable",
+              "path": "spec.appsec-rules.labels.spoofable",
+              "type": "integer",
+              "required": false,
+              "description": "Spoofable is a hub integer. Values are not limited to 0 and 1.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "min",
+                  "value": "0"
+                },
+                {
+                  "label": "format",
+                  "value": "int32"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "type",
+              "path": "spec.appsec-rules.labels.type",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "128"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "path": "spec.appsec-rules.name",
+          "type": "string",
+          "required": true,
+          "description": "Name is the AppSec rule name, for example crowdsecurity/vpatch-CVE-2017-9841.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "253"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "rules",
+          "path": "spec.appsec-rules.rules",
+          "type": "object[]",
+          "required": false,
+          "description": "Rules are the YAML conditions translated to SecLang.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "64"
+            }
+          ],
+          "children": [
+            {
+              "name": "and",
+              "path": "spec.appsec-rules.rules.and",
+              "type": "object",
+              "required": false,
+              "description": "And requires every child to match. Stored schemaless so the same item shape can nest.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "body_type",
+              "path": "spec.appsec-rules.rules.body_type",
+              "type": "string",
+              "required": false,
+              "description": "BodyType selects ctl:requestBodyProcessor.",
+              "default": null,
+              "enum": [
+                "json",
+                "xml",
+                "multipart",
+                "urlencoded"
+              ],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "match",
+              "path": "spec.appsec-rules.rules.match",
+              "type": "object",
+              "required": false,
+              "description": "Match is the comparison. libinjectionSQL and libinjectionXSS may omit value.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": [
+                {
+                  "name": "not",
+                  "path": "spec.appsec-rules.rules.match.not",
+                  "type": "boolean",
+                  "required": false,
+                  "description": "Not negates the comparison.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "type",
+                  "path": "spec.appsec-rules.rules.match.type",
+                  "type": "string",
+                  "required": true,
+                  "description": "Type is the comparison.",
+                  "default": null,
+                  "enum": [
+                    "regex",
+                    "equals",
+                    "startsWith",
+                    "endsWith",
+                    "contains",
+                    "libinjectionSQL",
+                    "libinjectionXSS",
+                    "gt",
+                    "lt",
+                    "gte",
+                    "lte",
+                    "eq",
+                    "fromFile"
+                  ],
+                  "constraints": [],
+                  "children": []
+                },
+                {
+                  "name": "value",
+                  "path": "spec.appsec-rules.rules.match.value",
+                  "type": "string",
+                  "required": false,
+                  "description": "Value is the comparison operand. Numeric comparisons are decimal strings, matching appsec_rule.Match.Value.",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "4096"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "name",
+              "path": "spec.appsec-rules.rules.name",
+              "type": "string",
+              "required": false,
+              "description": "Name is CustomRule.name. The v1.8.3 translator does not treat it as a variable shorthand.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max length",
+                  "value": "253"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "or",
+              "path": "spec.appsec-rules.rules.or",
+              "type": "object",
+              "required": false,
+              "description": "Or requires one child to match. Stored schemaless so the same item shape can nest.",
+              "default": null,
+              "enum": [],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "severity",
+              "path": "spec.appsec-rules.rules.severity",
+              "type": "string",
+              "required": false,
+              "description": "Severity overrides this item when the parent AppSec rule severity is empty. The parent severity replaces it, matching loadCustomRules.",
+              "default": null,
+              "enum": [
+                "emergency",
+                "alert",
+                "critical",
+                "error",
+                "warning",
+                "notice",
+                "info",
+                "debug",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "transform",
+              "path": "spec.appsec-rules.rules.transform",
+              "type": "string[]",
+              "required": false,
+              "description": "Transform is applied before the match. count is the & variable prefix.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "16"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "variables",
+              "path": "spec.appsec-rules.rules.variables",
+              "type": "string[]",
+              "required": false,
+              "description": "Variables restrict the match to named keys inside the zones.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "32"
+                },
+                {
+                  "label": "min length",
+                  "value": "1"
+                },
+                {
+                  "label": "max length",
+                  "value": "256"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "zones",
+              "path": "spec.appsec-rules.rules.zones",
+              "type": "string[]",
+              "required": false,
+              "description": "Zones are the request parts to inspect.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "16"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "seclang_rules",
+          "path": "spec.appsec-rules.seclang_rules",
+          "type": "string[]",
+          "required": false,
+          "description": "SecLangRules are inline SecLang directives (seclang_rules).",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max items",
+              "value": "256"
+            },
+            {
+              "label": "max length",
+              "value": "8192"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "severity",
+          "path": "spec.appsec-rules.severity",
+          "type": "string",
+          "required": false,
+          "description": "Severity is applied to every rules[] item before translation, as loadCustomRules does. Empty leaves the translator default (emergency).",
+          "default": null,
+          "enum": [
+            "emergency",
+            "alert",
+            "critical",
+            "error",
+            "warning",
+            "notice",
+            "info",
+            "debug",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "type",
+          "path": "spec.appsec-rules.type",
+          "type": "string",
+          "required": false,
+          "description": "Type is the optional rule type string from the loader.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "64"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "author",
+      "path": "spec.author",
+      "type": "string",
+      "required": false,
+      "description": "Author is the hub author.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max length",
+          "value": "128"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "collections",
+      "path": "spec.collections",
+      "type": "string[]",
+      "required": false,
+      "description": "Collections lists nested collection names.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "contexts",
+      "path": "spec.contexts",
+      "type": "string[]",
+      "required": false,
+      "description": "Contexts lists context names.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "description",
+      "path": "spec.description",
+      "type": "string",
+      "required": false,
+      "description": "Description is the collection description.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max length",
+          "value": "4096"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "labels",
+      "path": "spec.labels",
+      "type": "map[string]string",
+      "required": false,
+      "description": "Labels is the collection label map. Values are strings.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "name",
+      "path": "spec.name",
+      "type": "string",
+      "required": true,
+      "description": "Name is the CrowdSec collection name, for example crowdsecurity/appsec-virtual-patching.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "order",
+      "path": "spec.order",
+      "type": "integer",
+      "required": false,
+      "description": "Order is the sort key inside a WAFPolicy. Lower runs first.",
+      "default": 1000,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int32"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "parsers",
+      "path": "spec.parsers",
+      "type": "string[]",
+      "required": false,
+      "description": "Parsers lists parser names, as collections/*.yaml does.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "placement",
+      "path": "spec.placement",
+      "type": "string",
+      "required": false,
+      "description": "Placement selects which file the policy writes the translated rules into.",
+      "default": "AfterCRS",
+      "enum": [
+        "BeforeCRS",
+        "AfterCRS"
+      ],
+      "constraints": [],
+      "children": []
+    },
+    {
+      "name": "postoverflows",
+      "path": "spec.postoverflows",
+      "type": "string[]",
+      "required": false,
+      "description": "Postoverflows lists postoverflow names.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "scenarios",
+      "path": "spec.scenarios",
+      "type": "string[]",
+      "required": false,
+      "description": "Scenarios lists scenario names.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "64"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "253"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "tags",
+      "path": "spec.tags",
+      "type": "string[]",
+      "required": false,
+      "description": "Tags are the collection tags.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "32"
+        },
+        {
+          "label": "min length",
+          "value": "1"
+        },
+        {
+          "label": "max length",
+          "value": "64"
+        }
+      ],
+      "children": []
+    }
+  ],
+  "status": [
+    {
+      "name": "conditions",
+      "path": "status.conditions",
+      "type": "object[]",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "lastTransitionTime",
+          "path": "status.conditions.lastTransitionTime",
+          "type": "string",
+          "required": true,
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "format",
+              "value": "date-time"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "message",
+          "path": "status.conditions.message",
+          "type": "string",
+          "required": true,
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "32768"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "observedGeneration",
+          "path": "status.conditions.observedGeneration",
+          "type": "integer",
+          "required": false,
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min",
+              "value": "0"
+            },
+            {
+              "label": "format",
+              "value": "int64"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "reason",
+          "path": "status.conditions.reason",
+          "type": "string",
+          "required": true,
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "1024"
+            },
+            {
+              "label": "pattern",
+              "value": "^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+            }
+          ],
+          "children": []
+        },
+        {
+          "name": "status",
+          "path": "status.conditions.status",
+          "type": "string",
+          "required": true,
+          "description": "status of the condition, one of True, False, Unknown.",
+          "default": null,
+          "enum": [
+            "True",
+            "False",
+            "Unknown"
+          ],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "type",
+          "path": "status.conditions.type",
+          "type": "string",
+          "required": true,
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "max length",
+              "value": "316"
+            },
+            {
+              "label": "pattern",
+              "value": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "observedGeneration",
+      "path": "status.observedGeneration",
+      "type": "integer",
+      "required": false,
+      "description": "",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int64"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "ruleIDs",
+      "path": "status.ruleIDs",
+      "type": "integer[]",
+      "required": false,
+      "description": "RuleIDs are the SecLang ids from the translation. Values can exceed 2^31-1.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "format",
+          "value": "int64"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "secLang",
+      "path": "status.secLang",
+      "type": "string",
+      "required": false,
+      "description": "SecLang is the translated directive text.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": []
+    }
+  ]
+}
