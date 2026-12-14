@@ -1,5 +1,5 @@
 <template>
-  <div class="how" aria-label="How a WAFPolicy inspects traffic and reports a score">
+  <div class="how" aria-label="How a WAFPolicy inspects traffic and reports a quality score">
     <svg class="sprite" aria-hidden="true">
       <defs>
         <marker id="how-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -99,7 +99,7 @@
 
       <article class="card score">
         <p class="kicker">You get</p>
-        <h3>Protection score</h3>
+        <h3>Quality score</h3>
         <div class="score-main">
           <span class="score-value">82</span>
           <span class="score-denom">/ 100</span>

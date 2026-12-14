@@ -52,7 +52,7 @@ spec:
 
       <section class="kw-wrap kw-section" aria-labelledby="kw-how-title">
         <h2 id="kw-how-title">How it works</h2>
-        <p class="kw-prose">A WAFPolicy on the route inspects every request and reports a score.</p>
+        <p class="kw-prose">A WAFPolicy on the route inspects every request and reports a quality score.</p>
         <HowItWorks />
       </section>
 
