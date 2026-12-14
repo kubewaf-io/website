@@ -23,7 +23,7 @@ import HowItWorks from './HowItWorks.vue'
 
     <main>
       <section class="kw-wrap kw-hero">
-        <div>
+        <div class="kw-hero-copy">
           <p class="kw-kicker">Kubernetes WAF operator</p>
           <h1>Web application firewall for the Kubernetes Gateway API</h1>
           <p class="kw-lead">
@@ -35,19 +35,18 @@ import HowItWorks from './HowItWorks.vue'
             <a class="kw-btn kw-btn-secondary" href="/docs/overview/">Read the docs</a>
           </div>
         </div>
-        <pre class="kw-code"><span class="kw-code-label">A route WAFPolicy</span>
-apiVersion: waf.kubewaf.io/v1alpha1
-kind: WAFPolicy
-metadata:
-  name: crs
-  namespace: default
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      name: backend
-  mode: Blocking
-  inspection: RequestOnly</pre>
+        <figure class="kw-shot">
+          <img
+            src="/assets/headlamp/10-wafpolicy-diagram.png"
+            alt="Headlamp diagram of how a WAFPolicy is built, with quality-score points added or subtracted on each object"
+            width="1400"
+            height="1600"
+          />
+          <figcaption>
+            How this policy is built. Green and red numbers are quality-score points each object adds or subtracts.
+            <a href="/docs/install/headlamp">Headlamp plugin</a>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="kw-wrap kw-section" aria-labelledby="kw-how-title">
