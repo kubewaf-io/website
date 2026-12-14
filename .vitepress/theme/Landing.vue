@@ -23,33 +23,16 @@ import HowItWorks from './HowItWorks.vue'
 
     <main>
       <section class="kw-wrap kw-hero">
-        <div class="kw-hero-copy">
-          <p class="kw-kicker">Kubernetes WAF operator</p>
-          <h1>Web application firewall for the Kubernetes Gateway API</h1>
-          <p class="kw-lead">
-            kubeWAF compiles ModSecurity rules and the OWASP Core Rule Set into SecLang and attaches them to Envoy Gateway.
-            Policies, shared baselines, and exclusions are Kubernetes objects.
-          </p>
-          <div class="kw-actions">
-            <a class="kw-btn kw-btn-primary" href="/docs/overview/getting-started">Get started</a>
-            <a class="kw-btn kw-btn-secondary" href="/docs/overview/">Read the docs</a>
-          </div>
+        <p class="kw-kicker">Kubernetes WAF operator</p>
+        <h1>Web application firewall for the Kubernetes Gateway API</h1>
+        <p class="kw-lead">
+          kubeWAF compiles ModSecurity rules and the OWASP Core Rule Set into SecLang and attaches them to Envoy Gateway.
+          Policies, shared baselines, and exclusions are Kubernetes objects.
+        </p>
+        <div class="kw-actions">
+          <a class="kw-btn kw-btn-primary" href="/docs/overview/getting-started">Get started</a>
+          <a class="kw-btn kw-btn-secondary" href="/docs/overview/">Read the docs</a>
         </div>
-        <figure class="kw-shot">
-          <picture>
-            <source srcset="/assets/headlamp/hero-policy-diagram-dark.webp" type="image/webp" />
-            <img
-              src="/assets/headlamp/hero-policy-diagram-dark.png"
-              alt="Dark diagram of how a WAFPolicy is built, from a Gateway through a RuleSet to CRS, an Include, Exclusions, a rule, and a CrowdSec collection, with quality-score points on each object"
-              width="1392"
-              height="1194"
-            />
-          </picture>
-          <figcaption>
-            How this policy is built. Green and red numbers are quality-score points each object adds or subtracts.
-            <a href="/docs/install/headlamp">Headlamp plugin</a>
-          </figcaption>
-        </figure>
       </section>
 
       <section class="kw-wrap kw-section" aria-labelledby="kw-how-title">
