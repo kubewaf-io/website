@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "bc6f4402fc31",
+  "sourceCommit": "22ef5e4aeab7",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
   "validations": [
     "at most 16 ruleSetRefs",
@@ -53,7 +53,7 @@
       "path": "spec.customRules",
       "type": "object[]",
       "required": false,
-      "description": "CustomRules selects SecRule, SecAction, Include, and Exclusion objects in this namespace. They are appended after the CRS include.",
+      "description": "CustomRules selects SecRule, SecAction, Include, Exclusion, and CrowdSecCollection objects in this namespace. They are appended after the CRS include.",
       "default": null,
       "enum": [],
       "constraints": [
@@ -74,7 +74,8 @@
             "SecRule",
             "SecAction",
             "Include",
-            "Exclusion"
+            "Exclusion",
+            "CrowdSecCollection"
           ],
           "constraints": [],
           "children": []
@@ -466,7 +467,8 @@
             "SecAction",
             "Include",
             "CRS",
-            "Exclusion"
+            "Exclusion",
+            "CrowdSecCollection"
           ],
           "constraints": [],
           "children": []
@@ -893,7 +895,7 @@
       "path": "status.findings",
       "type": "object[]",
       "required": false,
-      "description": "Findings explain the score. Points are negative for weakenings and positive for posture. One Exclusion may name 64 rules, so this holds that list plus the posture lines. The controller truncates to this cap. The score value still counts every finding.",
+      "description": "Findings explain the score. Points are negative for weakenings and positive for config quality. One Exclusion may name 64 rules, so this holds that list plus the config quality lines. The controller truncates to this cap. The score value still counts every finding.",
       "default": null,
       "enum": [],
       "constraints": [
@@ -1028,7 +1030,7 @@
       "path": "status.score",
       "type": "object",
       "required": false,
-      "description": "Score is the static posture score. Runtime block rates are not included.",
+      "description": "Score is the static quality score. Runtime block rates are not included.",
       "default": null,
       "enum": [],
       "constraints": [],

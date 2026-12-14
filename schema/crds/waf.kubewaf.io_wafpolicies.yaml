@@ -65,7 +65,7 @@ spec:
             properties:
               customRules:
                 description: |-
-                  CustomRules selects SecRule, SecAction, Include, and Exclusion objects in this namespace.
+                  CustomRules selects SecRule, SecAction, Include, Exclusion, and CrowdSecCollection objects in this namespace.
                   They are appended after the CRS include.
                 items:
                   description: RuleSelector picks objects in one namespace.
@@ -76,6 +76,7 @@ spec:
                       - SecAction
                       - Include
                       - Exclusion
+                      - CrowdSecCollection
                       type: string
                     name:
                       description: Name and Selector are mutually exclusive. One is
@@ -269,6 +270,7 @@ spec:
                       - Include
                       - CRS
                       - Exclusion
+                      - CrowdSecCollection
                       type: string
                     name:
                       description: Name and Selector are mutually exclusive.
@@ -456,8 +458,8 @@ spec:
                 type: string
               findings:
                 description: |-
-                  Findings explain the score. Points are negative for weakenings and positive for posture.
-                  One Exclusion may name 64 rules, so this holds that list plus the posture lines.
+                  Findings explain the score. Points are negative for weakenings and positive for config quality.
+                  One Exclusion may name 64 rules, so this holds that list plus the config quality lines.
                   The controller truncates to this cap. The score value still counts every finding.
                 items:
                   description: Finding is one line in the score breakdown.
@@ -500,7 +502,7 @@ spec:
                 format: int32
                 type: integer
               score:
-                description: Score is the static posture score. Runtime block rates
+                description: Score is the static quality score. Runtime block rates
                   are not included.
                 properties:
                   grade:

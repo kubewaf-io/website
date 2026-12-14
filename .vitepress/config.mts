@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 const crds = [
   { text: 'WAFPolicy', link: '/docs/reference/generated/wafpolicy' },
   { text: 'RuleSet', link: '/docs/reference/generated/ruleset' },
+  { text: 'CrowdSecCollection', link: '/docs/reference/generated/crowdseccollection' },
   { text: 'CRS', link: '/docs/reference/generated/crs' },
   { text: 'Exclusion', link: '/docs/reference/generated/exclusion' },
   { text: 'SecRule', link: '/docs/reference/generated/secrule' },
@@ -74,6 +75,7 @@ export default defineConfig({
           items: [
             { text: 'WAFPolicy', link: '/docs/configure/wafpolicy' },
             { text: 'RuleSets', link: '/docs/configure/rulesets' },
+            { text: 'CrowdSec', link: '/docs/configure/crowdsec' },
             { text: 'CRS', link: '/docs/configure/crs' },
             { text: 'Exclusions', link: '/docs/configure/exclusions' },
             { text: 'Custom rules', link: '/docs/configure/custom-rules' },

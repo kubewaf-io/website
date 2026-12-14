@@ -46,6 +46,6 @@ spec:
 
 Blocking denies when the inbound anomaly score reaches the threshold (rule `949110`). A RuleSet in the WAFPolicy's namespace wins over one in another namespace. Two CRS objects at the same rank are a conflict. `CRSOverridden` is a finding on `status.findings`, beside `status.score`.
 
-Raise paranoia when you want more rules. Raise the threshold when a low paranoia level still blocks traffic you want. Stricter setup does not lower the posture score. A higher threshold, extra allowed methods, or a lower paranoia than the CRS you overrode does. The points are on [Score](/docs/operate/score).
+Raise paranoia when you want more rules. Raise the threshold when a low paranoia level still blocks traffic you want. Stricter setup does not lower the quality score. A higher threshold, extra allowed methods, or a lower paranoia than the CRS you overrode does. The points are on [Score](/docs/operate/score).
 
 Every field is in the [CRS reference](/docs/reference/generated/crs).

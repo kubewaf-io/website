@@ -25,7 +25,7 @@ spec:
       name: scanner-ua
 ```
 
-`kind` is `CRS`, `Exclusion`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. `SecRule` and `SecAction` use group `seclang.kubewaf.io`. The others use `waf.kubewaf.io`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name in another namespace is allowed when that object's `spec.allowedNamespaces` permits the namespace making the reference.
+`kind` is `CRS`, `Exclusion`, `CrowdSecCollection`, `SecRule`, `SecAction`, `Include`, or `RuleSet`. `SecRule` and `SecAction` use group `seclang.kubewaf.io`. The others use `waf.kubewaf.io`. Set `name` or `selector`, not both. A selector stays in the RuleSet's namespace. A name in another namespace is allowed when that object's `spec.allowedNamespaces` permits the namespace making the reference.
 
 A RuleSet named `baseline`, or labeled `kubewaf.io/tier=baseline`, adds 15 to the WAFPolicy score once.
 
@@ -35,7 +35,7 @@ Custom rules on the WAFPolicy (`spec.customRules`) are appended after RuleSets. 
 
 ## Sharing
 
-`spec.allowedNamespaces` is on RuleSet, CRS, Include, and Exclusion. `from` is `Same` (the default), `All`, or `Selector`. `Same` allows only the object's own namespace. `All` allows every namespace. `Selector` matches labels on the referring namespace. `selector` is required when `from` is `Selector`. Omit `selector` when `from` is `Same` or `All`. The object's own namespace is always allowed. Omitting the field is the same as `Same`.
+`spec.allowedNamespaces` is on RuleSet, CRS, Include, Exclusion, and CrowdSecCollection. `from` is `Same` (the default), `All`, or `Selector`. `Same` allows only the object's own namespace. `All` allows every namespace. `Selector` matches labels on the referring namespace. `selector` is required when `from` is `Selector`. Omit `selector` when `from` is `Same` or `All`. The object's own namespace is always allowed. Omitting the field is the same as `Same`.
 
 Each hop uses the target's own `allowedNamespaces`. A RuleSet that names an object in a third namespace needs that object's field to permit the RuleSet's namespace. Put a SecRule or SecAction in the RuleSet's namespace and share the RuleSet. A cross-namespace name of those kinds leaves the WAFPolicy in the cluster and sets `RulesResolved` to False with reason `RefNotPermitted`.
 
