@@ -230,10 +230,15 @@ body:has(.kw-page) .vp-doc {
 }
 
 .kw-shot {
-  width: min(1400px, calc(100% - 48px));
+  width: min(1392px, calc(100% - 48px));
   max-width: 100%;
   margin: 36px auto 0;
   overflow: visible;
+}
+
+.kw-shot picture {
+  display: block;
+  max-width: 100%;
 }
 
 .kw-shot img {
@@ -562,7 +567,7 @@ body:has(.kw-page) .vp-doc {
   }
 
   .kw-shot {
-    width: min(1400px, calc(100% - 32px));
+    width: min(1392px, calc(100% - 32px));
   }
 
   .kw-top {

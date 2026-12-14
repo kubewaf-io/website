@@ -38,12 +38,15 @@ import HowItWorks from './HowItWorks.vue'
           </div>
         </div>
         <figure class="kw-shot">
-          <img
-            src="/assets/headlamp/10-wafpolicy-diagram.png"
-            alt="Headlamp diagram of how a WAFPolicy is built, with quality-score points added or subtracted on each object"
-            width="1400"
-            height="1600"
-          />
+          <picture>
+            <source srcset="/assets/headlamp/hero-policy-diagram-dark.webp" type="image/webp" />
+            <img
+              src="/assets/headlamp/hero-policy-diagram-dark.png"
+              alt="Dark diagram of how a WAFPolicy is built, from a Gateway through a RuleSet to CRS, an Include, Exclusions, a rule, and a CrowdSec collection, with quality-score points on each object"
+              width="1392"
+              height="1194"
+            />
+          </picture>
           <figcaption>
             How this policy is built. Green and red numbers are quality-score points each object adds or subtracts.
             <a href="/docs/install/headlamp">Headlamp plugin</a>
