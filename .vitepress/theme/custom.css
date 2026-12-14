@@ -161,11 +161,7 @@ body:has(.kw-page) .vp-doc {
 }
 
 .kw-hero {
-  padding: 72px 0 48px;
-}
-
-.kw-hero-copy {
-  max-width: 40rem;
+  padding: 72px 0 56px;
 }
 
 .kw-kicker {
@@ -224,32 +220,6 @@ body:has(.kw-page) .vp-doc {
   color: var(--kw-ink);
   border: 1px solid var(--kw-line);
   background: transparent;
-}
-
-.kw-shot {
-  margin: 36px 0 0;
-}
-
-.kw-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #fffcf7;
-  border: 1px solid var(--kw-line);
-  border-radius: 6px;
-}
-
-.kw-shot figcaption {
-  margin: 10px 0 0;
-  color: var(--kw-muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.kw-shot figcaption a {
-  color: var(--kw-accent);
-  font-weight: 600;
-  text-decoration: none;
 }
 
 .kw-section {
@@ -549,7 +519,6 @@ body:has(.kw-page) .vp-doc {
 
   .kw-hero {
     padding-top: 40px;
-    gap: 28px;
   }
 
   .kw-top {
