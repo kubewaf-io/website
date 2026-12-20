@@ -10,7 +10,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 # The published nginx image lags Alpine package updates. Upgrade as root so
 # the runtime gets current brotli-libs, libcrypto3, and libssl3, then drop
 # back to uid 101.
