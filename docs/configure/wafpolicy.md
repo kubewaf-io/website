@@ -35,6 +35,31 @@ kubectl get wafp checkout -n shop
 
 `mode` is `Blocking` (default) or `DetectionOnly`. `inspection` is `RequestOnly` (default) or `Full`. `moduleName` defaults to `composer` and must match the EnvoyProxy.
 
+`requestBodyAccess` defaults to true. `responseBodyAccess` defaults to false. `requestBodyAccessExceptions` turns request body access off for matching paths and methods while the rest of the policy still inspects bodies, so a large upload can stay on the same HTTPRoute and WAFPolicy.
+
+```yaml
+apiVersion: waf.kubewaf.io/v1alpha1
+kind: WAFPolicy
+metadata:
+  name: uploads
+  namespace: shop
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: uploads
+  requestBodyAccessExceptions:
+    - reason: Large file uploads exceed the proxy body buffer
+      match:
+        paths:
+          - exact: /api/uploads
+        methods: [POST]
+```
+
+The list holds at most 16 entries. Each entry needs `reason` (1–512 characters) and `match`. A path sets exactly one of `exact`, `prefix`, or `regex`. At least one path or method is required. The match is the same shape as an [Exclusion](/docs/configure/exclusions).
+
+While `requestBodyAccess` is true, each entry becomes a phase-1 rule with `ctl:requestBodyAccess=off` before CRS. Other requests still inspect the body. When `requestBodyAccess` is false, body access is already off and the list does nothing. A SecRule or SecAction cannot set `ctl:requestBodyAccess=Off` or `ctl:requestBodyLimit`. Each exception lowers the [quality score](/docs/operate/score).
+
 Every policy includes the embedded OWASP CRS. With no CRS object, paranoia is 1. That object scores 47, grade D. To change paranoia, `ruleSetRefs` names a RuleSet and that RuleSet names a CRS object. The chain is on [CRS](/docs/configure/crs).
 
 `ruleSetRefs` selects RuleSets by name or label, up to 16. A name in another namespace is used when that RuleSet's `allowedNamespaces` permits this namespace. `kubectl apply` stores the WAFPolicy either way. When the RuleSet does not permit this namespace, `RulesResolved` is False with reason `RefNotPermitted` and the EnvoyExtensionPolicy is removed. The route then has no WAF at all, including rules that did not come from that RuleSet. Sharing a RuleSet is on [RuleSets](/docs/configure/rulesets).

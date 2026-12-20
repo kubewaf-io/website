@@ -9,7 +9,7 @@ A CrowdSecCollection (`waf.kubewaf.io/v1alpha1`, short name `csc`) stores a Crow
 
 `spec.name` is the hub name, for example `crowdsecurity/vpatch-example`. `appsec-rules` items are rule documents. `parsers`, `scenarios`, `postoverflows`, `collections`, `contexts`, and `appsec-configs` are stored and are not installed. `order` defaults to 1000. `placement` is `AfterCRS` (the default) or `BeforeCRS`.
 
-Ids in `980091`–`980119` and `989000`–`998999` are rejected. A repeated id on one collection is rejected. The same id on two collections sets the WAFPolicy `RulesResolved` reason to `DuplicateID`.
+Ids in `980091`–`980119`, `988000`–`988015`, and `989000`–`998999` are rejected. A repeated id on one collection is rejected. The same id on two collections sets the WAFPolicy `RulesResolved` reason to `DuplicateID`.
 
 `allowedNamespaces` is `Same` (the default), `All`, or `Selector`. Another namespace may name this object when that field permits it. The object's own namespace is always allowed. Sharing works the same way as on a [RuleSet](/docs/configure/rulesets).
 

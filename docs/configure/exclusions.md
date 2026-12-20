@@ -25,4 +25,6 @@ spec:
 
 `spec.targets` keeps the rule but not for those variables. `match.paths` and `match.methods` narrow it further. An exact path costs less than a regex. No match at all is the full removal.
 
+To skip request body inspection on selected paths, use [`WAFPolicy.spec.requestBodyAccessExceptions`](/docs/configure/wafpolicy). That field reuses this match: at least one path or method, and each path sets exactly one of `exact`, `prefix`, or `regex`.
+
 An unscoped exclusion of `941110` on the default WAFPolicy moves the score from 47 to 39. Read the finding on `status.findings` before you widen the match. See [Score](/docs/operate/score) and the [Exclusion reference](/docs/reference/generated/exclusion).
