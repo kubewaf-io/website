@@ -9,7 +9,7 @@ Each page is the field tree for one kind. A field path is an anchor, for example
 
 | Page | What it covers |
 | --- | --- |
-| [WAFPolicy](/docs/reference/generated/wafpolicy) | Attachment and status |
+| [WAFPolicy](/docs/reference/generated/wafpolicy) | Attachment, body access, and status |
 | [RuleSet](/docs/reference/generated/ruleset) | `ruleRefs` |
 | [CrowdSecCollection](/docs/reference/generated/crowdseccollection) | Hub collection compiled to SecLang |
 | [CRS](/docs/reference/generated/crs) | CRS 4.25 setup |

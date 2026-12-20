@@ -11,14 +11,16 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "22ef5e4aeab7",
+  "sourceCommit": "ffebe5858ec9",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
   "validations": [
     "at most 16 ruleSetRefs",
     "ruleSetRefs are RuleSets, name or selector, selector only in this namespace",
     "targetRefs must be a Gateway or HTTPRoute in gateway.networking.k8s.io",
     "each custom rule selector sets name or selector, not both",
-    "rateLimit targetRef must be an HTTPRoute"
+    "rateLimit targetRef must be an HTTPRoute",
+    "each requestBodyAccessExceptions match sets a path or a method",
+    "each path sets exactly one of exact, prefix, or regex"
   ],
   "printerColumns": [
     {
@@ -413,6 +415,136 @@
       "enum": [],
       "constraints": [],
       "children": []
+    },
+    {
+      "name": "requestBodyAccessExceptions",
+      "path": "spec.requestBodyAccessExceptions",
+      "type": "object[]",
+      "required": false,
+      "description": "RequestBodyAccessExceptions turns request body access off for matching requests. Each entry emits a phase-1 SecRule with ctl:requestBodyAccess=off before Include @owasp_crs. The list applies while requestBodyAccess is true, which is the default. When requestBodyAccess is false, body access is already off and the list is a no-op.",
+      "default": null,
+      "enum": [],
+      "constraints": [
+        {
+          "label": "max items",
+          "value": "16"
+        }
+      ],
+      "children": [
+        {
+          "name": "match",
+          "path": "spec.requestBodyAccessExceptions.match",
+          "type": "object",
+          "required": true,
+          "description": "Match limits the exception to paths and methods. At least one path or method is required.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "methods",
+              "path": "spec.requestBodyAccessExceptions.match.methods",
+              "type": "string[]",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "9"
+                }
+              ],
+              "children": []
+            },
+            {
+              "name": "paths",
+              "path": "spec.requestBodyAccessExceptions.match.paths",
+              "type": "object[]",
+              "required": false,
+              "description": "",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "max items",
+                  "value": "16"
+                }
+              ],
+              "children": [
+                {
+                  "name": "exact",
+                  "path": "spec.requestBodyAccessExceptions.match.paths.exact",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "512"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "name": "prefix",
+                  "path": "spec.requestBodyAccessExceptions.match.paths.prefix",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "512"
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "name": "regex",
+                  "path": "spec.requestBodyAccessExceptions.match.paths.regex",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "default": null,
+                  "enum": [],
+                  "constraints": [
+                    {
+                      "label": "max length",
+                      "value": "512"
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reason",
+          "path": "spec.requestBodyAccessExceptions.reason",
+          "type": "string",
+          "required": true,
+          "description": "Reason is why this exception exists.",
+          "default": null,
+          "enum": [],
+          "constraints": [
+            {
+              "label": "min length",
+              "value": "1"
+            },
+            {
+              "label": "max length",
+              "value": "512"
+            }
+          ],
+          "children": []
+        }
+      ]
     },
     {
       "name": "responseBodyAccess",

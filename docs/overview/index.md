@@ -15,7 +15,7 @@ The data plane is Envoy, programmed by Envoy Gateway. Coraza runs inside that En
 
 A request hits Envoy, then Coraza, then the application. In `Blocking` mode a denied request stops in Envoy and the client gets 403. In `DetectionOnly` the same rules run and the request continues.
 
-`inspection: RequestOnly` is phases 1 and 2. `Full` also runs phases 3, 4, and 5. Response body rules also need `responseBodyAccess: true`.
+`inspection: RequestOnly` is phases 1 and 2. `Full` also runs phases 3, 4, and 5. Request body access is on by default. [`requestBodyAccessExceptions`](/docs/configure/wafpolicy) turns it off for matching paths and methods. Response body rules also need `responseBodyAccess: true`.
 
 When a WAFPolicy changes, the operator compiles SecLang and writes one EnvoyExtensionPolicy (`kubewaf-p-<name>`). Envoy Gateway delivers that policy to Envoy. Every policy includes the embedded OWASP CRS. Paranoia and the other setup values come from a CRS object named by a RuleSet: `ruleSetRefs` selects the RuleSet, and the RuleSet names the CRS. A RuleSet in the WAFPolicy's namespace wins over one in another namespace. Two CRS objects at the same rank are a conflict.
 

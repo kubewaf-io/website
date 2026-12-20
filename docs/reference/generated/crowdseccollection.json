@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "22ef5e4aeab7",
+  "sourceCommit": "ffebe5858ec9",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: CrowdSecCollection\nmetadata:\n  name: vpatch\nspec:\n  name: crowdsecurity/vpatch-example\n  appsec-rules:\n    - name: crowdsecurity/vpatch-example\n      description: example\n      rules:\n        - zones: [URI]\n          transform: [lowercase]\n          match:\n            type: endsWith\n            value: /admin\n",
   "validations": [],
   "printerColumns": [
