@@ -1,19 +1,41 @@
 ---
 title: CrowdSec
-description: CrowdSecCollection and the csc-convert CLI.
+description: Run CrowdSec AppSec rules in kubeWAF.
 ---
 
 # CrowdSec
 
-A CrowdSecCollection (`waf.kubewaf.io/v1alpha1`, short name `csc`) stores a CrowdSec hub collection. `rules[]` and inline `seclang_rules` compile to SecLang with CrowdSec v1.8.3. `data` and `seclang_files_rules` are not fields. The operator compiles the object as stored.
+Use a CrowdSecCollection to run [CrowdSec AppSec](https://github.com/crowdsecurity/hub) rules in kubeWAF. You can install the hub rules with a Helm chart, write an object yourself, or convert your own files.
 
-`spec.name` is the hub name, for example `crowdsecurity/vpatch-example`. `appsec-rules` items are rule documents. `parsers`, `scenarios`, `postoverflows`, `collections`, `contexts`, and `appsec-configs` are stored and are not installed. `order` defaults to 1000. `placement` is `AfterCRS` (the default) or `BeforeCRS`.
+## Install the hub rules
 
-Ids in `980091`–`980119`, `988000`–`988015`, and `989000`–`998999` are rejected. A repeated id on one collection is rejected. The same id on two collections sets the WAFPolicy `RulesResolved` reason to `DuplicateID`.
+The [`kubewaf-crowdsec`](https://github.com/kubewaf-io/crowdsec-rules) chart packages the CrowdSec hub rules. It needs kubeWAF 0.3.0-beta.3 or newer.
 
-`allowedNamespaces` is `Same` (the default), `All`, or `Selector`. Another namespace may name this object when that field permits it. The object's own namespace is always allowed. Sharing works the same way as on a [RuleSet](/docs/configure/rulesets).
+```bash
+helm install kubewaf-crowdsec oci://ghcr.io/kubewaf-io/charts/kubewaf-crowdsec
+```
+
+Installing the chart does not block anything yet. To enforce rules, name one of its RuleSets in a [WAFPolicy](/docs/configure/wafpolicy):
+
+| RuleSet | Contents |
+| --- | --- |
+| `crowdsec-vpatch-1`, `crowdsec-vpatch-2` | Virtual patches, split into two parts |
+| `crowdsec-wordpress` | WordPress rules |
+| `crowdsec-generic-attacks` | SQL injection, XSS, path traversal, and command or code execution |
+
+Use one of these per WAFPolicy. A policy can hold at most 128 objects, so it cannot take both virtual patching parts. The WordPress and generic-attacks sets also share rules with the virtual patches and with each other, and a policy that includes the same rule twice fails.
+
+By default, only policies in the chart's release namespace can use these RuleSets. Set the `allowedNamespaces` chart value to change that.
+
+The chart leaves out some hub rules. Check [`skip.txt`](https://github.com/kubewaf-io/crowdsec-rules/blob/main/charts/kubewaf-crowdsec/skip.txt) if you rely on it for a specific CVE.
+
+## Write your own
+
+This example has three objects: the collection with its rule, a RuleSet that names it, and a WAFPolicy that applies the RuleSet to an HTTPRoute called `backend`.
 
 <<< @/examples/security/crowdsec.yaml
+
+Apply the file and wait until both objects are ready:
 
 ```bash
 kubectl apply -f crowdsec.yaml
@@ -21,57 +43,89 @@ kubectl wait --for=condition=Ready csc/vpatch -n default --timeout 60s
 kubectl wait --for=condition=Ready wafp/app -n default --timeout 180s
 ```
 
-A RuleSet names the collection with kind `CrowdSecCollection` and group `waf.kubewaf.io`. A WAFPolicy uses that RuleSet through `ruleSetRefs`. `customRules` can also select a CrowdSecCollection in the policy's own namespace.
+Keep these points in mind:
 
-## Status
+- `spec.name` is the hub name, for example `crowdsecurity/vpatch-example`.
+- Each item under `appsec-rules` is a full rule, not just a rule name.
+- kubeWAF translates `rules[]` and `seclang_rules` with CrowdSec v1.8.3. It does not download files, so `data` and `seclang_files_rules` are not accepted. Use [`csc-convert`](#convert-hub-files) for rules that need them.
+- `parsers`, `scenarios`, `postoverflows`, `collections`, `contexts`, and `appsec-configs` are kept on the object but have no effect.
+- `order` (default 1000) and `placement` (`AfterCRS` by default, or `BeforeCRS`) control when the rules run.
 
-`Ready` is True with reason `Compiled` when the collection compiles. The message is `SecLang compiled`, or `no AppSec rules to compile` when there is nothing to translate. `Ready` is False with reason `Invalid` when it does not compile. `status.secLang` is the translated text. `status.ruleIDs` lists the ids.
+A policy can also pick up a collection through `customRules` if both are in the same namespace. To share a collection with other namespaces, set `allowedNamespaces` as you would on a [RuleSet](/docs/configure/rulesets).
 
-`RulesResolved` is a WAFPolicy condition. A collection that is not Ready sets it False with reason `NotReady`. A namespace the collection does not allow sets it False with reason `RefNotPermitted`. Reasons are in [Conditions](/docs/reference/conditions).
+### Reserved rule IDs
 
-`kubewaf_crowdseccollection_ready` is 1 when the collection is Ready. See [Metrics](/docs/reference/metrics).
+kubeWAF writes rules of its own, so these IDs are rejected: `980091`–`980119`, `988000`–`988015`, and `989000`–`998999`. An ID can also appear only once. If two collections in a policy use the same one, `RulesResolved` is False with reason `DuplicateID`.
 
-## csc-convert
+## Check the status
 
-`csc-convert` reads hub-format collections and appsec-rules and writes CrowdSecCollection manifests. Build it from a checkout of the kubewaf module:
+| Condition | On | Meaning |
+| --- | --- | --- |
+| `Ready` True, reason `Compiled` | Collection | The rules translated. The message `no AppSec rules to compile` means the object has no rules. |
+| `Ready` False, reason `Invalid` | Collection | The rules did not translate. |
+| `RulesResolved` False, reason `NotReady` | WAFPolicy | A collection it uses is not ready. |
+| `RulesResolved` False, reason `RefNotPermitted` | WAFPolicy | The collection does not allow the policy's namespace. |
+
+`status.secLang` shows the translated rules and `status.ruleIDs` lists their IDs. See also [Conditions](/docs/reference/conditions) and the `kubewaf_crowdseccollection_ready` [metric](/docs/reference/metrics).
+
+## Convert hub files
+
+`csc-convert` turns CrowdSec hub files into kubeWAF manifests. Build it from a checkout of the kubeWAF repository:
 
 ```bash
 go build -o bin/csc-convert ./cmd/csc-convert
 ```
 
-Pass files, directories, or `-` for stdin. A directory is walked for `.yaml` and `.yml`. Each appsec-rules file becomes its own collection. A hub collection in the same run inlines those rules as well, so the output has both objects. A name string with no matching file in that run is left out. More than 64 inlined rules are split. The first object keeps the DNS name. Further objects are `<name>-2`, `<name>-3`, and so on.
-
-| Flag | Effect |
-| --- | --- |
-| `--namespace` | `metadata.namespace`. Empty omits it. |
-| `--label` | `metadata` label `key=value`. Repeatable. |
-| `--name` | `metadata.name`. The default is the CrowdSec name as a DNS-1123 label. Valid when the run emits one object. |
-| `--allowed-namespaces` | `Same`, `All`, or `Selector`. |
-| `--namespace-selector` | `matchLabels` `key=value`. Repeatable. Required with `Selector`. |
-| `-o`, `--output` | A `.yaml` or `.yml` file, a directory, or stdout when empty or `-`. |
-| `--data-dir` | Local hub-data checkout. `dest_file` is read here before `source_url` is fetched. |
-| `--include-crs` | Also convert `crs` and `crs-4.31`. |
-
-`--name` fails when the run emits more than one object. A directory output writes `<metadata.name>.yaml` for each object and removes other `.yaml` files in that directory. Warnings go to stderr.
-
-`data` entries are read from `--data-dir`. A missing file is fetched from `source_url` over HTTPS. `seclang_files_rules` paths that are not already loaded must be in `--data-dir`. `type: modsec` files and `seclang_files_rules` become SecRule and SecAction objects named `<name>-<id>`, where `<name>` is the hub name as a DNS-1123 label. A RuleSet named `<name>-files` references them. It also names the collection when that file has `rules[]` or `seclang_rules`. More than 60 references split into `<name>-files-1`, `<name>-files-2`, and so on. Those objects carry the label `kubewaf.io/crowdsec`.
-
-`@pmFromFile` becomes `@pm` or `@rx`, and `@ipMatchFromFile` becomes `@ipMatch`, when the file body fits. A directive that does not fit, a disallowed directive, or a reserved id is omitted and printed.
-
-A rule whose hub name is `crs` or `crs-4.31` is skipped unless you pass `--include-crs`. kubeWAF already ships that CRS.
+Then point it at files or directories, or pass `-` to read from stdin:
 
 ```bash
 bin/csc-convert --namespace default --data-dir ./hub-data -o ./out ./collections
 ```
 
-## Hub rules
+::: warning
+When `-o` is a directory, `csc-convert` deletes every other `.yaml` file in it. Use an empty directory.
+:::
 
-The [`kubewaf-crowdsec`](https://github.com/kubewaf-io/crowdsec-rules) chart installs CrowdSec hub collections as CrowdSecCollection objects in your cluster.
+### What you get
 
-```bash
-helm install kubewaf-crowdsec \
-  oci://ghcr.io/kubewaf-io/charts/kubewaf-crowdsec/kubewaf-crowdsec \
-  --version 0.1.0
-```
+- Each appsec-rules file with `rules[]` or `seclang_rules` becomes its own collection.
+- A hub collection also includes the rules it names, but only those whose files you pass in the same run. The others are left out **without a warning**.
+- A collection with more than 64 rules is split into `<name>`, `<name>-2`, and so on.
+- `type: modsec` files and `seclang_files_rules` become SecRule and SecAction objects, grouped by a RuleSet called `<name>-files`. More than 60 objects are split into `<name>-files-1`, `<name>-files-2`, and so on. The objects carry the label `kubewaf.io/crowdsec`.
+- `@pmFromFile` and `@ipMatchFromFile` are inlined when the file content fits. Directives that cannot be converted are left out and printed as warnings.
+- `crs` and `crs-4.31` are skipped, because kubeWAF already ships the CRS. Use `--include-crs` to convert them anyway.
 
-Fields are in the [CrowdSecCollection reference](/docs/reference/generated/crowdseccollection).
+Data files are read from `--data-dir`. If one is missing there, it is downloaded from its `source_url`. Files listed in `seclang_files_rules` that are not data entries must be in `--data-dir`.
+
+### Flags
+
+| Flag | Effect |
+| --- | --- |
+| `--namespace` | Sets `metadata.namespace`. Omitted when empty. |
+| `--label` | Adds a label as `key=value`. Repeatable. |
+| `--name` | Sets `metadata.name`. Works only when the run produces one object. |
+| `--allowed-namespaces` | `Same`, `All`, or `Selector`. |
+| `--namespace-selector` | A `key=value` label for `Selector`, which requires it. Repeatable. |
+| `-o`, `--output` | A YAML file or a directory. Prints to stdout when empty or `-`. |
+| `--data-dir` | Local copy of the hub data files. |
+| `--include-crs` | Also converts `crs` and `crs-4.31`. |
+
+### Labels
+
+`csc-convert` copies the `labels` of a rule onto the collection, so a RuleSet can select collections by them.
+
+| Rule label | On the collection |
+| --- | --- |
+| `behavior`, `confidence`, `service`, `spoofable`, `type` | Label `crowdsec.kubewaf.io/<key>` |
+| `classification` entries `cve.X`, `cwe.X`, `attack.X` | Label `crowdsec.kubewaf.io/cve`, `/cwe`, or `/attack` |
+| Each of those values | Label `crowdsec.kubewaf.io/<prefix>-<id>: "true"`, for example `cwe-22` |
+| `label` | Annotation `crowdsec.kubewaf.io/label` |
+
+- A key is set only when every rule in the collection has the same value.
+- With several values for one prefix, you get only the `<prefix>-<id>` labels. These need `csc-convert` 0.3.0-beta.4 or newer.
+- Other classification prefixes are ignored.
+- Values are adjusted to be valid labels: `http:exploit` becomes `http_exploit`.
+- A classification list that does not fit in labels is stored in the `crowdsec.kubewaf.io/classification` annotation.
+- `--label` overrides a derived label with the same key.
+
+All object fields are in the [CrowdSecCollection reference](/docs/reference/generated/crowdseccollection).
