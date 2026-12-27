@@ -118,4 +118,12 @@ export default defineConfig({
   markdown: {
     theme: { light: 'github-light', dark: 'github-dark' },
   },
+  // Vite inlines assets under 4 KB as data: URIs. Fontsource v6 ships
+  // extra/vietnamese woff2 subsets below that size, and font-src 'self'
+  // blocks data: fonts. Keep every font as a file.
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
+  },
 })
