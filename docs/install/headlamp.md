@@ -5,7 +5,7 @@ description: Install the kubeWAF Headlamp plugin and read policies, scores, and 
 
 # Headlamp
 
-kubeWAF in [Headlamp](https://headlamp.dev) is a plugin, not its own application. Release [0.3.0-beta.1](https://github.com/kubewaf-io/headlamp-plugin/releases/tag/v0.3.0-beta.1) matches the operator chart. It needs Headlamp v0.46. It reads `waf.kubewaf.io/v1alpha1` and `seclang.kubewaf.io/v1alpha1`, including CrowdSecCollection. The license is Apache-2.0. Source is [kubewaf-io/headlamp-plugin](https://github.com/kubewaf-io/headlamp-plugin/tree/v0.3.0-beta.1).
+kubeWAF in [Headlamp](https://headlamp.dev) is a plugin, not its own application. Release [0.3.0-beta.3](https://github.com/kubewaf-io/headlamp-plugin/releases/tag/v0.3.0-beta.3) is the current plugin. It needs Headlamp v0.46. It reads `waf.kubewaf.io/v1alpha1` and `seclang.kubewaf.io/v1alpha1`, including CrowdSecCollection. The license is Apache-2.0. Source is [kubewaf-io/headlamp-plugin](https://github.com/kubewaf-io/headlamp-plugin/tree/v0.3.0-beta.3).
 
 ## Install
 
@@ -13,23 +13,23 @@ Restart Headlamp after the files are in place. It loads `main.js` from a `kubewa
 
 ### Release archive
 
-Download `kubewaf-0.3.0-beta.1.tar.gz`. The archive contains `kubewaf/package.json` and `kubewaf/main.js`.
+Download `kubewaf-0.3.0-beta.3.tar.gz`. The archive contains `kubewaf/package.json` and `kubewaf/main.js`.
 
 ```bash
 mkdir -p ~/.config/Headlamp/plugins
-curl -fsSL -o kubewaf-0.3.0-beta.1.tar.gz \
-  https://github.com/kubewaf-io/headlamp-plugin/releases/download/v0.3.0-beta.1/kubewaf-0.3.0-beta.1.tar.gz
-tar -xzf kubewaf-0.3.0-beta.1.tar.gz -C ~/.config/Headlamp/plugins
+curl -fsSL -o kubewaf-0.3.0-beta.3.tar.gz \
+  https://github.com/kubewaf-io/headlamp-plugin/releases/download/v0.3.0-beta.3/kubewaf-0.3.0-beta.3.tar.gz
+tar -xzf kubewaf-0.3.0-beta.3.tar.gz -C ~/.config/Headlamp/plugins
 ```
 
 ### In-cluster
 
-The image `ghcr.io/kubewaf-io/headlamp-plugin/kubewaf:0.3.0-beta.1` has the same files at `/plugins/kubewaf`. An init container copies them into Headlamp's plugin directory. `pluginsDir` is the Headlamp chart setting for that path. Mount the volume on the main container too.
+The image `ghcr.io/kubewaf-io/headlamp-plugin/kubewaf:0.3.0-beta.3` has the same files at `/plugins/kubewaf`. An init container copies them into Headlamp's plugin directory. `pluginsDir` is the Headlamp chart setting for that path. Mount the volume on the main container too.
 
 ```yaml
 initContainers:
   - name: kubewaf-headlamp-plugin
-    image: ghcr.io/kubewaf-io/headlamp-plugin/kubewaf:0.3.0-beta.1
+    image: ghcr.io/kubewaf-io/headlamp-plugin/kubewaf:0.3.0-beta.3
     command: ["/bin/sh", "-c", "cp -r /plugins/* /build/plugins/"]
     volumeMounts:
       - name: headlamp-plugins
@@ -50,7 +50,7 @@ config:
 
 ### From source
 
-From a checkout of the plugin at `v0.3.0-beta.1`, with Node.js 22 or newer:
+From a checkout of the plugin at `v0.3.0-beta.3`, with Node.js 22 or newer:
 
 ```bash
 npm ci

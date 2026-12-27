@@ -35,6 +35,23 @@ kubectl get wafp checkout -n shop
 
 `mode` is `Blocking` (default) or `DetectionOnly`. `inspection` is `RequestOnly` (default) or `Full`. `moduleName` defaults to `composer` and must match the EnvoyProxy.
 
+`logging.audit` and `metrics` need Composer `0.18.0` or newer. Leave them unset on Composer 0.13 or 0.16.
+
+`logging.audit.engine` is `Off` (default), `RelevantOnly`, or `On`. Unset or `Off` emits no `SecAudit*` directives. `RelevantOnly` or `On` writes `waf-audit` lines on the Envoy log. `RelevantOnly` keeps `@coraza.conf`'s `SecAuditLogRelevantStatus` (`400-419` and `500-519`). `logging.audit.parts` is optional `SecAuditLogParts` and may use only `A`, `H`, `K`, and `Z`. Header, body, and uploaded-file parts are rejected. Unset leaves `@coraza.conf`'s `SecAuditLogParts`. A SecRule, SecAction, Include, or Exclusion cannot set `SecAudit*`.
+
+```yaml
+spec:
+  logging:
+    audit:
+      engine: RelevantOnly
+      parts: AHKZ
+  metrics:
+    ruleMatches: true
+    matchedRulesMetadata: true
+```
+
+`metrics.ruleMatches` and `metrics.matchedRulesMetadata` default to `false`. `ruleMatches` turns on the `waf_rule_matched` counter. `matchedRulesMetadata` fills `io.builtonenvoy.waf` `matched_rules`. See [Observability](/docs/operate/observability).
+
 `requestBodyAccess` defaults to true. `responseBodyAccess` defaults to false. `requestBodyAccessExceptions` turns request body access off for matching paths and methods while the rest of the policy still inspects bodies, so a large upload can stay on the same HTTPRoute and WAFPolicy.
 
 ```yaml

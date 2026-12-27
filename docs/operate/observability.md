@@ -1,15 +1,17 @@
 ---
 title: Observability
-description: The score gauge and the block log line.
+description: Quality-score and Composer metrics, the block log, and optional audit records.
 ---
 
 # Observability
 
 ## Metrics
 
-Scrape Service `<release>-metrics` port 8080. The kubeWAF series is `kubewaf_wafpolicy_score`, labeled `namespace` and `wafpolicy`. It follows `status.score` and is removed when the WAFPolicy is deleted. The same port serves controller-runtime metrics. Names are in [Metrics](/docs/reference/metrics).
+Scrape Service `<release>-metrics` port 8080. The kubeWAF series are `kubewaf_wafpolicy_score` and `kubewaf_crowdseccollection_ready`. The score gauge follows `status.score` and is removed when the WAFPolicy is deleted. The same port serves controller-runtime metrics. Names are in [Metrics](/docs/reference/metrics).
 
 The chart's NetworkPolicy leaves port 8080 closed until you set `metrics.clientNamespace`.
+
+Composer exports `waf_tx_total` and `waf_tx_blocked` on Envoy stats. `waf_tx_blocked` is labeled `rule_id`, `phase`, and `authority`. kubeWAF sets that authority label to the route name. `waf_rule_matched` appears only when the WAFPolicy sets `spec.metrics.ruleMatches: true`. With CRS anomaly scoring, `waf_tx_blocked` names the blocking rule (`949110`); `waf_rule_matched` names the signatures that matched.
 
 ## Block log
 
@@ -20,7 +22,7 @@ Phase-5 rule `980100` logs one JSON object, schema `v2`, when the inbound anomal
 | `schema` | `v2` |
 | `event` | `kubewaf.block` or `kubewaf.detect` |
 | `action` | `deny` or `detect` |
-| `policy` | `namespace/p-<name>`, for example `immich/p-immich` |
+| `policy` | `namespace/p-<name>`, for example `shop/p-checkout` |
 | `policy_kind` | `WAFPolicy` |
 | `host`, `method`, `path` | URL-encoded client fields |
 | `score` | Blocking inbound anomaly score |
@@ -40,6 +42,16 @@ kubectl logs -n envoy-gateway-system \
   -c envoy --tail=50
 ```
 
-Composer 0.13.0 often prints Coraza rule lines instead of that JSON. A SQL injection shows rule `942100`. Rule `949110` fires when the score reaches the threshold. A deny is access-log `response_code_details=waf_request_body_blocked`. Do not alert on `event` until you have seen the JSON line in your proxy.
+Composer 0.18.0 prints the summary as JSON on the proxy log. A SQL injection shows rule `942100`. Rule `949110` fires when the score reaches the threshold. A deny is access-log `response_code_details=waf_request_body_blocked`. Do not alert on `event` until you have seen the JSON line in your proxy.
 
 `logging.level: Debug` sets `SecDebugLogLevel 4` and brings CRS collection-miss warnings back. It does not change what Composer prints.
+
+## Audit log
+
+`logging.audit` needs Composer `0.18.0` or newer. Unset, or `engine: Off`, writes no audit records. `RelevantOnly` or `On` writes one `waf-audit` line per record on Envoy's application log. Those lines need info enabled for the `dynamic_modules` logger.
+
+`parts` may use only `A`, `H`, `K`, and `Z`. Unset leaves `@coraza.conf`'s `SecAuditLogParts`, which includes header and body parts, so Composer then logs ids only. Set `parts: AHKZ` for whole records that name the matched rules. A record longer than 15 KiB is still logged as ids only. Whole records include the request URI and matched data. See [WAFPolicy](/docs/configure/wafpolicy).
+
+## Matched-rule metadata
+
+`spec.metrics.matchedRulesMetadata: true` fills `io.builtonenvoy.waf` `matched_rules` with the rule ids the transaction matched, comma-separated. The access log can print `%DYNAMIC_METADATA(io.builtonenvoy.waf:matched_rules)%`.
