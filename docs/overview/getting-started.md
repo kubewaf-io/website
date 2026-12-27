@@ -44,13 +44,13 @@ The quickstart creates Gateway `eg`, HTTPRoute `backend`, and host `www.example.
 The Composer image is scratch and has no `cp`. Build a one-file image that copies `libcomposer.so`, load it into kind, and point the Gateway at this EnvoyProxy.
 
 ```bash
-docker build -t composer-cp:0.13.0 -f - . <<'EOF'
-FROM ghcr.io/tetratelabs/built-on-envoy/composer:0.13.0 AS src
+docker build -t composer-cp:0.18.0 -f - . <<'EOF'
+FROM ghcr.io/tetratelabs/built-on-envoy/composer:0.18.0 AS src
 FROM busybox:1.36
 COPY --from=src /libcomposer.so /libcomposer.so
 ENTRYPOINT ["cp", "/libcomposer.so", "/modules/libcomposer.so"]
 EOF
-kind load docker-image composer-cp:0.13.0 --name kubewaf-docs
+kind load docker-image composer-cp:0.18.0 --name kubewaf-docs
 ```
 
 ```yaml
@@ -66,7 +66,7 @@ spec:
       envoyDeployment:
         initContainers:
           - name: install-composer
-            image: composer-cp:0.13.0
+            image: composer-cp:0.18.0
             command: ["cp", "/libcomposer.so", "/modules/libcomposer.so"]
             volumeMounts:
               - name: dynamic-modules
@@ -116,7 +116,7 @@ kubectl -n envoy-gateway-system port-forward "svc/${SVC}" 8888:80
 Install Envoy Gateway before this. CRD upgrades are on [Upgrades](/docs/install/upgrades).
 
 ```bash
-VERSION=0.3.0-beta.1
+VERSION=0.3.0-beta.5
 helm upgrade --install kubewaf oci://ghcr.io/kubewaf-io/charts/kubewaf \
   --version "$VERSION" \
   --namespace kubewaf-system --create-namespace \

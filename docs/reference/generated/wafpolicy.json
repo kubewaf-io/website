@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "ffebe5858ec9",
+  "sourceCommit": "c376c88a73e1",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: WAFPolicy\nmetadata:\n  name: checkout\nspec:\n  targetRefs:\n    - group: gateway.networking.k8s.io\n      kind: HTTPRoute\n      name: checkout\n  mode: Blocking\n",
   "validations": [
     "at most 16 ruleSetRefs",
@@ -182,11 +182,62 @@
       "path": "spec.logging",
       "type": "object",
       "required": false,
-      "description": "Logging controls Coraza debug noise and the one-line block summary.",
+      "description": "Logging controls Coraza debug noise, the one-line block summary, and optional audit records. Audit RelevantOnly or On needs composer 0.18+.",
       "default": null,
       "enum": [],
       "constraints": [],
       "children": [
+        {
+          "name": "audit",
+          "path": "spec.logging.audit",
+          "type": "object",
+          "required": false,
+          "description": "Audit turns on Coraza audit records. Unset, or engine Off, emits no SecAudit* directives, which keeps composer before 0.18 working. RelevantOnly and On need composer 0.18 or newer: they emit SecAuditLogType envoy so records are written as waf-audit lines.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": [
+            {
+              "name": "engine",
+              "path": "spec.logging.audit.engine",
+              "type": "string",
+              "required": false,
+              "description": "Engine Off (the default) emits nothing. RelevantOnly and On emit SecAuditEngine and SecAuditLogType envoy.",
+              "default": "Off",
+              "enum": [
+                "Off",
+                "RelevantOnly",
+                "On"
+              ],
+              "constraints": [],
+              "children": []
+            },
+            {
+              "name": "parts",
+              "path": "spec.logging.audit.parts",
+              "type": "string",
+              "required": false,
+              "description": "Parts is SecAuditLogParts. Allowed letters are A, H, K, and Z. Header, body, and uploaded-file parts B, C, D, E, F, G, I, and J are rejected. Unset leaves @coraza.conf's SecAuditLogParts in place.",
+              "default": null,
+              "enum": [],
+              "constraints": [
+                {
+                  "label": "min length",
+                  "value": "1"
+                },
+                {
+                  "label": "max length",
+                  "value": "16"
+                },
+                {
+                  "label": "pattern",
+                  "value": "^[AHKZ]+$"
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
         {
           "name": "level",
           "path": "spec.logging.level",
@@ -207,6 +258,40 @@
           "type": "boolean",
           "required": false,
           "description": "MatchedValues appends the matched value to each matches record. That value is request data. Leave it unset to log only the variable name.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "metrics",
+      "path": "spec.metrics",
+      "type": "object",
+      "required": false,
+      "description": "Metrics controls composer filter metrics and matched-rule metadata. Enabling either field needs composer 0.18 or newer. Unset keeps the filter JSON that composer 0.13 and 0.16 already accept.",
+      "default": null,
+      "enum": [],
+      "constraints": [],
+      "children": [
+        {
+          "name": "matchedRulesMetadata",
+          "path": "spec.metrics.matchedRulesMetadata",
+          "type": "boolean",
+          "required": false,
+          "description": "MatchedRulesMetadata emits metadata.matched_rules and fills io.builtonenvoy.waf matched_rules dynamic metadata.",
+          "default": null,
+          "enum": [],
+          "constraints": [],
+          "children": []
+        },
+        {
+          "name": "ruleMatches",
+          "path": "spec.metrics.ruleMatches",
+          "type": "boolean",
+          "required": false,
+          "description": "RuleMatches emits metrics.rule_matches and enables the waf_rule_matched counter.",
           "default": null,
           "enum": [],
           "constraints": [],

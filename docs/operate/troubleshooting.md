@@ -22,4 +22,6 @@ kubectl describe wafp crs -n default
 
 A blocked request is one JSON line, schema `v2`. `host`, `method`, and `path` are URL-encoded. The fields are on [Observability](/docs/operate/observability).
 
+`logging.audit` and `spec.metrics` need Composer `0.18.0` or newer. `waf-audit` lines need info enabled for Envoy's `dynamic_modules` logger.
+
 Paranoia comes from a CRS object named by a RuleSet. The WAFPolicy selects that RuleSet with `ruleSetRefs`. See [CRS](/docs/configure/crs).
