@@ -11,7 +11,7 @@
     "waf",
     "security"
   ],
-  "sourceCommit": "c376c88a73e1",
+  "sourceCommit": "d04db812259a",
   "example": "apiVersion: waf.kubewaf.io/v1alpha1\nkind: Exclusion\nmetadata:\n  name: session-a\nspec:\n  reason: Session-A is the gateway cookie, not an attack\n  rules:\n    ids: [942340]\n  targets:\n    - REQUEST_COOKIES:Session-A\n",
   "validations": [
     "rules sets ids or tags, not both",
@@ -168,13 +168,35 @@
           "path": "spec.match.methods",
           "type": "string[]",
           "required": false,
-          "description": "",
+          "description": "Methods limits the match to these request methods. WebDAV methods used by CardDAV and CalDAV are included, plus ACL, SEARCH, and the HTTP QUERY method.",
           "default": null,
-          "enum": [],
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD",
+            "OPTIONS",
+            "TRACE",
+            "CONNECT",
+            "PROPFIND",
+            "PROPPATCH",
+            "MKCOL",
+            "COPY",
+            "MOVE",
+            "LOCK",
+            "UNLOCK",
+            "REPORT",
+            "MKCALENDAR",
+            "ACL",
+            "SEARCH",
+            "QUERY"
+          ],
           "constraints": [
             {
               "label": "max items",
-              "value": "9"
+              "value": "21"
             }
           ],
           "children": []

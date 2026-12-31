@@ -217,7 +217,11 @@ def children_of(schema: dict, path: str) -> list[dict]:
 
 def field_node(name: str, schema: dict, parent: str, required: bool) -> dict:
     path = f"{parent}.{name}" if parent else name
-    enums = schema.get("enum") or []
+    enums = list(schema.get("enum") or [])
+    item = schema.get("items") or {} if schema.get("type") == "array" else {}
+    # String-array enums live on items. Object items keep theirs on child fields.
+    if not enums and isinstance(item, dict) and item.get("enum") and "properties" not in item:
+        enums = list(item["enum"])
     default = schema["default"] if "default" in schema else None
     node = {
         "name": name,
@@ -226,12 +230,11 @@ def field_node(name: str, schema: dict, parent: str, required: bool) -> dict:
         "required": required,
         "description": one_line(schema.get("description") or ""),
         "default": default,
-        "enum": [str(item) for item in enums],
+        "enum": [str(value) for value in enums],
         "constraints": constraint_badges(schema),
         "children": children_of(schema, path),
     }
-    if schema.get("type") == "array":
-        item = schema.get("items") or {}
+    if item:
         extra = constraint_badges(item)
         if extra and "properties" not in item:
             node["constraints"].extend(extra)
